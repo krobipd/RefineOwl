@@ -1,0 +1,378 @@
+001	%@ geforceerd (%@)
+002	%@ bestaat daar al
+003	%@ is klaar
+004	%@ – %@, alle controles geslaagd
+005	one=%lld segment|other=%lld segmenten
+006	%lld fps
+007	one=%lld film|other=%lld films
+009	one=%lld kanaal|other=%lld kanalen
+010	one=%lld probleem|other=%lld problemen
+011	one=%lld logbestand|other=%lld logbestanden
+012	one=%lld logbestand verwijderen?|other=%lld logbestanden verwijderen?
+013	%lld klaar
+015	%lld bezig
+018	%lld voorbereid
+019	%lld wachtend
+020	%lld overgeslagen
+022	Annuleer
+023	Annuleer en stop
+024	Afronden
+025	Alle logbestanden ouder dan 30 dagen. Logbestanden van films die bezig zijn blijven bewaard.
+026	Alle hulpmiddelen zijn geïnstalleerd.
+027	Start alles
+028	Onthoud als standaardmap
+029	Analyse
+030	Uit
+031	Verwijder uit lijst
+032	Auto
+033	Auto: ruisniveau %@ (Full HD) → sterkte %@
+034	Auto: ruisniveau %@ → sterkte %@
+035	Auto: per film gemeten – sterkte %@
+036	Auto: per film gemeten – sterkte %@ tot %@
+037	Auto: wordt per film gemeten
+038	Auto: te weinig bruikbare beelden, sterkte %@
+039	Balken gevonden: %lld van %lld
+040	Behoud
+041	Beelden
+042	Beeld na bijsnijden
+043	De video begint niet bij 0 – geluid en beeld zouden verschuiven
+044	Het doel bestaat al: %@
+045	Dat is niet gelukt
+046	Bestand
+047	Duur
+048	Het Homebrew-installatieprogramma is niet zoals verwacht door Apple notarieel bekrachtigd – geannuleerd
+049	Het Homebrew-installatieprogramma kon niet worden gedownload
+050	De Mac blijft wakker tot de film klaar is.
+051	De Mac blijft wakker tot de film klaar is. Klap de MacBook niet dicht.
+052	De Mac blijft wakker tot de lijst klaar is.
+053	De Mac blijft wakker tot de lijst klaar is. Klap de MacBook niet dicht.
+054	De volgende film meet het eenmalig opnieuw, ongeveer 2 minuten
+055	Details
+056	Details · %@
+057	De tijdelijke bestanden worden verwijderd en je gaat terug naar de selectie.
+058	Toch doorgaan
+060	Dolby Vision profiel 5 (zonder HDR10-basis) wordt niet ondersteund
+061	Maak Dolby Vision uit HDR10+
+062	Maak Dolby Vision uit de meting
+063	Voeg Dolby Vision in
+064	Voeg Dolby Vision toe
+065	Voeg Dolby Vision en HDR10+ in
+066	Bewaar Dolby Vision- en HDR10+-gegevens
+067	Bewaar Dolby Vision-gegevens
+068	Eén film, meerdere of hele mappen – MKV of MP4 met HEVC of H.264
+069	Ruisonderdrukking
+070	Ontruis en codeer
+071	Ontruis, codeer en meet de helderheid
+072	Controleer resultaat
+073	Er ontbreken hulpmiddelen
+076	Als Homebrew zelf ontbreekt, opent de app het officiële installatieprogramma. De Mac vraagt één keer om je wachtwoord.
+077	Klaar
+079	Lees film in
+080	Film klaar
+083	Sleep films hierheen
+084	Voeg films toe…
+085	Kies films of mappen (MKV of MP4 met HEVC of H.264)
+086	Bewaard
+088	Gelijktijdige segmenten
+089	Grootte
+090	HDR zonder BT.2020-kleurruimte wordt niet ondersteund
+091	Voeg HDR10+ in
+092	Bewaar HDR10+-gegevens
+093	Homebrew is geïnstalleerd.
+095	Pauzeert na de huidige film
+096	In de map Films
+097	Toon in Finder
+099	Installatie onvolledig (ontbreekt nog: %@)
+100	Installatieprogramma geopend: klik door het installatievenster; de Mac vraagt één keer om je wachtwoord.
+101	Installeren via Homebrew: %@…
+102	Nu
+103	Installeer nu
+104	Geen videotrack gevonden
+105	Geen audiotrack gevonden in jouw talen:\n%@
+106	Klik op een film om het logbestand in Finder te tonen
+107	Codeer
+108	Coderen annuleren?
+110	Coderen mislukt – details in het logbestand
+111	Bezig met coderen
+113	Officieel Homebrew-installatieprogramma wordt gedownload…
+114	Films die bezig zijn worden geannuleerd en hun tijdelijke bestanden verwijderd. Voltooide films blijven voltooid, de rest wacht in de lijst.
+115	Licht
+116	Lijst
+117	Lijst annuleren?
+119	Lijst klaar
+120	one=Lijst klaar – %lld film met een probleem|other=Lijst klaar – %lld films met een probleem
+121	Lijst · %lld van %lld klaar
+122	Verwijder
+123	Gemiddeld
+124	Mono
+125	Pauzeer na deze film
+126	Parallel
+127	Meet opnieuw
+129	Geen ruisonderdrukking – alleen coderen
+130	Open map
+131	Locatie
+132	Probleem
+133	Toon logbestand in Finder
+134	Logbestanden
+135	Controles
+138	Bron niet gevonden: %@
+139	Kies bron…
+141	Sleep om de volgorde te wijzigen · zet meer films of mappen op het venster
+142	Sluit
+144	Verwijder zwarte balken
+146	Sterk
+147	Stereo
+148	Sterkte %@
+149	Sterkte %@ – ongeveer als NLMeans Strong
+150	Sterkte %@ – voor zeer ruizige films
+151	Sterkte %@ – als NLMeans Light
+152	Snelheid
+153	Snelheid van deze Mac
+154	Meet eenmalig de snelheid van deze Mac
+155	Snelheid meten %@
+156	Audio
+157	Voeg audio in
+158	Voeg audio en hoofdstukken in
+159	Voeg audio en ondertitels in
+160	Voeg audio, ondertitels en hoofdstukken in
+161	Onbekende kleurinformatie in de bron (%@/%@)
+162	Ondertitels
+163	Videoformaat niet ondersteund (%@ %@) – alleen HEVC of H.264 met 8 of 10 bit
+165	Ga door met coderen
+166	Als je nu stopt, worden de films die bezig zijn geannuleerd en hun tijdelijke bestanden verwijderd. De lijst blijft bewaard.
+167	Hulpmiddel ontbreekt: %@
+168	Hulpmiddelen worden gecontroleerd…
+169	Hulpmiddelen worden geïnstalleerd
+170	Kies
+171	Geïnterlinieerde video wordt niet ondersteund
+172	Doel
+173	Doel bestaat al
+175	Doelmap
+176	Doelmap voor de voltooide films
+177	Doelmap niet bereikbaar
+179	Te weinig ruimte voor het samenvoegen: %@ vrij, ongeveer %@ nodig
+180	Te weinig ruimte: %@ vrij, ongeveer %@ nodig
+181	Te weinig ruimte: %@ vrij, ongeveer %@ nodig (film + %@ reserve)
+182	Te weinig ruimte: minder dan %@ vrij – coderen gestopt voordat de schijf vol is
+183	Terug
+184	alle geslaagd
+185	toon alles
+186	uit
+187	gemaakt uit HDR10+
+188	uit HDR10+ en eigen meting
+189	gemaakt uit meting
+190	verwijder uit lijst
+191	uit eigen meting
+192	blijft gekozen tot je een andere kiest
+193	ca. %@
+195	inlezen %@
+196	invoegen
+197	gevonden: %@ → %@
+198	ontbreekt
+199	klaar rond %@ · nog ca. %@
+200	gemeten op %@
+201	totaal · klaar rond %@
+204	geen balken gevonden
+205	geen
+206	coderen %@
+208	links %lld px
+209	macOS 26 of nieuwer vereist – het ruisfilter van Apple bestaat pas vanaf macOS 26.
+210	mogelijk: %lld van %lld (HDR10 zonder Dolby Vision)
+211	gepauzeerd na deze film
+212	naast de bron
+213	niet mogelijk: de bron mist masteringwaarden
+214	nog niet gemeten
+215	toon alleen problemen
+216	toon alleen voltooide
+217	toon alleen lopende
+218	toon alleen voorbereide
+219	toon alleen wachtende
+220	boven %lld px
+221	of
+222	geen ruisonderdrukking
+223	controleren
+224	rechts %lld px
+225	onbekend
+226	onder %lld px
+227	Beeld
+228	Tekst
+229	resterend
+230	verstreken
+231	voorbereid
+232	aanwezig
+234	RefineOwl heeft deze programma’s nodig. Zolang er iets ontbreekt, kun je geen bron kiezen.
+235	one=RefineOwl · %lld film|other=RefineOwl · %lld films
+236	wacht
+237	wacht op afronding
+238	wacht op analyse
+239	wordt ingelezen
+240	samenvoegen
+241	Verwijder ouder dan 30 dagen…
+242	Wijzig…
+243	overgenomen
+244	overgeslagen: %@
+246	Track %lld: %@
+247	geen
+248	geen
+249	geen
+250	%lld-bits
+251	%lld px
+252	%@ is afgebroken bij de stap ‘%@’
+253	one=%lld film wordt overgeslagen – %@|other=%lld films worden overgeslagen – %@
+254	one=%lld logbestand kon niet worden verwijderd: %@|other=%lld logbestanden konden niet worden verwijderd: %@
+255	Maak ruimte vrij op de doellocatie of kies een andere doelmap en klik dan op ‘Hervat’.
+256	Er is niet genoeg ruimte op ‘%@’ voor de film.
+257	Het resultaat zou fouten bevatten en wordt daarom niet gebruikt.
+258	Het probleem is opgelost.
+259	Het programma %@ is met een fout gestopt. De laatste meldingen ervan staan onder ‘Technische details’.
+260	De gecodeerde video is er nog. ‘Hervat’ gaat verder bij de stap ‘%@’.
+261	De ingelezen film is er nog. ‘Hervat’ gaat verder bij de stap ‘%@’.
+262	De voltooide film, alle controles geslaagd. Hij staat in de map ‘RefineOwl’ in je map ‘Films’.
+263	Start de app opnieuw; die biedt dan de installatie aan.
+265	De controle heeft een afwijking gevonden
+266	De bewaarde meting kon niet worden verwijderd: %@
+267	RefineOwl kan deze bron niet verwerken.
+268	Een programma gaf iets onverwachts terug. Meer informatie staat onder ‘Technische details’.
+269	Kies een andere doelmap en klik dan op ‘Hervat’.
+270	Kies een andere doelmap en klik dan op ‘Begin opnieuw’.
+271	Behouden
+272	Analyseer opnieuw
+273	Analyseer opnieuw.
+274	Voltooide films die niet naar de doelmap konden worden verplaatst
+275	Lees film in van ‘%@’
+276	Hervat
+277	‘Hervat’ probeert de stap opnieuw.
+278	Verplaats naar doelmap
+279	Klik op een film: bij een probleem de melding, anders het logbestand in Finder
+280	Niet-verplaatste films
+281	Niets meer – het tussenresultaat is verwijderd omdat een andere film de ruimte nodig had.
+282	Niets meer – na het herstarten van de app zijn de tijdelijke bestanden weg.
+283	Niets – de film moet opnieuw beginnen.
+284	Nog niets – ‘Hervat’ leest de film opnieuw in.
+285	OK
+286	Maak ruimte vrij op de Mac en klik dan op ‘Hervat’.
+287	Maak ruimte vrij op de Mac en klik dan op ‘Begin opnieuw’.
+288	Toon logbestand
+289	Bron reageert niet
+290	Bron niet bereikbaar
+291	Klik op ‘Hervat’ zodra ‘%@’ weer reageert.
+292	Klik op ‘Hervat’ zodra ‘%@’ weer bereikbaar is.
+293	Klik op ‘Begin opnieuw’ zodra ‘%@’ weer bereikbaar is.
+294	Technische details
+295	Onverwachte fout
+296	Onverwachte fout bij de stap ‘%@’
+297	Begin opnieuw
+298	Begin opnieuw.
+299	Waarom
+300	Wat te doen
+301	Hulpmiddel ontbreekt
+302	Doelbestand bestaat al
+303	Doelmap reageert niet
+304	Doelmap op ‘%@’ is schrijfbeveiligd
+305	Doelmap ongeschikt
+306	Doelmap vol
+307	Wijzig doelmap…
+308	Doelmap ‘%@’ is niet bereikbaar
+309	Te weinig ruimte op de Mac
+310	Analyse
+311	Dolby Vision maken
+312	Inlezen
+313	Invoegen
+314	Coderen
+315	Controleren
+316	Gegevens bewaren
+317	Snelheidsmeting
+318	Verplaatsen
+319	Samenvoegen
+320	verplaatsen %@
+321	‘%@’ reageerde niet meer bij de stap ‘%@’.
+322	‘%@’ is FAT32: bestanden groter dan 4 GB passen daar niet op
+323	‘%@’ is geformatteerd met FAT32 en kan geen bestanden groter dan 4 GB opslaan.
+324	one=‘%@’ is niet bereikbaar – %lld film wacht|other=‘%@’ is niet bereikbaar – %lld films wachten
+325	‘%@’ is schrijfbeveiligd.
+326	‘%@’ was niet bereikbaar – losgekoppeld, verbinding verbroken of uitgeschakeld.
+327	Bewaar beide
+328	Vervang
+329	Ruis: plek %lld van %lld
+330	Zwarte balken: plek %lld van %lld
+331	Tracks en indeling worden ingelezen
+332	Voorvertoning wordt gemaakt
+333	‘%@’ bestaat al op de doellocatie.
+334	De bron is onvolledig
+335	Annuleer coderen
+336	Annuleer lijst
+337	‘%@’ uit de lijst verwijderen? Het tussenresultaat wordt verwijderd.
+338	Annuleer
+339	%@ (gewijzigd)
+340	%@ kopie
+341	%@ – tot %@
+342	4K – alles boven Full HD
+343	Algemeen
+344	De app herkent voltooide films aan het achtervoegsel en slaat ze over als je een hele map toevoegt.
+345	Maak wijzigingen ongedaan
+346	op de Mac
+347	Bewaar op de Mac
+348	Resolutie
+349	Tijdens het coderen heeft een film hier tot twee keer zoveel ruimte nodig als de bron. Daarna verwijdert de app deze bestanden.
+350	Voorbeeld
+351	Beste + 5.1
+352	Verplaats daarna naar prullenmand
+353	Dit is geen leesbaar filmbestand
+354	De schijf voor de tijdelijke bestanden is er niet meer.
+355	Bestandsnaam
+356	De app heeft geen toestemming voor dit bestand of de map ervan.
+357	De film heeft geen audiotrack
+358	Het Homebrew-installatieprogramma is gesloten voordat Homebrew was geïnstalleerd.
+359	De map voor tijdelijke bestanden is niet bereikbaar of schrijfbeveiligd: %@\nSluit de schijf aan of kies een andere map in de instellingen onder ‘Opslag’.
+360	De app gebruikt de audio in de bovenste taal die de film heeft. Voor ondertitels gelden dezelfde talen.
+361	Deze Mac heeft het ruisfilter van Apple niet – er wordt zonder ruisonderdrukking gecodeerd.
+362	Deze map is niet bereikbaar.
+363	Deze map is schrijfbeveiligd.
+364	Deze schijf is geformatteerd met FAT32. Tijdelijke bestanden zijn groter dan 4 GB en passen daar niet op.
+365	Deze voorinstelling is ingebouwd. Dupliceer deze als je iets wilt aanpassen.
+366	Dupliceer
+367	Eigen sterkte
+368	Opslag
+369	Verwijder
+370	Pas als alle controles zijn geslaagd en de voltooide film op de doellocatie staat. Er wordt nooit iets definitief verwijderd.
+371	Weiger de film
+372	Voeg in de instellingen onder ‘Algemeen’ talen toe of sta daar de standaardaudiotrack toe.
+373	Sta de toegang toe in Systeeminstellingen onder ‘Privacy en beveiliging’ > ‘Bestanden en mappen’ en analyseer opnieuw.
+374	Installatie bezig
+375	Geïnstalleerd, maar start niet: %@
+376	Als de film er geen van heeft
+377	Schijf of map voor tijdelijke bestanden
+378	Sluit de schijf weer aan en begin opnieuw.
+379	macOS staat het lezen van dit bestand niet toe
+380	Meer kwaliteit betekent grotere bestanden. Dolby Vision kan alleen bij films met HDR10.
+381	Omhoog
+382	Naam
+383	Alleen de beste
+384	Alleen geforceerde
+385	Map
+386	Maak ruimte vrij op ‘%@’ en klik dan op ‘Hervat’.
+387	Maak ruimte vrij op ‘%@’ en klik dan op ‘Begin opnieuw’.
+388	Voorinstelling
+389	Beeld
+390	Voorinstellingen
+391	Wijzig voorinstellingen…
+392	Kwaliteit
+393	Bron
+394	De bron staat nog op de oude plek – hij kon niet naar de prullenmand worden verplaatst
+395	Voeg taal toe
+396	Talen
+397	Standaard %@
+398	Gebruik de standaardaudiotrack
+399	Sterkte
+400	Audio en ondertitels
+401	Alle in mijn talen
+402	Alle in mijn talen
+403	Geen
+404	Ga door met installeren
+405	Als je nu stopt, wordt de installatie geannuleerd. De volgende keer dat je de app opent, kun je opnieuw beginnen.
+406	Te weinig ruimte op ‘%@’
+407	Achtervoegsel
+408	Tijdelijke bestanden
+409	Tijdelijke bestanden hebben een schijf nodig die rechtstreeks op de Mac is aangesloten. Netwerkschijven werken niet.
+410	Tijdelijke bestanden niet bereikbaar
+411	Schijven zonder prullenmand, vaak netwerkschijven: de bron blijft staan.

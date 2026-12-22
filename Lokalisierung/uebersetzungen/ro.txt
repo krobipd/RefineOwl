@@ -1,0 +1,378 @@
+001	%@, forțate (%@)
+002	%@ există deja acolo
+003	%@ este gata
+004	%@ – %@, toate verificările au reușit
+005	one=%lld segment|few=%lld segmente|other=%lld de segmente
+006	%lld cadre/s
+007	one=%lld film|few=%lld filme|other=%lld de filme
+009	one=%lld canal|few=%lld canale|other=%lld de canale
+010	one=%lld problemă|few=%lld probleme|other=%lld de probleme
+011	one=%lld jurnal|few=%lld jurnale|other=%lld de jurnale
+012	one=Ștergeți %lld jurnal?|few=Ștergeți %lld jurnale?|other=Ștergeți %lld de jurnale?
+013	Gata: %lld
+015	În curs: %lld
+018	Pregătite: %lld
+019	În așteptare: %lld
+020	Omise: %lld
+022	Anulați
+023	Anulați și ieșiți
+024	Finalizare
+025	Toate jurnalele mai vechi de 30 de zile. Jurnalele filmelor în curs rămân.
+026	Toate instrumentele sunt instalate.
+027	Porniți tot
+028	Memorați ca dosar implicit
+029	Analiză
+030	Dezactivat
+031	Eliminați din listă
+032	Auto
+033	Auto: nivel de zgomot %@ (Full HD) → intensitate %@
+034	Auto: nivel de zgomot %@ → intensitate %@
+035	Auto: măsurat pentru fiecare film – intensitate %@
+036	Auto: măsurat pentru fiecare film – intensitate de la %@ la %@
+037	Auto: se va măsura pentru fiecare film
+038	Auto: prea puține cadre utilizabile, intensitate %@
+039	Benzi detectate: %lld din %lld
+040	Păstrați
+041	Cadre
+042	Imagine după decupare
+043	Videoclipul nu începe la 0 – sunetul și imaginea s-ar decala
+044	Destinația există deja: %@
+045	Nu a funcționat
+046	Fișier
+047	Durată
+048	Programul de instalare Homebrew nu este notarizat de Apple cum era de așteptat – anulat
+049	Programul de instalare Homebrew nu a putut fi descărcat
+050	Mac-ul rămâne activ până la terminarea filmului.
+051	Mac-ul rămâne activ până la terminarea filmului. Vă rugăm să nu închideți capacul MacBook-ului.
+052	Mac-ul rămâne activ până la terminarea listei.
+053	Mac-ul rămâne activ până la terminarea listei. Vă rugăm să nu închideți capacul MacBook-ului.
+054	Următorul film o măsoară încă o dată, aproximativ 2 minute
+055	Detalii
+056	Detalii · %@
+057	Fișierele temporare vor fi șterse și reveniți la selecție.
+058	Continuați totuși
+060	Dolby Vision profil 5 (fără bază HDR10) nu este acceptat
+061	Creați Dolby Vision din HDR10+
+062	Creați Dolby Vision din măsurare
+063	Inserați Dolby Vision
+064	Adăugați Dolby Vision
+065	Inserați Dolby Vision și HDR10+
+066	Salvați datele Dolby Vision și HDR10+
+067	Salvați datele Dolby Vision
+068	Unul sau mai multe filme ori dosare întregi – MKV sau MP4 cu HEVC sau H.264
+069	Reducerea zgomotului
+070	Reduceți zgomotul și codați
+071	Reduceți zgomotul, codați și măsurați luminozitatea
+072	Verificați rezultatul
+073	Lipsesc instrumente
+076	Dacă lipsește chiar Homebrew, aplicația deschide programul său oficial de instalare. Mac-ul cere o dată parola.
+077	Gata
+079	Citiți filmul
+080	Film gata
+083	Trageți filme aici
+084	Adăugați filme…
+085	Alegeți filme sau dosare (MKV sau MP4 cu HEVC sau H.264)
+086	Salvate
+088	Segmente simultane
+089	Dimensiune
+090	HDR fără spațiul de culoare BT.2020 nu este acceptat
+091	Inserați HDR10+
+092	Salvați datele HDR10+
+093	Homebrew este instalat.
+095	Se pune pe pauză după filmul curent
+096	În dosarul Filme
+097	Afișați în Finder
+099	Instalare incompletă (mai lipsește: %@)
+100	Programul de instalare s-a deschis: parcurgeți fereastra de instalare; Mac-ul cere o dată parola.
+101	Se instalează prin Homebrew: %@…
+102	Acum
+103	Instalați acum
+104	Nu s-a găsit nicio pistă video
+105	Nu s-a găsit nicio pistă audio în limbile dvs.:\n%@
+106	Faceți clic pe un film pentru a-i afișa jurnalul în Finder
+107	Codați
+108	Anulați codarea?
+110	Codarea a eșuat – detalii în jurnal
+111	Codare în curs
+113	Se descarcă programul oficial de instalare Homebrew…
+114	Filmele în curs vor fi anulate, iar fișierele lor temporare șterse. Cele gata rămân gata, restul așteaptă în listă.
+115	Ușor
+116	Listă
+117	Anulați lista?
+119	Listă gata
+120	one=Listă gata – %lld film cu probleme|few=Listă gata – %lld filme cu probleme|other=Listă gata – %lld de filme cu probleme
+121	Listă · %lld din %lld gata
+122	Ștergeți
+123	Mediu
+124	Mono
+125	Puneți pe pauză după acest film
+126	În paralel
+127	Măsurați din nou
+129	Fără reducerea zgomotului – doar codare
+130	Deschideți dosarul
+131	Locație
+132	Problemă
+133	Afișați jurnalul în Finder
+134	Jurnale
+135	Verificări
+138	Sursa nu a fost găsită: %@
+139	Alegeți sursa…
+141	Trageți pentru a schimba ordinea · plasați mai multe filme sau dosare pe fereastră
+142	Închideți
+144	Eliminați benzile negre
+146	Puternic
+147	Stereo
+148	Intensitate %@
+149	Intensitate %@ – aproximativ ca NLMeans Strong
+150	Intensitate %@ – pentru filme foarte zgomotoase
+151	Intensitate %@ – ca NLMeans Light
+152	Viteză
+153	Viteza acestui Mac
+154	Măsurați o dată viteza acestui Mac
+155	Se măsoară viteza %@
+156	Audio
+157	Inserați sunetul
+158	Inserați sunetul și capitolele
+159	Inserați sunetul și subtitrările
+160	Inserați sunetul, subtitrările și capitolele
+161	Informații de culoare necunoscute în sursă (%@/%@)
+162	Subtitrări
+163	Format video neacceptat (%@ %@) – doar HEVC sau H.264 cu 8 sau 10 biți
+165	Continuați codarea
+166	Dacă ieșiți acum, filmele în curs vor fi anulate, iar fișierele lor temporare șterse. Lista rămâne salvată.
+167	Lipsește instrumentul: %@
+168	Se verifică instrumentele…
+169	Se instalează instrumentele
+170	Alegeți
+171	Videoclipul întrețesut nu este acceptat
+172	Destinație
+173	Destinația există deja
+175	Dosar de destinație
+176	Dosar de destinație pentru filmele gata
+177	Dosarul de destinație este inaccesibil
+179	Spațiu insuficient pentru asamblare: liber %@, necesar aproximativ %@
+180	Spațiu insuficient: liber %@, necesar aproximativ %@
+181	Spațiu insuficient: liber %@, necesar aproximativ %@ (film + %@ de rezervă)
+182	Spațiu insuficient: mai puțin de %@ liberi – codarea a fost oprită înainte ca discul să se umple
+183	Înapoi
+184	toate au reușit
+185	afișați tot
+186	dezactivat
+187	creat din HDR10+
+188	din HDR10+ și măsurare proprie
+189	creat din măsurare
+190	eliminați din listă
+191	din măsurare proprie
+192	rămâne selectat până alegeți altul
+193	aprox. %@
+195	citire %@
+196	inserare
+197	detectat: %@ → %@
+198	lipsește
+199	gata pe la %@ · mai sunt aprox. %@
+200	măsurat pe %@
+201	total · gata pe la %@
+204	nu s-au detectat benzi
+205	niciunul
+206	codare %@
+208	stânga %lld px
+209	Este necesar macOS 26 sau ulterior – filtrul de zgomot Apple există doar de la macOS 26.
+210	posibil: %lld din %lld (HDR10 fără Dolby Vision)
+211	în pauză după acest film
+212	lângă sursă
+213	nu este posibil: sursei îi lipsesc valorile de mastering
+214	încă nemăsurat
+215	afișați doar problemele
+216	afișați doar cele gata
+217	afișați doar cele în curs
+218	afișați doar cele pregătite
+219	afișați doar cele în așteptare
+220	sus %lld px
+221	sau
+222	fără reducerea zgomotului
+223	verificare
+224	dreapta %lld px
+225	necunoscut
+226	jos %lld px
+227	Imagine
+228	Text
+229	rămas
+230	scurs
+231	pregătit
+232	instalat
+234	RefineOwl are nevoie de aceste programe. Cât timp lipsește ceva, nu se poate alege o sursă.
+235	one=RefineOwl · %lld film|few=RefineOwl · %lld filme|other=RefineOwl · %lld de filme
+236	în așteptare
+237	așteaptă finalizarea
+238	așteaptă analiza
+239	citire
+240	asamblare
+241	Ștergeți cele mai vechi de 30 de zile…
+242	Schimbați…
+243	preluat
+244	omis: %@
+246	Pista %lld: %@
+247	niciuna
+248	niciunul
+249	niciunul
+250	one=%lld bit|few=%lld biți|other=%lld de biți
+251	%lld px
+252	%@ s-a întrerupt la pasul „%@”
+253	one=%lld film va fi omis – %@|few=%lld filme vor fi omise – %@|other=%lld de filme vor fi omise – %@
+254	one=%lld jurnal nu a putut fi șters: %@|few=%lld jurnale nu au putut fi șterse: %@|other=%lld de jurnale nu au putut fi șterse: %@
+255	Eliberați spațiu la destinație sau alegeți alt dosar de destinație, apoi faceți clic pe Reluați.
+256	Pe volumul „%@” nu există suficient spațiu pentru film.
+257	Rezultatul ar fi eronat, de aceea nu va fi folosit.
+258	Problema a fost rezolvată.
+259	Programul %@ s-a oprit cu o eroare. Ultimele sale mesaje se află în secțiunea „Detalii tehnice”.
+260	Videoclipul codat este încă disponibil. Butonul Reluați continuă de la pasul „%@”.
+261	Filmul citit este încă disponibil. Butonul Reluați continuă de la pasul „%@”.
+262	Filmul gata, toate verificările au reușit. Se află în dosarul „RefineOwl” din dosarul Filme.
+263	Reporniți aplicația; aceasta va oferi apoi instalarea.
+265	Verificarea a găsit o abatere
+266	Măsurarea memorată nu a putut fi ștearsă: %@
+267	Această sursă nu poate fi procesată de RefineOwl.
+268	Un program a returnat ceva neașteptat. Detaliile se află în secțiunea „Detalii tehnice”.
+269	Alegeți alt dosar de destinație, apoi faceți clic pe Reluați.
+270	Alegeți alt dosar de destinație, apoi faceți clic pe Începeți de la capăt.
+271	Păstrat
+272	Analizați din nou
+273	Faceți clic pe Analizați din nou.
+274	Filme gata care nu au putut fi mutate în dosarul de destinație
+275	Citiți filmul de pe volumul „%@”
+276	Reluați
+277	Faceți clic pe Reluați pentru a repeta pasul.
+278	Mutați în dosarul de destinație
+279	Faceți clic pe un film: la o problemă se afișează mesajul, altfel jurnalul său în Finder
+280	Filme nemutate
+281	Nimic nu a rămas – rezultatele intermediare au fost șterse, deoarece alt film avea nevoie de spațiu.
+282	Nimic nu a rămas – după repornirea aplicației, fișierele temporare au dispărut.
+283	Nimic – procesarea filmului trebuie începută de la capăt.
+284	Încă nimic – butonul Reluați citește din nou filmul.
+285	OK
+286	Eliberați spațiu pe Mac, apoi faceți clic pe Reluați.
+287	Eliberați spațiu pe Mac, apoi faceți clic pe Începeți de la capăt.
+288	Afișați jurnalul
+289	Sursa nu răspunde
+290	Sursa este inaccesibilă
+291	Când volumul „%@” răspunde din nou, faceți clic pe Reluați.
+292	Când volumul „%@” este din nou accesibil, faceți clic pe Reluați.
+293	Când volumul „%@” este din nou accesibil, faceți clic pe Începeți de la capăt.
+294	Detalii tehnice
+295	Eroare neașteptată
+296	Eroare neașteptată la pasul „%@”
+297	Începeți de la capăt
+298	Faceți clic pe Începeți de la capăt.
+299	De ce
+300	Ce trebuie făcut
+301	Lipsește un instrument
+302	Fișierul de destinație există deja
+303	Dosarul de destinație nu răspunde
+304	Dosarul de destinație de pe volumul „%@” este protejat la scriere
+305	Dosar de destinație nepotrivit
+306	Dosarul de destinație este plin
+307	Schimbați dosarul de destinație…
+308	Dosarul de destinație „%@” este inaccesibil
+309	Spațiu insuficient pe Mac
+310	Analiză
+311	Creare Dolby Vision
+312	Citire
+313	Inserare
+314	Codare
+315	Verificare
+316	Salvare date
+317	Măsurare viteză
+318	Mutare
+319	Asamblare
+320	mutare %@
+321	Volumul „%@” nu a mai răspuns la pasul „%@”.
+322	Volumul „%@” folosește FAT32: fișierele de peste 4 GB nu încap pe el
+323	Volumul „%@” este formatat FAT32 și nu poate stoca fișiere mai mari de 4 GB.
+324	one=Volumul „%@” nu este accesibil – %lld film așteaptă|few=Volumul „%@” nu este accesibil – %lld filme așteaptă|other=Volumul „%@” nu este accesibil – %lld de filme așteaptă
+325	Volumul „%@” este protejat la scriere.
+326	Volumul „%@” nu a fost accesibil – scos, deconectat sau oprit.
+327	Păstrați ambele
+328	Înlocuiți
+329	Zgomot: punctul %lld din %lld
+330	Benzi negre: punctul %lld din %lld
+331	Se citesc pistele și formatul
+332	Se creează imaginea de previzualizare
+333	„%@” există deja la destinație.
+334	Sursa este incompletă
+335	Anulați codarea
+336	Anulați lista
+337	Eliminați „%@” din listă? Rezultatele intermediare vor fi șterse.
+338	Anulați
+339	%@ (modificată)
+340	%@ - copie
+341	%@ – până la %@
+342	4K – tot ce depășește Full HD
+343	General
+344	Aplicația recunoaște filmele finalizate după sufix și le omite când adăugați un dosar întreg.
+345	Resetați modificările
+346	pe Mac
+347	Stocați pe Mac
+348	Rezoluție
+349	La codare, un film are nevoie aici de până la dublul spațiului ocupat de sursă. Apoi aplicația șterge aceste fișiere.
+350	Exemplu
+351	Cea mai bună + 5.1
+352	Mutați apoi în Coș
+353	Acesta nu este un fișier de film lizibil
+354	Discul pentru fișierele temporare nu mai este disponibil.
+355	Nume fișier
+356	Aplicația nu are permisiunea de a accesa acest fișier sau dosarul lui.
+357	Filmul nu are nicio pistă audio
+358	Programul de instalare Homebrew a fost închis înainte ca Homebrew să fie instalat.
+359	Dosarul pentru fișiere temporare este inaccesibil sau protejat la scriere: %@\nConectați discul sau alegeți alt dosar în configurări, la „Stocare”.
+360	Aplicația folosește sunetul în prima limbă din listă pe care o are filmul. Subtitrările urmează aceleași limbi.
+361	Acest Mac nu are filtrul de zgomot Apple – codarea se face fără reducerea zgomotului.
+362	Acest dosar este inaccesibil.
+363	Acest dosar este protejat la scriere.
+364	Acest disc este formatat FAT32. Fișierele temporare depășesc 4 GB și nu încap acolo.
+365	Această preconfigurare este integrată. Duplicați-o pentru a o adapta.
+366	Duplicați
+367	Intensitate personalizată
+368	Stocare
+369	Eliminați
+370	Doar după ce toate verificările au reușit și filmul finalizat este la destinație. Niciodată nu se șterge nimic definitiv.
+371	Respingeți filmul
+372	Adăugați limbi în configurări, la „General”, sau permiteți acolo pista audio implicită.
+373	Permiteți accesul în Configurări sistem, la „Intimitate și securitate” > „Fișiere și dosare”, apoi faceți clic pe Analizați din nou.
+374	Instalare în curs
+375	Instalat, dar nu pornește: %@
+376	Dacă filmul nu are niciuna dintre ele
+377	Disc sau dosar pentru fișiere temporare
+378	Reconectați discul, apoi faceți clic pe Începeți de la capăt.
+379	macOS nu permite citirea acestui fișier
+380	O calitate mai bună înseamnă fișiere mai mari. Dolby Vision este posibil doar la filmele cu HDR10.
+381	Mutați în sus
+382	Nume
+383	Doar cea mai bună
+384	Doar cele forțate
+385	Dosar
+386	Eliberați spațiu pe „%@”, apoi faceți clic pe Reluați.
+387	Eliberați spațiu pe „%@”, apoi faceți clic pe Începeți de la capăt.
+388	Preconfigurare
+389	Imagine
+390	Preconfigurări
+391	Editați preconfigurările…
+392	Calitate
+393	Sursă
+394	Sursa este încă la locul ei – nu a putut fi mutată în Coș
+395	Adăugați o limbă
+396	Limbi
+397	%@ standard
+398	Folosiți pista audio implicită
+399	Intensitate
+400	Audio și subtitrări
+401	Toate în limbile mele
+402	Toate în limbile mele
+403	Niciuna
+404	Continuați instalarea
+405	Dacă ieșiți acum, instalarea va fi anulată. O puteți porni din nou la următoarea deschidere a aplicației.
+406	Spațiu insuficient pe „%@”
+407	Sufix
+408	Fișiere temporare
+409	Fișierele temporare au nevoie de un disc conectat direct la Mac. Discurile din rețea nu funcționează.
+410	Fișierele temporare sunt inaccesibile
+411	Discuri fără Coș, adesea cele din rețea: sursa rămâne la locul ei.

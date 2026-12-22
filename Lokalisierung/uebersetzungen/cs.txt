@@ -1,0 +1,378 @@
+001	%@, vynucené (%@)
+002	%@ tam už existuje
+003	%@ je hotový
+004	%@ – %@, všechny kontroly prošly
+005	one=%lld segment|few=%lld segmenty|many=%lld segmentu|other=%lld segmentů
+006	%lld sn./s
+007	one=%lld film|few=%lld filmy|many=%lld filmu|other=%lld filmů
+009	one=%lld kanál|few=%lld kanály|many=%lld kanálu|other=%lld kanálů
+010	one=%lld problém|few=%lld problémy|many=%lld problému|other=%lld problémů
+011	one=%lld protokol|few=%lld protokoly|many=%lld protokolu|other=%lld protokolů
+012	one=Smazat %lld protokol?|few=Smazat %lld protokoly?|many=Smazat %lld protokolu?|other=Smazat %lld protokolů?
+013	Hotovo: %lld
+015	Probíhá: %lld
+018	Připraveno: %lld
+019	Čeká: %lld
+020	Přeskočeno: %lld
+022	Zrušit
+023	Zrušit a ukončit
+024	Dokončování
+025	Všechny protokoly starší než 30 dní. Protokoly filmů, které právě běží, zůstanou.
+026	Všechny nástroje jsou nainstalované.
+027	Spustit vše
+028	Zapamatovat jako výchozí složku
+029	Analýza
+030	Vyp.
+031	Odebrat ze seznamu
+032	Auto
+033	Auto: úroveň šumu %@ (Full HD) → síla %@
+034	Auto: úroveň šumu %@ → síla %@
+035	Auto: měřeno pro každý film – síla %@
+036	Auto: měřeno pro každý film – síla %@ až %@
+037	Auto: bude změřeno pro každý film
+038	Auto: příliš málo použitelných snímků, síla %@
+039	Nalezené pruhy: %lld z %lld
+040	Ponechat
+041	Snímky
+042	Obraz po oříznutí
+043	Video nezačíná v čase 0 – zvuk a obraz by se posunuly
+044	Cíl už existuje: %@
+045	To se nepovedlo
+046	Soubor
+047	Délka
+048	Instalátor Homebrew není podle očekávání ověřen společností Apple – zrušeno
+049	Instalátor Homebrew se nepodařilo stáhnout
+050	Mac zůstane vzhůru, dokud film nebude hotový.
+051	Mac zůstane vzhůru, dokud film nebude hotový. Nezavírejte prosím MacBook.
+052	Mac zůstane vzhůru, dokud seznam nebude hotový.
+053	Mac zůstane vzhůru, dokud seznam nebude hotový. Nezavírejte prosím MacBook.
+054	Další film ji jednou znovu změří, asi 2 minuty
+055	Podrobnosti
+056	Podrobnosti · %@
+057	Dočasné soubory budou smazány a vrátíte se k výběru.
+058	Přesto pokračovat
+060	Dolby Vision profil 5 (bez základu HDR10) není podporován
+061	Vytvořit Dolby Vision z HDR10+
+062	Vytvořit Dolby Vision z měření
+063	Vložit Dolby Vision
+064	Přidat Dolby Vision
+065	Vložit Dolby Vision a HDR10+
+066	Uložit data Dolby Vision a HDR10+
+067	Uložit data Dolby Vision
+068	Jeden film, více filmů nebo celé složky – MKV nebo MP4 s HEVC nebo H.264
+069	Odšumění
+070	Odšumět a zakódovat
+071	Odšumět, zakódovat a změřit jas
+072	Zkontrolovat výsledek
+073	Chybí nástroje
+076	Pokud chybí samotný Homebrew, aplikace otevře jeho oficiální instalátor. Mac se jednou zeptá na vaše heslo.
+077	Hotovo
+079	Načíst film
+080	Film hotový
+083	Přetáhněte sem filmy
+084	Přidat filmy…
+085	Vyberte filmy nebo složky (MKV nebo MP4 s HEVC nebo H.264)
+086	Uloženo
+088	Souběžné segmenty
+089	Velikost
+090	HDR bez barevného prostoru BT.2020 není podporováno
+091	Vložit HDR10+
+092	Uložit data HDR10+
+093	Homebrew je nainstalovaný.
+095	Pozastaví se po aktuálním filmu
+096	Ve složce Filmy
+097	Zobrazit ve Finderu
+099	Instalace není úplná (ještě chybí: %@)
+100	Instalátor je otevřený: projděte instalační okno; Mac se jednou zeptá na vaše heslo.
+101	Instalace přes Homebrew: %@…
+102	Teď
+103	Nainstalovat
+104	Nebyla nalezena žádná video stopa
+105	Nebyla nalezena žádná zvuková stopa ve vašich jazycích:\n%@
+106	Kliknutím na film zobrazíte jeho protokol ve Finderu
+107	Zakódovat
+108	Zrušit kódování?
+110	Kódování selhalo – podrobnosti v protokolu
+111	Probíhá kódování
+113	Stahování oficiálního instalátoru Homebrew…
+114	Probíhající filmy budou zrušeny a jejich dočasné soubory smazány. Hotové zůstanou hotové, zbytek čeká v seznamu.
+115	Lehké
+116	Seznam
+117	Zrušit seznam?
+119	Seznam hotový
+120	one=Seznam hotový – %lld film s problémem|few=Seznam hotový – %lld filmy s problémem|many=Seznam hotový – %lld filmu s problémem|other=Seznam hotový – %lld filmů s problémem
+121	Seznam · %lld z %lld hotovo
+122	Smazat
+123	Střední
+124	Mono
+125	Pozastavit po tomto filmu
+126	Souběžně
+127	Změřit znovu
+129	Bez odšumění – jen kódování
+130	Otevřít složku
+131	Umístění
+132	Problém
+133	Zobrazit protokol ve Finderu
+134	Protokoly
+135	Kontroly
+138	Zdroj nebyl nalezen: %@
+139	Vybrat zdroj…
+141	Přetažením změníte pořadí · další filmy nebo složky pusťte na okno
+142	Zavřít
+144	Odstranit černé pruhy
+146	Silné
+147	Stereo
+148	Síla %@
+149	Síla %@ – zhruba jako NLMeans Strong
+150	Síla %@ – pro velmi zašuměné filmy
+151	Síla %@ – jako NLMeans Light
+152	Rychlost
+153	Rychlost tohoto Macu
+154	Jednou změřit rychlost tohoto Macu
+155	Měření rychlosti %@
+156	Zvuk
+157	Vložit zvuk
+158	Vložit zvuk a kapitoly
+159	Vložit zvuk a titulky
+160	Vložit zvuk, titulky a kapitoly
+161	Neznámé informace o barvách ve zdroji (%@/%@)
+162	Titulky
+163	Nepodporovaný formát videa (%@ %@) – jen HEVC nebo H.264 s 8 nebo 10 bity
+165	Pokračovat v kódování
+166	Když teď aplikaci ukončíte, probíhající filmy budou zrušeny a jejich dočasné soubory smazány. Seznam zůstane uložen.
+167	Chybí nástroj: %@
+168	Kontrola nástrojů…
+169	Instalace nástrojů
+170	Vybrat
+171	Prokládané video není podporováno
+172	Cíl
+173	Cíl už existuje
+175	Cílová složka
+176	Cílová složka pro hotové filmy
+177	Cílová složka není dostupná
+179	Málo místa pro sestavení: volno %@, potřeba asi %@
+180	Málo místa: volno %@, potřeba asi %@
+181	Málo místa: volno %@, potřeba asi %@ (film + rezerva %@)
+182	Málo místa: volno méně než %@ – kódování zastaveno dřív, než se disk zaplní
+183	Zpět
+184	všechny prošly
+185	zobrazit vše
+186	vyp.
+187	vytvořeno z HDR10+
+188	z HDR10+ a vlastního měření
+189	vytvořeno z měření
+190	odebrat ze seznamu
+191	z vlastního měření
+192	zůstane vybraná, dokud nevyberete jinou
+193	asi %@
+195	načítání %@
+196	vkládání
+197	nalezeno: %@ → %@
+198	chybí
+199	hotovo kolem %@ · zbývá asi %@
+200	změřeno %@
+201	celkem · hotovo kolem %@
+204	nebyly nalezeny žádné pruhy
+205	žádné
+206	kódování %@
+208	vlevo %lld px
+209	Vyžaduje macOS 26 nebo novější – filtr šumu od Applu existuje až od macOS 26.
+210	možné: %lld z %lld (HDR10 bez Dolby Vision)
+211	pozastaveno po tomto filmu
+212	vedle zdroje
+213	není možné: zdroji chybí hodnoty masteringu
+214	zatím nezměřeno
+215	zobrazit jen problémy
+216	zobrazit jen hotové
+217	zobrazit jen probíhající
+218	zobrazit jen připravené
+219	zobrazit jen čekající
+220	nahoře %lld px
+221	nebo
+222	bez odšumění
+223	kontrola
+224	vpravo %lld px
+225	neznámý
+226	dole %lld px
+227	Obraz
+228	Text
+229	zbývá
+230	uplynulo
+231	připraveno
+232	nainstalováno
+234	RefineOwl potřebuje tyto programy. Dokud něco chybí, nelze vybrat zdroj.
+235	one=RefineOwl · %lld film|few=RefineOwl · %lld filmy|many=RefineOwl · %lld filmu|other=RefineOwl · %lld filmů
+236	čeká
+237	čeká na dokončení
+238	čeká na analýzu
+239	načítání
+240	sestavování
+241	Smazat starší než 30 dní…
+242	Změnit…
+243	převzato
+244	přeskočeno: %@
+246	Stopa %lld: %@
+247	žádné
+248	žádné
+249	žádné
+250	one=%lld bit|few=%lld bity|many=%lld bitu|other=%lld bitů
+251	%lld px
+252	Program %@ selhal v kroku „%@“
+253	one=Přeskočí se %lld film – %@|few=Přeskočí se %lld filmy – %@|many=Přeskočí se %lld filmu – %@|other=Přeskočí se %lld filmů – %@
+254	one=Nepodařilo se smazat %lld protokol: %@|few=Nepodařilo se smazat %lld protokoly: %@|many=Nepodařilo se smazat %lld protokolu: %@|other=Nepodařilo se smazat %lld protokolů: %@
+255	Uvolněte místo v cíli nebo vyberte jinou cílovou složku a pak klikněte na Pokračovat.
+256	Na svazku „%@“ není dost místa pro film.
+257	Výsledek by byl vadný, a proto se nepoužije.
+258	Problém je vyřešen.
+259	Program %@ skončil s chybou. Jeho poslední zprávy najdete v části „Technické podrobnosti“.
+260	Zakódované video je stále k dispozici. Tlačítko Pokračovat naváže krokem „%@“.
+261	Načtený film je stále k dispozici. Tlačítko Pokračovat naváže krokem „%@“.
+262	Hotový film, všechny kontroly prošly. Najdete ho ve složce „RefineOwl“ ve své složce Filmy.
+263	Spusťte aplikaci znovu, potom nabídne instalaci.
+265	Kontrola zjistila odchylku
+266	Uložené měření se nepodařilo smazat: %@
+267	Tento zdroj RefineOwl nedokáže zpracovat.
+268	Některý program vrátil něco neočekávaného. Podrobnosti najdete v části „Technické podrobnosti“.
+269	Vyberte jinou cílovou složku a pak klikněte na Pokračovat.
+270	Vyberte jinou cílovou složku a pak klikněte na Začít znovu.
+271	Zachováno
+272	Analyzovat znovu
+273	Klikněte na Analyzovat znovu.
+274	Hotové filmy, které se nepodařilo přesunout do cílové složky
+275	Načíst film ze svazku „%@“
+276	Pokračovat
+277	Klikněte na Pokračovat a krok se zopakuje.
+278	Přesunout do cílové složky
+279	Kliknutím na film zobrazíte při problému hlášení, jinak jeho protokol ve Finderu
+280	Nepřesunuté filmy
+281	Už nic – mezivýsledky byly smazány, protože místo potřeboval jiný film.
+282	Už nic – po restartu aplikace jsou dočasné soubory pryč.
+283	Nic – zpracování filmu musí začít znovu.
+284	Zatím nic – tlačítko Pokračovat načte film znovu.
+285	OK
+286	Uvolněte místo na Macu a pak klikněte na Pokračovat.
+287	Uvolněte místo na Macu a pak klikněte na Začít znovu.
+288	Zobrazit protokol
+289	Zdroj neodpovídá
+290	Zdroj není dostupný
+291	Jakmile svazek „%@“ znovu odpoví, klikněte na Pokračovat.
+292	Jakmile bude svazek „%@“ znovu dostupný, klikněte na Pokračovat.
+293	Jakmile bude svazek „%@“ znovu dostupný, klikněte na Začít znovu.
+294	Technické podrobnosti
+295	Neočekávaná chyba
+296	Neočekávaná chyba v kroku „%@“
+297	Začít znovu
+298	Klikněte na Začít znovu.
+299	Proč
+300	Co dělat
+301	Chybí nástroj
+302	Cílový soubor už existuje
+303	Cílová složka neodpovídá
+304	Cílová složka na svazku „%@“ je chráněná proti zápisu
+305	Nevhodná cílová složka
+306	Cílová složka je plná
+307	Změnit cílovou složku…
+308	Cílová složka „%@“ není dostupná
+309	Málo místa na Macu
+310	Analýza
+311	Vytváření Dolby Vision
+312	Načítání
+313	Vkládání
+314	Kódování
+315	Kontrola
+316	Ukládání dat
+317	Měření rychlosti
+318	Přesouvání
+319	Sestavování
+320	přesouvání %@
+321	Svazek „%@“ přestal v kroku „%@“ odpovídat.
+322	Svazek „%@“ používá FAT32: soubory nad 4 GB se na něj nevejdou
+323	Svazek „%@“ je naformátovaný v systému FAT32 a nemůže ukládat soubory větší než 4 GB.
+324	one=Svazek „%@“ není dostupný – %lld film čeká|few=Svazek „%@“ není dostupný – %lld filmy čekají|many=Svazek „%@“ není dostupný – %lld filmu čeká|other=Svazek „%@“ není dostupný – %lld filmů čeká
+325	Svazek „%@“ je chráněný proti zápisu.
+326	Svazek „%@“ nebyl dostupný – vytažený, odpojený nebo vypnutý.
+327	Ponechat obě
+328	Nahradit
+329	Šum: bod %lld z %lld
+330	Černé pruhy: bod %lld z %lld
+331	Načítání stop a formátu
+332	Vytváření náhledu
+333	„%@“ už v cíli existuje.
+334	Zdroj je neúplný
+335	Zrušit kódování
+336	Zrušit seznam
+337	Odebrat „%@“ ze seznamu? Mezivýsledky budou smazány.
+338	Zrušit
+339	%@ (změněno)
+340	%@ – kopie
+341	%@ – do %@
+342	4K – vše nad Full HD
+343	Obecné
+344	Aplikace pozná hotové filmy podle dodatku k názvu a vynechá je, když přidáte celou složku.
+345	Vrátit změny
+346	na Macu
+347	Ukládat na Mac
+348	Rozlišení
+349	Při kódování tu film potřebuje až dvakrát tolik místa co zdroj. Potom aplikace tyto soubory smaže.
+350	Příklad
+351	Nejlepší + 5.1
+352	Potom přesunout do koše
+353	Toto není čitelný filmový soubor
+354	Disk pro dočasné soubory už není k dispozici.
+355	Název souboru
+356	Aplikace nemá oprávnění k tomuto souboru nebo jeho složce.
+357	Film nemá žádnou zvukovou stopu
+358	Instalátor Homebrew byl zavřen dřív, než se Homebrew nainstaloval.
+359	Složka pro dočasné soubory není dostupná nebo je chráněná proti zápisu: %@\nPřipojte disk nebo v nastavení v části „Úložiště“ vyberte jinou složku.
+360	Aplikace použije zvuk v prvním jazyce ze seznamu, který film obsahuje. Titulky se řídí stejnými jazyky.
+361	Tento Mac nemá filtr šumu od Applu – kóduje se bez odšumění.
+362	Tato složka není dostupná.
+363	Tato složka je chráněná proti zápisu.
+364	Tento disk má formát FAT32. Dočasné soubory jsou větší než 4 GB a nevejdou se tam.
+365	Tato předvolba je vestavěná. Chcete-li ji upravit, duplikujte ji.
+366	Duplikovat
+367	Vlastní síla
+368	Úložiště
+369	Odebrat
+370	Až když všechny kontroly projdou a hotový film bude v cíli. Nic se nikdy nesmaže natrvalo.
+371	Odmítnout film
+372	V nastavení v části „Obecné“ přidejte jazyky nebo tam povolte výchozí zvukovou stopu.
+373	Povolte přístup v Nastavení systému v části „Soukromí a zabezpečení“ > „Soubory a složky“ a pak klikněte na Analyzovat znovu.
+374	Probíhá instalace
+375	Nainstalováno, ale nespustí se: %@
+376	Když ve filmu žádný z nich není
+377	Disk nebo složka pro dočasné soubory
+378	Znovu připojte disk a pak klikněte na Začít znovu.
+379	macOS nepovoluje čtení tohoto souboru
+380	Vyšší kvalita znamená větší soubory. Dolby Vision je možné jen u filmů s HDR10.
+381	Posunout nahoru
+382	Název
+383	Jen nejlepší
+384	Jen vynucené
+385	Složka
+386	Uvolněte místo na disku „%@“ a pak klikněte na Pokračovat.
+387	Uvolněte místo na disku „%@“ a pak klikněte na Začít znovu.
+388	Předvolba
+389	Obraz
+390	Předvolby
+391	Upravit předvolby…
+392	Kvalita
+393	Zdroj
+394	Zdroj je stále na původním místě – nepodařilo se ho přesunout do koše
+395	Přidat jazyk
+396	Jazyky
+397	Standard %@
+398	Použít výchozí zvukovou stopu
+399	Síla
+400	Zvuk a titulky
+401	Všechny v mých jazycích
+402	Všechny v mých jazycích
+403	Žádné
+404	Pokračovat v instalaci
+405	Když teď aplikaci ukončíte, instalace se zruší. Při příštím spuštění ji můžete začít znovu.
+406	Málo místa na disku „%@“
+407	Dodatek k názvu
+408	Dočasné soubory
+409	Dočasné soubory potřebují disk připojený přímo k Macu. Síťové disky nelze použít.
+410	Dočasné soubory nejsou dostupné
+411	Disky bez koše, často síťové: zdroj zůstane na místě.

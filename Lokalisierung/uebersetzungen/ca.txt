@@ -1,0 +1,378 @@
+001	%@ forçats (%@)
+002	%@ ja existeix allà
+003	%@ està acabat
+004	%@ – %@, totes les comprovacions superades
+005	one=%lld segment|other=%lld segments
+006	%lld fps
+007	one=%lld pel·lícula|other=%lld pel·lícules
+009	one=%lld canal|other=%lld canals
+010	one=%lld problema|other=%lld problemes
+011	one=%lld registre|other=%lld registres
+012	one=Vols eliminar %lld registre?|other=Vols eliminar %lld registres?
+013	Acabades: %lld
+015	En curs: %lld
+018	Preparades: %lld
+019	En espera: %lld
+020	Omeses: %lld
+022	Cancel·la
+023	Cancel·la i surt
+024	Finalitzant
+025	Tots els registres de més de 30 dies. Es conserven els registres de les pel·lícules en curs.
+026	Totes les eines estan instal·lades.
+027	Inicia-ho tot
+028	Recorda com a carpeta per omissió
+029	Anàlisi
+030	Desactivat
+031	Treu de la llista
+032	Auto
+033	Auto: nivell de soroll %@ (Full HD) → intensitat %@
+034	Auto: nivell de soroll %@ → intensitat %@
+035	Auto: mesurat per pel·lícula – intensitat %@
+036	Auto: mesurat per pel·lícula – intensitat de %@ a %@
+037	Auto: es mesura a cada pel·lícula
+038	Auto: massa pocs fotogrames útils, intensitat %@
+039	Franges detectades: %lld de %lld
+040	Conserva
+041	Fotogrames
+042	Imatge després de retallar
+043	El vídeo no comença a 0 – l’àudio i la imatge es desplaçarien
+044	La destinació ja existeix: %@
+045	No ha funcionat
+046	Arxiu
+047	Durada
+048	L’instal·lador de Homebrew no està notaritzat per Apple com s’esperava – cancel·lat
+049	No s’ha pogut descarregar l’instal·lador de Homebrew
+050	El Mac es manté actiu fins que s’acabi la pel·lícula.
+051	El Mac es manté actiu fins que s’acabi la pel·lícula. No tanquis el MacBook.
+052	El Mac es manté actiu fins que s’acabi la llista.
+053	El Mac es manté actiu fins que s’acabi la llista. No tanquis el MacBook.
+054	La propera pel·lícula ho torna a mesurar un cop, uns 2 minuts
+055	Detalls
+056	Detalls · %@
+057	Els arxius temporals s’eliminaran i tornaràs a la selecció.
+058	Continua igualment
+060	El perfil 5 de Dolby Vision (sense base HDR10) no és compatible
+061	Crea Dolby Vision a partir d’HDR10+
+062	Crea Dolby Vision a partir de la mesura
+063	Insereix Dolby Vision
+064	Afegeix Dolby Vision
+065	Insereix Dolby Vision i HDR10+
+066	Desa les dades de Dolby Vision i HDR10+
+067	Desa les dades de Dolby Vision
+068	Una o diverses pel·lícules, o carpetes senceres – MKV o MP4 amb HEVC o H.264
+069	Reducció de soroll
+070	Redueix el soroll i codifica
+071	Redueix el soroll, codifica i mesura la brillantor
+072	Comprova el resultat
+073	Falten eines
+076	Si falta el mateix Homebrew, l’app n’obre l’instal·lador oficial. El Mac et demana la contrasenya un cop.
+077	Acabat
+079	Llegeix la pel·lícula
+080	Pel·lícula acabada
+083	Arrossega pel·lícules aquí
+084	Afegeix pel·lícules…
+085	Tria pel·lícules o carpetes (MKV o MP4 amb HEVC o H.264)
+086	Desats
+088	Segments simultanis
+089	Mida
+090	L’HDR sense espai de color BT.2020 no és compatible
+091	Insereix HDR10+
+092	Desa les dades d’HDR10+
+093	Homebrew està instal·lat.
+095	Es posarà en pausa després de la pel·lícula actual
+096	A la carpeta Vídeos
+097	Mostra al Finder
+099	Instal·lació incompleta (encara falta: %@)
+100	S’ha obert l’instal·lador: segueix la finestra d’instal·lació; el Mac et demana la contrasenya un cop.
+101	S’està instal·lant amb Homebrew: %@…
+102	Ara
+103	Instal·la ara
+104	No s’ha trobat cap pista de vídeo
+105	No s’ha trobat cap pista d’àudio en els teus idiomes:\n%@
+106	Fes clic a una pel·lícula per mostrar-ne el registre al Finder
+107	Codifica
+108	Vols cancel·lar la codificació?
+110	La codificació ha fallat – detalls al registre
+111	Codificació en curs
+113	S’està descarregant l’instal·lador oficial de Homebrew…
+114	Les pel·lícules en curs es cancel·laran i se n’eliminaran els arxius temporals. Les acabades es queden acabades; la resta espera a la llista.
+115	Lleu
+116	Llista
+117	Vols cancel·lar la llista?
+119	Llista acabada
+120	one=Llista acabada – %lld pel·lícula amb problemes|other=Llista acabada – %lld pel·lícules amb problemes
+121	Llista · %lld de %lld acabades
+122	Elimina
+123	Mitjà
+124	Mono
+125	Posa en pausa després d’aquesta pel·lícula
+126	En paral·lel
+127	Torna a mesurar
+129	Sense reducció de soroll – només codificar
+130	Obre la carpeta
+131	Ubicació
+132	Problema
+133	Mostra el registre al Finder
+134	Registres
+135	Comprovacions
+138	No s’ha trobat l’origen: %@
+139	Tria l’origen…
+141	Arrossega per canviar l’ordre · deixa anar més pel·lícules o carpetes a la finestra
+142	Tanca
+144	Elimina les franges negres
+146	Fort
+147	Estèreo
+148	Intensitat %@
+149	Intensitat %@ – semblant a NLMeans Strong
+150	Intensitat %@ – per a pel·lícules amb molt de soroll
+151	Intensitat %@ – com NLMeans Light
+152	Velocitat
+153	Velocitat d’aquest Mac
+154	Mesura un cop la velocitat d’aquest Mac
+155	S’està mesurant la velocitat %@
+156	Àudio
+157	Insereix l’àudio
+158	Insereix l’àudio i els capítols
+159	Insereix l’àudio i els subtítols
+160	Insereix l’àudio, els subtítols i els capítols
+161	Informació de color desconeguda a l’origen (%@/%@)
+162	Subtítols
+163	Format de vídeo no compatible (%@ %@) – només HEVC o H.264 amb 8 o 10 bits
+165	Continua codificant
+166	Si surts ara, les pel·lícules en curs es cancel·laran i se n’eliminaran els arxius temporals. La llista queda desada.
+167	Falta l’eina: %@
+168	S’estan comprovant les eines…
+169	S’estan instal·lant les eines
+170	Tria
+171	El vídeo entrellaçat no és compatible
+172	Destinació
+173	La destinació ja existeix
+175	Carpeta de destinació
+176	Carpeta de destinació per a les pel·lícules acabades
+177	Carpeta de destinació inaccessible
+179	No hi ha prou espai per a l’assemblatge: %@ lliures, calen uns %@
+180	No hi ha prou espai: %@ lliures, calen uns %@
+181	No hi ha prou espai: %@ lliures, calen uns %@ (pel·lícula + %@ de reserva)
+182	No hi ha prou espai: menys de %@ lliures – codificació aturada abans que el disc s’ompli
+183	Enrere
+184	totes superades
+185	mostra-ho tot
+186	desactivat
+187	creat a partir d’HDR10+
+188	a partir d’HDR10+ i mesura pròpia
+189	creat a partir de la mesura
+190	treu de la llista
+191	a partir de mesura pròpia
+192	es manté seleccionada fins que en triïs una altra
+193	aprox. %@
+195	llegint %@
+196	inserint
+197	detectat: %@ → %@
+198	falta
+199	llest cap a les %@ · falten aprox. %@
+200	mesurat el %@
+201	total · llest cap a les %@
+204	no s’han detectat franges
+205	cap
+206	codificant %@
+208	esquerra %lld px
+209	Cal el macOS 26 o posterior – el filtre de soroll d’Apple només existeix a partir del macOS 26.
+210	possible: %lld de %lld (HDR10 sense Dolby Vision)
+211	en pausa després d’aquesta pel·lícula
+212	al costat de l’origen
+213	no és possible: a l’origen li falten els valors de masterització
+214	encara no mesurat
+215	mostra només els problemes
+216	mostra només les acabades
+217	mostra només les que estan en curs
+218	mostra només les preparades
+219	mostra només les que esperen
+220	dalt %lld px
+221	o
+222	sense reducció de soroll
+223	comprovant
+224	dreta %lld px
+225	desconegut
+226	baix %lld px
+227	Imatge
+228	Text
+229	restant
+230	transcorregut
+231	preparada
+232	instal·lat
+234	RefineOwl necessita aquests programes. Mentre en falti algun, no es pot triar cap origen.
+235	one=RefineOwl · %lld pel·lícula|other=RefineOwl · %lld pel·lícules
+236	en espera
+237	esperant per finalitzar
+238	esperant l’anàlisi
+239	llegint
+240	assemblant
+241	Elimina els de més de 30 dies…
+242	Canvia…
+243	conservat
+244	omesa: %@
+246	Pista %lld: %@
+247	cap
+248	cap
+249	cap
+250	%lld bits
+251	%lld px
+252	%@ s’ha aturat al pas “%@”
+253	one=S’ometrà %lld pel·lícula – %@|other=S’ometran %lld pel·lícules – %@
+254	one=No s’ha pogut eliminar %lld registre: %@|other=No s’han pogut eliminar %lld registres: %@
+255	Allibera espai a la destinació o tria una altra carpeta de destinació i després fes clic a “Reprèn”.
+256	No hi ha prou espai a “%@” per a la pel·lícula.
+257	El resultat seria defectuós i per això no s’utilitza.
+258	El problema s’ha resolt.
+259	El programa %@ s’ha aturat amb un error. Els seus últims missatges són a “Detalls tècnics”.
+260	El vídeo codificat encara hi és. En fer clic a “Reprèn”, el procés continua al pas “%@”.
+261	La pel·lícula llegida encara hi és. En fer clic a “Reprèn”, el procés continua al pas “%@”.
+262	La pel·lícula acabada, totes les comprovacions superades. És a la carpeta “RefineOwl” de la teva carpeta Vídeos.
+263	Reinicia l’app; aleshores t’oferirà la instal·lació.
+265	La comprovació ha trobat una discrepància
+266	No s’ha pogut eliminar la mesura desada: %@
+267	RefineOwl no pot processar aquest origen.
+268	Un programa ha retornat alguna cosa inesperada. Els detalls són a “Detalls tècnics”.
+269	Tria una altra carpeta de destinació i després fes clic a “Reprèn”.
+270	Tria una altra carpeta de destinació i després fes clic a “Torna a començar”.
+271	Conservat
+272	Torna a analitzar
+273	Fes clic a “Torna a analitzar”.
+274	Pel·lícules acabades que no s’han pogut traslladar a la carpeta de destinació
+275	Llegeix la pel·lícula de “%@”
+276	Reprèn
+277	Fes clic a “Reprèn” per tornar a provar el pas.
+278	Trasllada a la carpeta de destinació
+279	Fes clic a una pel·lícula per mostrar-ne el missatge si té un problema o, si no, el registre al Finder
+280	Pel·lícules no traslladades
+281	Ja no queda res – s’ha eliminat l’estat intermedi perquè una altra pel·lícula necessitava l’espai.
+282	Ja no queda res – després de reiniciar l’app, els arxius temporals ja no hi són.
+283	Res – la pel·lícula ha de tornar a començar.
+284	Encara res – en fer clic a “Reprèn”, la pel·lícula es torna a llegir.
+285	D’acord
+286	Allibera espai al Mac i després fes clic a “Reprèn”.
+287	Allibera espai al Mac i després fes clic a “Torna a començar”.
+288	Mostra el registre
+289	L’origen no respon
+290	Origen inaccessible
+291	Quan “%@” torni a respondre, fes clic a “Reprèn”.
+292	Quan “%@” torni a estar accessible, fes clic a “Reprèn”.
+293	Quan “%@” torni a estar accessible, fes clic a “Torna a començar”.
+294	Detalls tècnics
+295	Error inesperat
+296	Error inesperat al pas “%@”
+297	Torna a començar
+298	Fes clic a “Torna a començar”.
+299	Per què
+300	Què cal fer
+301	Falta l’eina
+302	L’arxiu de destinació ja existeix
+303	La carpeta de destinació no respon
+304	La carpeta de destinació de “%@” és només de lectura
+305	Carpeta de destinació no adequada
+306	Carpeta de destinació plena
+307	Canvia la carpeta de destinació…
+308	La carpeta de destinació “%@” no és accessible
+309	No hi ha prou espai al Mac
+310	Anàlisi
+311	Creació de Dolby Vision
+312	Lectura
+313	Inserció
+314	Codificació
+315	Comprovació
+316	Desament de dades
+317	Mesura de la velocitat
+318	Trasllat
+319	Assemblatge
+320	traslladant %@
+321	“%@” ha deixat de respondre al pas “%@”.
+322	“%@” és FAT32: els arxius de més de 4 GB no hi caben
+323	“%@” està formatat en FAT32 i no pot desar arxius de més de 4 GB.
+324	one=“%@” no és accessible – %lld pel·lícula en espera|other=“%@” no és accessible – %lld pel·lícules en espera
+325	“%@” és només de lectura.
+326	“%@” no era accessible – desendollat, desconnectat o apagat.
+327	Conserva ambdós
+328	Substitueix
+329	Soroll: punt %lld de %lld
+330	Franges negres: punt %lld de %lld
+331	S’estan llegint les pistes i el format
+332	S’està creant la imatge de previsualització
+333	“%@” ja existeix a la destinació.
+334	L’origen està incomplet
+335	Cancel·la la codificació
+336	Cancel·la la llista
+337	Vols treure “%@” de la llista? S’eliminarà l’estat intermedi.
+338	Cancel·la
+339	%@ (modificada)
+340	%@ còpia
+341	%@ – fins a %@
+342	4K – tot el que supera Full HD
+343	General
+344	L’app reconeix les pel·lícules acabades pel sufix i les omet quan afegeixes una carpeta sencera.
+345	Desfés els canvis
+346	al Mac
+347	Desa al Mac
+348	Resolució
+349	En codificar, una pel·lícula necessita aquí fins al doble d’espai que l’origen. Després, l’app elimina aquests arxius.
+350	Exemple
+351	La millor + 5.1
+352	Trasllada després a la paperera
+353	No és un arxiu de pel·lícula llegible
+354	El disc dels arxius temporals ja no hi és.
+355	Nom de l’arxiu
+356	L’app no té permís per accedir a aquest arxiu o a la seva carpeta.
+357	La pel·lícula no té cap pista d’àudio
+358	L’instal·lador de Homebrew s’ha tancat abans que Homebrew estigués instal·lat.
+359	La carpeta d’arxius temporals no és accessible o és només de lectura: %@\nConnecta el disc o tria una altra carpeta a la configuració, a “Emmagatzematge”.
+360	L’app fa servir l’àudio en el primer idioma de la llista que tingui la pel·lícula. Els subtítols segueixen els mateixos idiomes.
+361	Aquest Mac no té el filtre de soroll d’Apple – es codifica sense reducció de soroll.
+362	Aquesta carpeta no és accessible.
+363	Aquesta carpeta és només de lectura.
+364	Aquest disc té el format FAT32. Els arxius temporals superen els 4 GB i no hi caben.
+365	Aquesta preconfiguració ve integrada. Duplica-la per adaptar-la.
+366	Duplica
+367	Intensitat personalitzada
+368	Emmagatzematge
+369	Elimina
+370	Només quan s’hagin superat totes les comprovacions i la pel·lícula acabada sigui a la destinació. Mai no s’elimina res definitivament.
+371	Rebutja la pel·lícula
+372	Afegeix idiomes a la configuració, a “General”, o permet-hi la pista d’àudio per omissió.
+373	Permet l’accés a la configuració del sistema, a “Privacitat i seguretat” > “Arxius i carpetes”, i després fes clic a “Torna a analitzar”.
+374	Instal·lació en curs
+375	Instal·lat, però no s’obre: %@
+376	Si la pel·lícula no en té cap
+377	Disc o carpeta per als arxius temporals
+378	Torna a connectar el disc i després fes clic a “Torna a començar”.
+379	El macOS no permet llegir aquest arxiu
+380	Més qualitat vol dir arxius més grans. El Dolby Vision només és possible amb pel·lícules en HDR10.
+381	Mou amunt
+382	Nom
+383	Només la millor
+384	Només els forçats
+385	Carpeta
+386	Allibera espai a “%@” i després fes clic a “Reprèn”.
+387	Allibera espai a “%@” i després fes clic a “Torna a començar”.
+388	Preconfiguració
+389	Imatge
+390	Preconfiguracions
+391	Edita les preconfiguracions…
+392	Qualitat
+393	Origen
+394	L’origen encara és al seu lloc – no s’ha pogut traslladar a la paperera
+395	Afegeix un idioma
+396	Idiomes
+397	%@ estàndard
+398	Fes servir la pista d’àudio per omissió
+399	Intensitat
+400	Àudio i subtítols
+401	Totes en els meus idiomes
+402	Tots en els meus idiomes
+403	Cap
+404	Continua instal·lant
+405	Si surts ara, la instal·lació es cancel·larà. La podràs tornar a iniciar la propera vegada que obris l’app.
+406	No hi ha prou espai a “%@”
+407	Sufix
+408	Arxius temporals
+409	Els arxius temporals necessiten un disc connectat directament al Mac. Els discos de xarxa no funcionen.
+410	Arxius temporals inaccessibles
+411	Discos sense paperera, sovint els de xarxa: l’origen es queda al seu lloc.

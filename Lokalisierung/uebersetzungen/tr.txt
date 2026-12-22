@@ -1,0 +1,378 @@
+001	%@ zorunlu (%@)
+002	%@ orada zaten var
+003	%@ tamamlandı
+004	%@ – %@, tüm kontroller başarılı
+005	one=%lld parça|other=%lld parça
+006	%lld kare/sn
+007	one=%lld film|other=%lld film
+009	one=%lld kanal|other=%lld kanal
+010	one=%lld sorun|other=%lld sorun
+011	one=%lld günlük|other=%lld günlük
+012	one=%lld günlük silinsin mi?|other=%lld günlük silinsin mi?
+013	%lld tamamlandı
+015	%lld sürüyor
+018	%lld hazır
+019	%lld bekliyor
+020	%lld atlandı
+022	İptal Et
+023	İptal Et ve Çık
+024	Tamamlanıyor
+025	30 günden eski tüm günlükler. Süren filmlerin günlükleri korunur.
+026	Tüm araçlar yüklü.
+027	Tümünü Başlat
+028	Varsayılan klasör olarak hatırla
+029	Analiz
+030	Kapalı
+031	Listeden Kaldır
+032	Otomatik
+033	Otomatik: gürültü düzeyi %@ (Full HD) → şiddet %@
+034	Otomatik: gürültü düzeyi %@ → şiddet %@
+035	Otomatik: film başına ölçüldü – şiddet %@
+036	Otomatik: film başına ölçüldü – şiddet %@ ile %@ arası
+037	Otomatik: her film için ölçülecek
+038	Otomatik: kullanılabilir kare çok az, şiddet %@
+039	Bulunan bantlar: %lld / %lld
+040	Sakla
+041	Kareler
+042	Kırpma sonrası görüntü
+043	Video 0’da başlamıyor – ses ve görüntü kayardı
+044	Hedef zaten var: %@
+045	Bu işe yaramadı
+046	Dosya
+047	Süre
+048	Homebrew yükleyicisi beklendiği gibi Apple tarafından onaylanmamış – iptal edildi
+049	Homebrew yükleyicisi indirilemedi
+050	Mac, film bitene kadar uyanık kalır.
+051	Mac, film bitene kadar uyanık kalır. Lütfen MacBook’un kapağını kapatmayın.
+052	Mac, liste bitene kadar uyanık kalır.
+053	Mac, liste bitene kadar uyanık kalır. Lütfen MacBook’un kapağını kapatmayın.
+054	Sonraki film bunu bir kez daha ölçer, yaklaşık 2 dakika
+055	Ayrıntılar
+056	Ayrıntılar · %@
+057	Geçici dosyalar silinir ve seçime geri dönersiniz.
+058	Yine de Devam Et
+060	Dolby Vision profil 5 (HDR10 tabanı olmadan) desteklenmiyor
+061	HDR10+’dan Dolby Vision oluştur
+062	Ölçümden Dolby Vision oluştur
+063	Dolby Vision ekle
+064	Dolby Vision ekle
+065	Dolby Vision ve HDR10+ ekle
+066	Dolby Vision ve HDR10+ verilerini kaydet
+067	Dolby Vision verilerini kaydet
+068	Tek film, birkaç film ya da komple klasörler – HEVC veya H.264 içeren MKV veya MP4
+069	Gürültü azaltma
+070	Gürültüyü azalt ve kodla
+071	Gürültüyü azalt, kodla ve parlaklığı ölç
+072	Sonucu kontrol et
+073	Araçlar eksik
+076	Homebrew’un kendisi eksikse uygulama resmi yükleyicisini açar. Mac parolanızı bir kez sorar.
+077	Tamamlandı
+079	Filmi oku
+080	Film Tamamlandı
+083	Filmleri buraya sürükleyin
+084	Film Ekle…
+085	Film veya klasör seçin (HEVC veya H.264 içeren MKV veya MP4)
+086	Kayıtlı
+088	Eşzamanlı parçalar
+089	Boyut
+090	BT.2020 renk alanı olmayan HDR desteklenmiyor
+091	HDR10+ ekle
+092	HDR10+ verilerini kaydet
+093	Homebrew yüklü.
+095	Geçerli filmden sonra duraklatılacak
+096	Filmler klasöründe
+097	Finder’da Göster
+099	Yükleme tamamlanmadı (hâlâ eksik: %@)
+100	Yükleyici açıldı: lütfen yükleme penceresindeki adımları izleyin; Mac parolanızı bir kez sorar.
+101	Homebrew ile yükleniyor: %@…
+102	Şimdi
+103	Şimdi Yükle
+104	Video izi bulunamadı
+105	Dillerinizde ses izi bulunamadı:\n%@
+106	Günlüğünü Finder’da göstermek için bir filme tıklayın
+107	Kodla
+108	Kodlama iptal edilsin mi?
+110	Kodlama başarısız – ayrıntılar günlükte
+111	Kodlama Sürüyor
+113	Resmi Homebrew yükleyicisi indiriliyor…
+114	Süren filmler iptal edilir ve geçici dosyaları silinir. Bitmiş olanlar bitmiş kalır, kalanlar listede bekler.
+115	Hafif
+116	Liste
+117	Liste iptal edilsin mi?
+119	Liste Tamamlandı
+120	one=Liste tamamlandı – %lld filmde sorun var|other=Liste tamamlandı – %lld filmde sorun var
+121	Liste · %lld / %lld tamamlandı
+122	Sil
+123	Orta
+124	Mono
+125	Bu Filmden Sonra Duraklat
+126	Aynı anda
+127	Yeniden Ölç
+129	Gürültü azaltma yok – yalnızca kodlama
+130	Klasörü Aç
+131	Konum
+132	Sorun
+133	Günlüğü Finder’da Göster
+134	Günlükler
+135	Kontroller
+138	Kaynak bulunamadı: %@
+139	Kaynak Seç…
+141	Sırayı değiştirmek için sürükleyin · pencereye başka filmler veya klasörler bırakın
+142	Kapat
+144	Siyah bantları kaldır
+146	Güçlü
+147	Stereo
+148	Şiddet %@
+149	Şiddet %@ – aşağı yukarı NLMeans Strong gibi
+150	Şiddet %@ – çok gürültülü filmler için
+151	Şiddet %@ – NLMeans Light gibi
+152	Hız
+153	Bu Mac’in Hızı
+154	Bu Mac’in hızını bir kez ölç
+155	Hız ölçülüyor %@
+156	Ses
+157	Sesi ekle
+158	Ses ve bölümleri ekle
+159	Ses ve altyazıları ekle
+160	Ses, altyazı ve bölümleri ekle
+161	Kaynakta bilinmeyen renk bilgisi (%@/%@)
+162	Altyazılar
+163	Video biçimi desteklenmiyor (%@ %@) – yalnızca 8 veya 10 bit HEVC ya da H.264
+165	Kodlamaya Devam Et
+166	Şimdi çıkarsanız süren filmler iptal edilir ve geçici dosyaları silinir. Liste kayıtlı kalır.
+167	Araç eksik: %@
+168	Araçlar kontrol ediliyor…
+169	Araçlar yükleniyor
+170	Seç
+171	Geçmeli video desteklenmiyor
+172	Hedef
+173	Hedef zaten var
+175	Hedef Klasör
+176	Bitmiş filmler için hedef klasör
+177	Hedef klasöre ulaşılamıyor
+179	Birleştirme için yer yetersiz: %@ boş, yaklaşık %@ gerekli
+180	Yer yetersiz: %@ boş, yaklaşık %@ gerekli
+181	Yer yetersiz: %@ boş, yaklaşık %@ gerekli (film + %@ yedek)
+182	Yer yetersiz: %@ altında boş alan – kodlama disk dolmadan durduruldu
+183	Geri
+184	tümü başarılı
+185	tümünü göster
+186	kapalı
+187	HDR10+’dan oluşturuldu
+188	HDR10+ ve kendi ölçümünden
+189	ölçümden oluşturuldu
+190	listeden kaldır
+191	kendi ölçümünden
+192	başka birini seçene kadar seçili kalır
+193	yaklaşık %@
+195	okunuyor %@
+196	ekleniyor
+197	algılandı: %@ → %@
+198	eksik
+199	%@ civarı biter · yaklaşık %@ kaldı
+200	%@ tarihinde ölçüldü
+201	toplam · %@ civarı biter
+204	bant algılanmadı
+205	yok
+206	kodlanıyor %@
+208	sol %lld piksel
+209	macOS 26 veya üstü gerekli – Apple’ın gürültü filtresi yalnızca macOS 26’dan itibaren var.
+210	mümkün: %lld / %lld (Dolby Vision olmayan HDR10)
+211	bu filmden sonra duraklatıldı
+212	kaynağın yanında
+213	mümkün değil: kaynakta mastering değerleri eksik
+214	henüz ölçülmedi
+215	yalnızca sorunları göster
+216	yalnızca tamamlananları göster
+217	yalnızca sürenleri göster
+218	yalnızca hazır olanları göster
+219	yalnızca bekleyenleri göster
+220	üst %lld piksel
+221	veya
+222	gürültü azaltma yok
+223	kontrol ediliyor
+224	sağ %lld piksel
+225	bilinmiyor
+226	alt %lld piksel
+227	Görüntü
+228	Metin
+229	kalan
+230	geçen
+231	hazır
+232	yüklü
+234	RefineOwl bu programlara ihtiyaç duyar. Bir şey eksik olduğu sürece kaynak seçilemez.
+235	one=RefineOwl · %lld film|other=RefineOwl · %lld film
+236	bekliyor
+237	tamamlanmayı bekliyor
+238	analizi bekliyor
+239	okunuyor
+240	birleştiriliyor
+241	30 Günden Eskileri Sil…
+242	Değiştir…
+243	aktarıldı
+244	atlandı: %@
+246	İz %lld: %@
+247	yok
+248	yok
+249	yok
+250	%lld bit
+251	%lld piksel
+252	%@ programı “%@” adımında durdu
+253	one=%lld film atlanacak – %@|other=%lld film atlanacak – %@
+254	one=%lld günlük silinemedi: %@|other=%lld günlük silinemedi: %@
+255	Hedefte yer açın veya başka bir hedef klasör seçin, ardından Sürdür’e tıklayın.
+256	“%@” üzerinde film için yeterli yer yok.
+257	Sonuç hatalı olacağından kullanılmıyor.
+258	Sorun giderildi.
+259	%@ programı bir hatayla sonlandı. Son iletileri “Teknik ayrıntılar” altında yer alıyor.
+260	Kodlanmış video hâlâ duruyor. Sürdür, “%@” adımından devam eder.
+261	Okunan film hâlâ duruyor. Sürdür, “%@” adımından devam eder.
+262	Bitmiş film, tüm kontroller başarılı. Filmler klasörünüzdeki “RefineOwl” klasöründe duruyor.
+263	Uygulamayı yeniden başlatın; ardından uygulama yüklemeyi önerecektir.
+265	Kontrolde bir tutarsızlık bulundu
+266	Kaydedilen ölçüm silinemedi: %@
+267	RefineOwl bu kaynağı işleyemez.
+268	Bir program beklenmedik bir şey döndürdü. Ayrıntılar “Teknik ayrıntılar” altında.
+269	Başka bir hedef klasör seçin, ardından Sürdür’e tıklayın.
+270	Başka bir hedef klasör seçin, ardından Baştan Başla’ya tıklayın.
+271	Ne korundu
+272	Yeniden Analiz Et
+273	Yeniden Analiz Et’e tıklayın.
+274	Hedef klasöre taşınamayan bitmiş filmler
+275	Filmi “%@” üzerinden oku
+276	Sürdür
+277	Sürdür, adımı yeniden dener.
+278	Hedef klasöre taşı
+279	Bir filme tıklayın: sorun varsa ileti, yoksa günlüğü Finder’da gösterilir
+280	Taşınmamış Filmler
+281	Artık hiçbir şey – başka bir filmin yere ihtiyacı olduğu için ara durum silindi.
+282	Artık hiçbir şey – uygulama yeniden başlatıldıktan sonra geçici dosyalar kalmadı.
+283	Hiçbir şey – film baştan başlamalı.
+284	Henüz hiçbir şey – Sürdür, filmi yeniden okur.
+285	Tamam
+286	Mac’te yer açın, ardından Sürdür’e tıklayın.
+287	Mac’te yer açın, ardından Baştan Başla’ya tıklayın.
+288	Günlüğü Göster
+289	Kaynak yanıt vermiyor
+290	Kaynağa ulaşılamıyor
+291	“%@” yeniden yanıt verdiğinde Sürdür’e tıklayın.
+292	“%@” yeniden ulaşılabilir olduğunda Sürdür’e tıklayın.
+293	“%@” yeniden ulaşılabilir olduğunda Baştan Başla’ya tıklayın.
+294	Teknik ayrıntılar
+295	Beklenmeyen hata
+296	“%@” adımında beklenmeyen hata
+297	Baştan Başla
+298	Baştan Başla’ya tıklayın.
+299	Neden
+300	Ne yapmalı
+301	Araç eksik
+302	Hedef dosya zaten var
+303	Hedef klasör yanıt vermiyor
+304	“%@” üzerindeki hedef klasör yazmaya karşı korumalı
+305	Hedef klasör uygun değil
+306	Hedef klasör dolu
+307	Hedef Klasörü Değiştir…
+308	“%@” hedef klasörüne ulaşılamıyor
+309	Mac’te yeterli yer yok
+310	Analiz
+311	Dolby Vision oluşturma
+312	Okuma
+313	Ekleme
+314	Kodlama
+315	Kontrol
+316	Verileri kaydetme
+317	Hız ölçümü
+318	Taşıma
+319	Birleştirme
+320	taşınıyor %@
+321	“%@”, “%@” adımında yanıt vermeyi bıraktı.
+322	“%@” FAT32 biçiminde: 4 GB üzerindeki dosyalar oraya sığmaz
+323	“%@” FAT32 ile biçimlendirilmiş ve 4 GB üzerindeki dosyaları depolayamaz.
+324	one=“%@” ulaşılamaz durumda – %lld film bekliyor|other=“%@” ulaşılamaz durumda – %lld film bekliyor
+325	“%@” yazmaya karşı korumalı.
+326	“%@” ulaşılamaz durumdaydı – çıkarılmış, bağlantısı kesilmiş veya kapatılmış.
+327	Her İkisini de Tut
+328	Değiştir
+329	Gürültü: %lld / %lld nokta
+330	Siyah bantlar: %lld / %lld nokta
+331	İzler ve biçim okunuyor
+332	Önizleme görüntüsü oluşturuluyor
+333	“%@” hedefte zaten var.
+334	Kaynak tam değil
+335	Kodlamayı İptal Et
+336	Listeyi İptal Et
+337	“%@” listeden kaldırılsın mı? Ara durum silinecek.
+338	Vazgeç
+339	%@ (değiştirildi)
+340	%@ kopyası
+341	%@ – en çok %@
+342	4K – Full HD’nin üzerindeki her şey
+343	Genel
+344	Uygulama bitmiş filmleri son ekten tanır ve bütün bir klasör eklediğinizde bunları atlar.
+345	Değişiklikleri Geri Al
+346	Mac’te
+347	Mac’te Sakla
+348	Çözünürlük
+349	Kodlama sırasında bir film burada kaynağın iki katına kadar yer ister. Sonrasında uygulama bu dosyaları siler.
+350	Örnek
+351	En iyi + 5.1
+352	Sonra Çöp Sepeti’ne taşı
+353	Bu, okunabilir bir film dosyası değil
+354	Geçici dosyaların diski artık yok.
+355	Dosya Adı
+356	Uygulamanın bu dosya veya klasörü için izni yok.
+357	Filmde ses izi yok
+358	Homebrew yükleyicisi, Homebrew yüklenmeden kapatıldı.
+359	Geçici dosyaların klasörüne ulaşılamıyor veya klasör yazmaya karşı korumalı: %@\nDiski bağlayın ya da ayarlarda “Saklama Alanı” bölümünden başka bir klasör seçin.
+360	Uygulama, listenizde en üstte olup filmde de bulunan dildeki sesi kullanır. Altyazılar için de aynı diller geçerlidir.
+361	Bu Mac’te Apple’ın gürültü filtresi yok – gürültü azaltma olmadan kodlanır.
+362	Bu klasöre ulaşılamıyor.
+363	Bu klasör yazmaya karşı korumalı.
+364	Bu disk FAT32 ile biçimlendirilmiş. Geçici dosyalar 4 GB’den büyüktür ve buraya sığmaz.
+365	Bu ön ayar yerleşiktir. Özelleştirmek için çoğaltın.
+366	Çoğalt
+367	Özel
+368	Saklama Alanı
+369	Kaldır
+370	Yalnızca tüm kontroller başarılı olduktan ve bitmiş film hedefe ulaştıktan sonra. Hiçbir şey asla kalıcı olarak silinmez.
+371	Filmi reddet
+372	Ayarlarda “Genel” bölümünden dil ekleyin veya orada varsayılan ses izine izin verin.
+373	Sistem Ayarları’nda “Gizlilik ve Güvenlik” > “Dosyalar ve Klasörler” bölümünden erişime izin verin, ardından yeniden analiz edin.
+374	Yükleme Sürüyor
+375	Yüklendi ama açılmıyor: %@
+376	Filmde bunların hiçbiri yoksa
+377	Geçici dosyalar için disk veya klasör
+378	Diski yeniden bağlayın, ardından baştan başlayın.
+379	macOS bu dosyanın okunmasına izin vermiyor
+380	Daha yüksek kalite daha büyük dosya demektir. Dolby Vision yalnızca HDR10 filmlerde mümkündür.
+381	Yukarı Taşı
+382	Ad
+383	Yalnızca en iyisi
+384	Yalnızca zorunlular
+385	Klasör
+386	“%@” diskinde yer açın, ardından Sürdür’e tıklayın.
+387	“%@” diskinde yer açın, ardından Baştan Başla’ya tıklayın.
+388	Ön Ayar
+389	Görüntü
+390	Ön Ayarlar
+391	Ön Ayarları Düzenle…
+392	Kalite
+393	Kaynak
+394	Kaynak hâlâ eski yerinde – Çöp Sepeti’ne taşınamadı
+395	Dil Ekle
+396	Diller
+397	Standart %@
+398	Varsayılan ses izini kullan
+399	Şiddet
+400	Ses ve Altyazılar
+401	Dillerimdekilerin tümü
+402	Dillerimdekilerin tümü
+403	Yok
+404	Yüklemeye Devam Et
+405	Şimdi çıkarsanız yükleme iptal edilir. Uygulamayı bir sonraki açışınızda yüklemeyi yeniden başlatabilirsiniz.
+406	“%@” diskinde yeterli yer yok
+407	Son Ek
+408	Geçici Dosyalar
+409	Geçici dosyalar için doğrudan Mac’e bağlı bir disk gerekir. Ağ diskleri çalışmaz.
+410	Geçici dosyalara ulaşılamıyor
+411	Çöp Sepeti olmayan diskler, çoğunlukla ağ diskleri: kaynak yerinde kalır.

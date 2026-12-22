@@ -1,0 +1,378 @@
+001	%@ forced (%@)
+002	%@ already exists there
+003	%@ is done
+004	%@ – %@, all checks passed
+005	one=%lld segment|other=%lld segments
+006	%lld fps
+007	one=%lld film|other=%lld films
+009	one=%lld channel|other=%lld channels
+010	one=%lld problem|other=%lld problems
+011	one=%lld log|other=%lld logs
+012	one=Delete %lld log?|other=Delete %lld logs?
+013	%lld done
+015	%lld running
+018	%lld prepared
+019	%lld waiting
+020	%lld skipped
+022	Cancel
+023	Cancel and Quit
+024	Finishing
+025	All logs older than 30 days. Logs of films in progress are kept.
+026	All tools are installed.
+027	Start All
+028	Remember as default folder
+029	Analysis
+030	Off
+031	Remove from List
+032	Auto
+033	Auto: noise level %@ (Full HD) → strength %@
+034	Auto: noise level %@ → strength %@
+035	Auto: measured per film – strength %@
+036	Auto: measured per film – strength %@ to %@
+037	Auto: will be measured per film
+038	Auto: too few usable frames, strength %@
+039	Bars detected: %lld of %lld
+040	Keep
+041	Frames
+042	Frame after cropping
+043	The video does not start at 0 – audio and picture would drift apart
+044	The destination already exists: %@
+045	That didn’t work
+046	File
+047	Duration
+048	The Homebrew installer is not notarized by Apple as expected – cancelled
+049	The Homebrew installer could not be downloaded
+050	Your Mac stays awake until the film is done.
+051	Your Mac stays awake until the film is done. Please don’t close the MacBook lid.
+052	Your Mac stays awake until the list is done.
+053	Your Mac stays awake until the list is done. Please don’t close the MacBook lid.
+054	The next film measures it once again, about 2 minutes
+055	Details
+056	Details · %@
+057	The temporary files will be deleted and you return to the selection.
+058	Continue Anyway
+060	Dolby Vision profile 5 (without HDR10 base) is not supported
+061	Create Dolby Vision from HDR10+
+062	Create Dolby Vision from the measurement
+063	Insert Dolby Vision
+064	Add Dolby Vision
+065	Insert Dolby Vision and HDR10+
+066	Save Dolby Vision and HDR10+ data
+067	Save Dolby Vision data
+068	One or more films, or entire folders – MKV or MP4 with HEVC or H.264
+069	Denoising
+070	Denoise and encode
+071	Denoise, encode and measure brightness
+072	Check result
+073	Tools are missing
+076	If Homebrew itself is missing, the app opens its official installer. Your Mac asks for your password once.
+077	Done
+079	Read film
+080	Film Done
+083	Drag films here
+084	Add Films…
+085	Choose films or folders (MKV or MP4 with HEVC or H.264)
+086	Stored
+088	Simultaneous segments
+089	Size
+090	HDR without BT.2020 color space is not supported
+091	Insert HDR10+
+092	Save HDR10+ data
+093	Homebrew is installed.
+095	Pauses after the current film
+096	In the Movies folder
+097	Show in Finder
+099	Installation incomplete (still missing: %@)
+100	Installer opened: please click through the installation window; your Mac asks for your password once.
+101	Installing via Homebrew: %@…
+102	Now
+103	Install Now
+104	No video track found
+105	No audio track found in your languages:\n%@
+106	Click a film to show its log in Finder
+107	Encode
+108	Cancel encoding?
+110	Encoding failed – see the log for details
+111	Encoding in Progress
+113	Downloading the official Homebrew installer…
+114	Films in progress will be cancelled and their temporary files deleted. Finished films stay finished; the rest waits in the list.
+115	Light
+116	List
+117	Cancel the list?
+119	List Done
+120	one=List done – %lld film with a problem|other=List done – %lld films with problems
+121	List · %lld of %lld done
+122	Delete
+123	Medium
+124	Mono
+125	Pause After This Film
+126	In parallel
+127	Measure Again
+129	No denoising – encode only
+130	Open Folder
+131	Location
+132	Problem
+133	Show Log in Finder
+134	Logs
+135	Checks
+138	Source not found: %@
+139	Choose Source…
+141	Drag to change the order · drop more films or folders onto the window
+142	Close
+144	Remove black bars
+146	Strong
+147	Stereo
+148	Strength %@
+149	Strength %@ – roughly like NLMeans Strong
+150	Strength %@ – for very noisy films
+151	Strength %@ – like NLMeans Light
+152	Speed
+153	Speed of This Mac
+154	Measure the speed of this Mac once
+155	Measuring speed %@
+156	Audio
+157	Insert audio
+158	Insert audio and chapters
+159	Insert audio and subtitles
+160	Insert audio, subtitles and chapters
+161	Unknown color information in the source (%@/%@)
+162	Subtitles
+163	Video format not supported (%@ %@) – only HEVC or H.264 with 8 or 10 bits
+165	Keep Encoding
+166	If you quit now, the films in progress will be cancelled and their temporary files deleted. The list is saved.
+167	Tool missing: %@
+168	Checking tools…
+169	Installing tools
+170	Choose
+171	Interlaced video is not supported
+172	Destination
+173	Destination already exists
+175	Destination Folder
+176	Destination folder for the finished films
+177	Destination folder not reachable
+179	Not enough space for assembling: %@ free, about %@ needed
+180	Not enough space: %@ free, about %@ needed
+181	Not enough space: %@ free, about %@ needed (film + %@ reserve)
+182	Not enough space: less than %@ free – encoding was stopped before the drive filled up
+183	Back
+184	all passed
+185	show all
+186	off
+187	created from HDR10+
+188	from HDR10+ and its own measurement
+189	created from measurement
+190	remove from list
+191	from its own measurement
+192	stays selected until you choose another one
+193	approx. %@
+195	reading %@
+196	inserting
+197	detected: %@ → %@
+198	missing
+199	done around %@ · about %@ left
+200	measured on %@
+201	overall · done around %@
+204	no bars detected
+205	none
+206	encoding %@
+208	left %lld px
+209	macOS 26 or later required – Apple’s noise filter is only available from macOS 26.
+210	possible: %lld of %lld (HDR10 without Dolby Vision)
+211	paused after this film
+212	next to the source
+213	not possible: the source lacks mastering values
+214	not measured yet
+215	show only problems
+216	show only done
+217	show only running
+218	show only prepared
+219	show only waiting
+220	top %lld px
+221	or
+222	no denoising
+223	checking
+224	right %lld px
+225	unknown
+226	bottom %lld px
+227	Image
+228	Text
+229	remaining
+230	elapsed
+231	prepared
+232	installed
+234	RefineOwl needs these programs. As long as something is missing, you can’t choose a source.
+235	one=RefineOwl · %lld film|other=RefineOwl · %lld films
+236	waiting
+237	waiting to finish
+238	waiting for analysis
+239	reading
+240	assembling
+241	Delete Older Than 30 Days…
+242	Change…
+243	kept
+244	skipped: %@
+246	Track %lld: %@
+247	none
+248	none
+249	none
+250	%lld-bit
+251	%lld px
+252	%@ stopped at the “%@” step
+253	one=%lld film will be skipped – %@|other=%lld films will be skipped – %@
+254	one=%lld log could not be deleted: %@|other=%lld logs could not be deleted: %@
+255	Free up space at the destination or choose a different destination folder, then click Resume.
+256	There isn’t enough space for the film on “%@”.
+257	The result would be faulty and therefore won’t be used.
+258	The problem has been resolved.
+259	The program %@ quit with an error. Its last messages are under “Technical details”.
+260	The encoded video is still there. Resume continues at the “%@” step.
+261	The film that was read in is still there. Resume continues at the “%@” step.
+262	The finished film, all checks passed. It’s in the “RefineOwl” folder in your Movies folder.
+263	Restart the app; it will then offer to install the tool.
+265	The check found a discrepancy
+266	The stored measurement could not be deleted: %@
+267	RefineOwl can’t process this source.
+268	A program returned something unexpected. Details are under “Technical details”.
+269	Choose a different destination folder, then click Resume.
+270	Choose a different destination folder, then click Start Over.
+271	Kept
+272	Analyze Again
+273	Click Analyze Again.
+274	Finished films that couldn’t be moved to the destination folder
+275	Read film from “%@”
+276	Resume
+277	Click Resume to try the step again.
+278	Move to destination folder
+279	Click a film to show its message if it has a problem, otherwise its log in Finder
+280	Films Not Moved
+281	Nothing left – the work in progress was deleted because another film needed the space.
+282	Nothing left – the temporary files were lost when the app restarted.
+283	Nothing – the film has to start over.
+284	Nothing yet – Resume reads the film again.
+285	OK
+286	Free up space on the Mac, then click Resume.
+287	Free up space on the Mac, then click Start Over.
+288	Show Log
+289	Source not responding
+290	Source not reachable
+291	Once “%@” responds again, click Resume.
+292	Once “%@” is reachable again, click Resume.
+293	Once “%@” is reachable again, click Start Over.
+294	Technical details
+295	Unexpected error
+296	Unexpected error at the “%@” step
+297	Start Over
+298	Click Start Over.
+299	Why
+300	What to do
+301	Tool missing
+302	Destination file already exists
+303	Destination folder not responding
+304	Destination folder on “%@” is read-only
+305	Destination folder unsuitable
+306	Destination folder full
+307	Change Destination Folder…
+308	Destination folder “%@” is not reachable
+309	Not enough space on the Mac
+310	Analysis
+311	Creating Dolby Vision
+312	Reading
+313	Inserting
+314	Encoding
+315	Checking
+316	Saving data
+317	Speed measurement
+318	Moving
+319	Assembling
+320	moving %@
+321	“%@” stopped responding at the “%@” step.
+322	“%@” is FAT32: files over 4 GB won’t fit there
+323	“%@” is formatted as FAT32 and can’t store files over 4 GB.
+324	one=“%@” is not reachable – %lld film waiting|other=“%@” is not reachable – %lld films waiting
+325	“%@” is read-only.
+326	“%@” wasn’t reachable – unplugged, disconnected or turned off.
+327	Keep Both
+328	Replace
+329	Noise: point %lld of %lld
+330	Black bars: point %lld of %lld
+331	Reading tracks and format
+332	Creating preview image
+333	“%@” already exists at the destination.
+334	The source is incomplete
+335	Cancel Encoding
+336	Cancel List
+337	Remove “%@” from the list? The work in progress will be deleted.
+338	Cancel
+339	%@ (modified)
+340	%@ copy
+341	%@ – up to %@
+342	4K – everything above Full HD
+343	General
+344	The app recognizes finished films by the suffix and skips them when you add a whole folder.
+345	Discard Changes
+346	on the Mac
+347	Store on the Mac
+348	Resolution
+349	During encoding, a film needs up to twice as much space here as its source. The app deletes these files afterwards.
+350	Example
+351	Best + 5.1
+352	Move to Trash afterwards
+353	This isn’t a readable film file
+354	The drive for the temporary files is no longer there.
+355	File Name
+356	The app doesn’t have permission to access this file or its folder.
+357	The film has no audio track
+358	The Homebrew installer was closed before Homebrew was installed.
+359	The folder for temporary files is not reachable or is read-only: %@\nConnect the drive or choose another folder in Settings under “Storage”.
+360	The app uses the audio in the topmost language that the film has. Subtitles follow the same languages.
+361	This Mac doesn’t have Apple’s noise filter – encoding runs without denoising.
+362	This folder is not reachable.
+363	This folder is read-only.
+364	This drive is formatted as FAT32. Temporary files are larger than 4 GB and won’t fit there.
+365	This preset is built in. Duplicate it to customize it.
+366	Duplicate
+367	Custom Strength
+368	Storage
+369	Remove
+370	Only after all checks have passed and the finished film is at its destination. Nothing is ever deleted permanently.
+371	Reject the film
+372	Add languages in Settings under “General”, or allow the default audio track there.
+373	Allow access in System Settings under “Privacy & Security” > “Files & Folders”, then click Analyze Again.
+374	Installation in Progress
+375	Installed, but doesn’t start: %@
+376	If the film has none of them
+377	Drive or folder for temporary files
+378	Reconnect the drive, then click Start Over.
+379	macOS doesn’t allow reading this file
+380	Higher quality means larger files. Dolby Vision only works with HDR10 films.
+381	Move Up
+382	Name
+383	Best only
+384	Forced only
+385	Folder
+386	Free up space on “%@”, then click Resume.
+387	Free up space on “%@”, then click Start Over.
+388	Preset
+389	Picture
+390	Presets
+391	Edit Presets…
+392	Quality
+393	Source
+394	The source is still in its original location – it couldn’t be moved to the Trash
+395	Add Language
+396	Languages
+397	Standard %@
+398	Use the default audio track
+399	Strength
+400	Audio and Subtitles
+401	All in my languages
+402	All in my languages
+403	None
+404	Keep Installing
+405	If you quit now, the installation will be cancelled. You can start it again the next time you open the app.
+406	Not enough space on “%@”
+407	Suffix
+408	Temporary Files
+409	Temporary files need a drive that is connected directly to the Mac. Network drives don’t work.
+410	Temporary files not reachable
+411	Drives without a Trash, often network drives: the source stays where it is.

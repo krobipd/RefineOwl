@@ -1,0 +1,378 @@
+001	%@ bắt buộc (%@)
+002	%@ đã có ở đó
+003	%@ đã xong
+004	%@ – %@, mọi kiểm tra đều đạt
+005	%lld đoạn
+006	%lld khung/giây
+007	%lld phim
+009	%lld kênh
+010	%lld sự cố
+011	%lld nhật ký
+012	Xóa %lld nhật ký?
+013	Xong: %lld
+015	Đang xử lý: %lld
+018	Đã chuẩn bị: %lld
+019	Đang chờ: %lld
+020	Đã bỏ qua: %lld
+022	Hủy
+023	Hủy và thoát
+024	Đang hoàn tất
+025	Tất cả nhật ký cũ hơn 30 ngày. Nhật ký của phim đang xử lý được giữ lại.
+026	Đã cài đủ công cụ.
+027	Bắt đầu tất cả
+028	Ghi nhớ làm thư mục mặc định
+029	Phân tích
+030	Tắt
+031	Xóa khỏi danh sách
+032	Tự động
+033	Tự động: mức nhiễu %@ (Full HD) → cường độ %@
+034	Tự động: mức nhiễu %@ → cường độ %@
+035	Tự động: đo theo từng phim – cường độ %@
+036	Tự động: đo theo từng phim – cường độ %@ đến %@
+037	Tự động: sẽ đo cho từng phim
+038	Tự động: quá ít khung hình dùng được, cường độ %@
+039	Đã tìm thấy viền đen: %lld trên %lld
+040	Giữ lại
+041	Khung hình
+042	Hình sau khi cắt
+043	Video không bắt đầu từ 0 – âm thanh và hình ảnh sẽ lệch nhau
+044	Đích đã tồn tại: %@
+045	Không thành công
+046	Tệp
+047	Thời lượng
+048	Trình cài đặt Homebrew không được Apple công chứng như mong đợi – đã hủy
+049	Không thể tải trình cài đặt Homebrew
+050	Mac sẽ thức cho đến khi phim xong.
+051	Mac sẽ thức cho đến khi phim xong. Vui lòng không gập MacBook.
+052	Mac sẽ thức cho đến khi danh sách xong.
+053	Mac sẽ thức cho đến khi danh sách xong. Vui lòng không gập MacBook.
+054	Phim tiếp theo sẽ đo lại một lần, khoảng 2 phút
+055	Chi tiết
+056	Chi tiết · %@
+057	Các tệp tạm sẽ bị xóa và bạn quay lại phần chọn.
+058	Vẫn tiếp tục
+060	Không hỗ trợ Dolby Vision cấu hình 5 (không có nền HDR10)
+061	Tạo Dolby Vision từ HDR10+
+062	Tạo Dolby Vision từ kết quả đo
+063	Chèn Dolby Vision
+064	Thêm Dolby Vision
+065	Chèn Dolby Vision và HDR10+
+066	Lưu dữ liệu Dolby Vision và HDR10+
+067	Lưu dữ liệu Dolby Vision
+068	Một phim, nhiều phim hoặc cả thư mục – MKV hoặc MP4 với HEVC hoặc H.264
+069	Khử nhiễu
+070	Khử nhiễu và mã hóa
+071	Khử nhiễu, mã hóa và đo độ sáng
+072	Kiểm tra kết quả
+073	Thiếu công cụ
+076	Nếu thiếu chính Homebrew, ứng dụng sẽ mở trình cài đặt chính thức. Mac sẽ hỏi mật khẩu của bạn một lần.
+077	Xong
+079	Đọc phim
+080	Phim đã xong
+083	Kéo phim vào đây
+084	Thêm phim…
+085	Chọn phim hoặc thư mục (MKV hoặc MP4 với HEVC hoặc H.264)
+086	Đã lưu
+088	Số đoạn đồng thời
+089	Kích thước
+090	Không hỗ trợ HDR không có không gian màu BT.2020
+091	Chèn HDR10+
+092	Lưu dữ liệu HDR10+
+093	Homebrew đã được cài.
+095	Sẽ tạm dừng sau phim hiện tại
+096	Trong thư mục Phim
+097	Hiển thị trong Finder
+099	Cài đặt chưa xong (vẫn thiếu: %@)
+100	Đã mở trình cài đặt: làm theo các bước trong cửa sổ cài đặt; Mac sẽ hỏi mật khẩu của bạn một lần.
+101	Đang cài qua Homebrew: %@…
+102	Hiện tại
+103	Cài ngay
+104	Không tìm thấy rãnh video
+105	Không tìm thấy rãnh âm thanh bằng ngôn ngữ của bạn:\n%@
+106	Bấm vào một phim để hiển thị nhật ký của phim trong Finder
+107	Mã hóa
+108	Hủy mã hóa?
+110	Mã hóa thất bại – xem chi tiết trong nhật ký
+111	Đang mã hóa
+113	Đang tải trình cài đặt Homebrew chính thức…
+114	Các phim đang xử lý sẽ bị hủy và tệp tạm bị xóa. Phim đã xong vẫn giữ nguyên, phần còn lại chờ trong danh sách.
+115	Nhẹ
+116	Danh sách
+117	Hủy danh sách?
+119	Danh sách đã xong
+120	Danh sách đã xong – %lld phim có sự cố
+121	Danh sách · xong %lld trên %lld
+122	Xóa
+123	Vừa
+124	Mono
+125	Tạm dừng sau phim này
+126	Song song
+127	Đo lại
+129	Không khử nhiễu – chỉ mã hóa
+130	Mở thư mục
+131	Vị trí
+132	Sự cố
+133	Hiển thị nhật ký trong Finder
+134	Nhật ký
+135	Kiểm tra
+138	Không tìm thấy nguồn: %@
+139	Chọn nguồn…
+141	Kéo để đổi thứ tự · thả thêm phim hoặc thư mục vào cửa sổ
+142	Đóng
+144	Bỏ viền đen
+146	Mạnh
+147	Âm thanh nổi
+148	Cường độ %@
+149	Cường độ %@ – gần giống NLMeans Strong
+150	Cường độ %@ – cho phim rất nhiều nhiễu
+151	Cường độ %@ – như NLMeans Light
+152	Tốc độ
+153	Tốc độ của máy Mac này
+154	Đo tốc độ của máy Mac này một lần
+155	Đang đo tốc độ %@
+156	Âm thanh
+157	Chèn âm thanh
+158	Chèn âm thanh và chương
+159	Chèn âm thanh và phụ đề
+160	Chèn âm thanh, phụ đề và chương
+161	Thông tin màu của nguồn không xác định (%@/%@)
+162	Phụ đề
+163	Không hỗ trợ định dạng video (%@ %@) – chỉ HEVC hoặc H.264 8 hoặc 10 bit
+165	Tiếp tục mã hóa
+166	Nếu thoát bây giờ, các phim đang xử lý sẽ bị hủy và tệp tạm bị xóa. Danh sách vẫn được lưu.
+167	Thiếu công cụ: %@
+168	Đang kiểm tra công cụ…
+169	Đang cài công cụ
+170	Chọn
+171	Không hỗ trợ video xen kẽ
+172	Đích
+173	Đích đã tồn tại
+175	Thư mục đích
+176	Thư mục đích cho các phim đã xong
+177	Không truy cập được thư mục đích
+179	Không đủ dung lượng để ghép: còn trống %@, cần khoảng %@
+180	Không đủ dung lượng: còn trống %@, cần khoảng %@
+181	Không đủ dung lượng: còn trống %@, cần khoảng %@ (phim + dự phòng %@)
+182	Không đủ dung lượng: trống dưới %@ – đã dừng mã hóa trước khi ổ đĩa đầy
+183	Quay lại
+184	đều đạt
+185	hiển thị tất cả
+186	tắt
+187	tạo từ HDR10+
+188	từ HDR10+ và phép đo riêng
+189	tạo từ kết quả đo
+190	xóa khỏi danh sách
+191	từ phép đo riêng
+192	vẫn được chọn cho đến khi bạn chọn thư mục khác
+193	khoảng %@
+195	đang đọc %@
+196	đang chèn
+197	đã phát hiện: %@ → %@
+198	thiếu
+199	xong khoảng %@ · còn khoảng %@
+200	đo ngày %@
+201	tổng · xong khoảng %@
+204	không phát hiện viền đen
+205	không có
+206	đang mã hóa %@
+208	trái %lld px
+209	Cần macOS 26 trở lên – bộ lọc nhiễu của Apple chỉ có từ macOS 26.
+210	có thể: %lld trên %lld (HDR10 không có Dolby Vision)
+211	đã tạm dừng sau phim này
+212	cạnh nguồn
+213	không thể: nguồn thiếu giá trị mastering
+214	chưa đo
+215	chỉ hiển thị sự cố
+216	chỉ hiển thị phim đã xong
+217	chỉ hiển thị phim đang xử lý
+218	chỉ hiển thị phim đã chuẩn bị
+219	chỉ hiển thị phim đang chờ
+220	trên %lld px
+221	hoặc
+222	không khử nhiễu
+223	đang kiểm tra
+224	phải %lld px
+225	không xác định
+226	dưới %lld px
+227	Hình ảnh
+228	Văn bản
+229	còn lại
+230	đã trôi qua
+231	đã chuẩn bị
+232	đã có
+234	RefineOwl cần các chương trình này. Khi còn thiếu, bạn không thể chọn nguồn.
+235	RefineOwl · %lld phim
+236	đang chờ
+237	chờ hoàn tất
+238	chờ phân tích
+239	đang đọc
+240	đang ghép
+241	Xóa mục cũ hơn 30 ngày…
+242	Thay đổi…
+243	đã giữ lại
+244	đã bỏ qua: %@
+246	Rãnh %lld: %@
+247	không có
+248	không có
+249	không có
+250	%lld bit
+251	%lld px
+252	%@ đã dừng ở bước “%@”
+253	other=%lld phim sẽ bị bỏ qua – %@
+254	other=Không thể xóa %lld nhật ký: %@
+255	Giải phóng dung lượng ở đích hoặc chọn thư mục đích khác, rồi tiếp tục.
+256	Trên “%@” không đủ dung lượng cho phim.
+257	Kết quả sẽ bị lỗi nên không được sử dụng.
+258	Sự cố đã được giải quyết.
+259	Chương trình %@ đã dừng do lỗi. Các thông báo cuối cùng của nó nằm trong “Chi tiết kỹ thuật”.
+260	Video đã mã hóa vẫn còn. “Tiếp tục” sẽ làm tiếp từ bước “%@”.
+261	Phim đã đọc vẫn còn. “Tiếp tục” sẽ làm tiếp từ bước “%@”.
+262	Phim đã xong, mọi kiểm tra đều đạt. Phim nằm trong thư mục “RefineOwl” trong thư mục Phim của bạn.
+263	Khởi động lại ứng dụng, khi đó ứng dụng sẽ đề nghị cài đặt.
+265	Kiểm tra phát hiện sai lệch
+266	Không thể xóa kết quả đo đã lưu: %@
+267	RefineOwl không thể xử lý nguồn này.
+268	Một chương trình đã trả về kết quả bất thường. Xem chi tiết trong “Chi tiết kỹ thuật”.
+269	Chọn thư mục đích khác, rồi tiếp tục.
+270	Chọn thư mục đích khác, rồi bắt đầu lại từ đầu.
+271	Còn lại
+272	Phân tích lại
+273	Phân tích lại.
+274	Các phim đã xong nhưng không thể di chuyển vào thư mục đích
+275	Đọc phim từ “%@”
+276	Tiếp tục
+277	“Tiếp tục” sẽ thử lại bước này.
+278	Di chuyển vào thư mục đích
+279	Bấm vào một phim: nếu có sự cố thì hiển thị thông báo, nếu không thì hiển thị nhật ký của phim trong Finder
+280	Phim chưa được di chuyển
+281	Không còn gì – phần đang làm dở đã bị xóa vì một phim khác cần dung lượng.
+282	Không còn gì – sau khi khởi động lại ứng dụng, các tệp tạm đã mất.
+283	Không có gì – phim phải bắt đầu lại từ đầu.
+284	Chưa có gì – “Tiếp tục” sẽ đọc lại phim.
+285	OK
+286	Giải phóng dung lượng trên Mac, rồi tiếp tục.
+287	Giải phóng dung lượng trên Mac, rồi bắt đầu lại từ đầu.
+288	Hiển thị nhật ký
+289	Nguồn không phản hồi
+290	Không truy cập được nguồn
+291	Khi “%@” phản hồi trở lại: Tiếp tục.
+292	Khi truy cập lại được “%@”: Tiếp tục.
+293	Khi truy cập lại được “%@”: Bắt đầu lại từ đầu.
+294	Chi tiết kỹ thuật
+295	Lỗi không mong muốn
+296	Lỗi không mong muốn ở bước “%@”
+297	Bắt đầu lại từ đầu
+298	Bắt đầu lại từ đầu.
+299	Lý do
+300	Cách xử lý
+301	Thiếu công cụ
+302	Tệp đích đã tồn tại
+303	Thư mục đích không phản hồi
+304	Thư mục đích trên “%@” ở chế độ chỉ đọc
+305	Thư mục đích không phù hợp
+306	Thư mục đích đã đầy
+307	Thay đổi thư mục đích…
+308	Không truy cập được thư mục đích “%@”
+309	Không đủ dung lượng trên Mac
+310	Phân tích
+311	Tạo Dolby Vision
+312	Đọc
+313	Chèn
+314	Mã hóa
+315	Kiểm tra
+316	Lưu dữ liệu
+317	Đo tốc độ
+318	Di chuyển
+319	Ghép
+320	đang di chuyển %@
+321	“%@” đã ngừng phản hồi ở bước “%@”.
+322	“%@” là FAT32: không chứa được tệp lớn hơn 4 GB
+323	“%@” được định dạng FAT32 và không thể lưu tệp lớn hơn 4 GB.
+324	other=Không truy cập được “%@” – %lld phim đang chờ
+325	“%@” ở chế độ chỉ đọc.
+326	Không truy cập được “%@” – đã bị rút ra, ngắt kết nối hoặc tắt nguồn.
+327	Giữ cả hai
+328	Thay thế
+329	Nhiễu: điểm %lld trên %lld
+330	Viền đen: điểm %lld trên %lld
+331	Đang đọc rãnh và định dạng
+332	Đang tạo ảnh xem trước
+333	“%@” đã tồn tại ở đích.
+334	Nguồn không đầy đủ
+335	Hủy mã hóa
+336	Hủy danh sách
+337	Xóa “%@” khỏi danh sách? Phần đang làm dở sẽ bị xóa.
+338	Hủy
+339	%@ (đã thay đổi)
+340	Bản sao %@
+341	%@ – tối đa %@
+342	4K – mọi thứ lớn hơn Full HD
+343	Cài đặt chung
+344	Ứng dụng nhận ra phim đã xong nhờ hậu tố và bỏ qua chúng khi bạn thêm cả thư mục.
+345	Đặt lại thay đổi
+346	trên Mac
+347	Lưu trên Mac
+348	Độ phân giải
+349	Khi mã hóa, một phim cần dung lượng ở đây tối đa gấp đôi dung lượng của nguồn. Sau đó, tất cả các tệp này sẽ được xóa.
+350	Ví dụ
+351	Tốt nhất + 5.1
+352	Sau đó chuyển vào Thùng rác
+353	Đây không phải là tệp phim đọc được
+354	Ổ đĩa chứa tệp tạm không còn nữa.
+355	Tên tệp
+356	Ứng dụng không có quyền với tệp này hoặc thư mục của nó.
+357	Phim không có rãnh âm thanh
+358	Trình cài đặt Homebrew đã bị đóng trước khi Homebrew được cài.
+359	Không truy cập được thư mục tệp tạm hoặc thư mục ở chế độ chỉ đọc: %@\nHãy kết nối ổ đĩa hoặc chọn thư mục khác trong cài đặt, mục “Dung lượng”.
+360	Ứng dụng dùng âm thanh bằng ngôn ngữ đứng cao nhất trong danh sách mà phim có. Phụ đề cũng theo các ngôn ngữ đó.
+361	Máy Mac này không có bộ lọc nhiễu của Apple – sẽ mã hóa mà không khử nhiễu.
+362	Không truy cập được thư mục này.
+363	Thư mục này ở chế độ chỉ đọc.
+364	Ổ đĩa này có định dạng FAT32. Tệp tạm lớn hơn 4 GB nên không chứa được.
+365	Giá trị đặt trước này được tích hợp trong ứng dụng. Hãy nhân bản để tùy chỉnh.
+366	Nhân bản
+367	Cường độ tùy chỉnh
+368	Dung lượng
+369	Xóa
+370	Chỉ khi mọi kiểm tra đều đạt và phim đã xong nằm ở đích. Không có gì bị xóa vĩnh viễn.
+371	Từ chối phim
+372	Thêm ngôn ngữ trong cài đặt, mục “Cài đặt chung”, hoặc cho phép rãnh âm thanh mặc định ở đó.
+373	Cho phép truy cập trong Cài đặt hệ thống, mục “Quyền riêng tư & Bảo mật” > “Tệp & Thư mục”, rồi phân tích lại.
+374	Đang cài đặt
+375	Đã cài nhưng không khởi động được: %@
+376	Nếu phim không có ngôn ngữ nào trong số này
+377	Ổ đĩa hoặc thư mục cho tệp tạm
+378	Kết nối lại ổ đĩa, rồi bắt đầu lại từ đầu.
+379	macOS không cho phép đọc tệp này
+380	Chất lượng cao hơn nghĩa là tệp lớn hơn. Dolby Vision chỉ dùng được với phim HDR10.
+381	Di chuyển lên
+382	Tên
+383	Chỉ rãnh tốt nhất
+384	Chỉ phụ đề bắt buộc
+385	Thư mục
+386	Giải phóng dung lượng trên “%@”, rồi tiếp tục.
+387	Giải phóng dung lượng trên “%@”, rồi bắt đầu lại từ đầu.
+388	Giá trị đặt trước
+389	Hình ảnh
+390	Giá trị đặt trước
+391	Sửa giá trị đặt trước…
+392	Chất lượng
+393	Nguồn
+394	Nguồn vẫn ở chỗ cũ – không thể chuyển vào Thùng rác
+395	Thêm ngôn ngữ
+396	Ngôn ngữ
+397	%@ chuẩn
+398	Dùng rãnh âm thanh mặc định
+399	Cường độ
+400	Âm thanh và phụ đề
+401	Tất cả bằng các ngôn ngữ của tôi
+402	Tất cả bằng các ngôn ngữ của tôi
+403	Không có
+404	Tiếp tục cài đặt
+405	Nếu thoát bây giờ, quá trình cài đặt sẽ bị hủy. Bạn có thể bắt đầu lại vào lần mở ứng dụng tiếp theo.
+406	Không đủ dung lượng trên “%@”
+407	Hậu tố
+408	Tệp tạm
+409	Tệp tạm cần một ổ đĩa kết nối trực tiếp với máy Mac. Ổ đĩa mạng không dùng được.
+410	Không truy cập được tệp tạm
+411	Ổ đĩa không có Thùng rác, thường là ổ đĩa mạng: nguồn vẫn nằm ở chỗ cũ.

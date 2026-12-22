@@ -1,0 +1,91 @@
+<div align="center">
+
+<img src="Symbol/RefineOwl.svg" width="160" alt="Symbol von RefineOwl">
+
+# RefineOwl
+
+**Macht Filme auf Apple-Chips kleiner und sauberer: entrauschen, Balken entfernen, Dolby Vision behalten oder erzeugen, als HEVC kodieren**
+
+[English description](README.md)
+
+</div>
+
+---
+
+RefineOwl ist eine native Mac-App, die Filme mit Apples eigener Hardware neu kodiert: Die Media Engine dekodiert und
+kodiert, dazwischen entfernt Apples Rauschfilter Körnung und Rauschen. Einen Film oder einen ganzen Ordner
+hineinziehen, **Alle starten** drücken, fertige Dateien abholen.
+
+![Hauptfenster](docs/img/main-window.png)
+
+## Was die App kann
+
+- **Entrauschen in Hardware** mit Apples Rauschfilter. *Auto* misst das Rauschen jedes Films an 20 Stellen und wählt
+  die Stärke; Leicht, Mittel, Stark oder eine eigene Stärke sind einen Klick entfernt.
+- **Dolby Vision und HDR10+ bleiben erhalten.** Hat ein Film nur HDR10, kann RefineOwl Dolby Vision (Profil 8.1)
+  erzeugen, aus vorhandenen HDR10+-Daten und aus einer eigenen Helligkeitsmessung.
+- **Schwarze Balken** werden erkannt und vor dem Kodieren entfernt.
+- **Ton wird nie neu kodiert.** Die beste Spur in deinen Sprachen wird unverändert übernommen, auf Wunsch dazu eine
+  5.1-Spur. Erzwungene Untertitel und Kapitel kommen mit.
+- **Presets je Auflösung.** 4K, Full HD, 720p und SD haben eigene Einstellungen, die App ordnet jeden Film selbst zu.
+- **Eine echte Warteliste.** Während ein Film kodiert, wird der nächste schon eingelesen. Die Liste übersteht einen Neustart.
+- **Geprüfte Ergebnisse.** Bildzahl, HDR-Werte, Tonversatz und Spuren werden geprüft, bevor der Film an sein Ziel
+  kommt. Scheitert ein Schritt, sagt die App warum und macht wo möglich genau dort weiter.
+- **37 Sprachen**, passend zur Systemsprache.
+
+## Voraussetzungen
+
+- Mac mit Apple-Chip und **macOS 26** oder neuer
+- ffmpeg, MKVToolNix, dovi_tool und hdr10plus_tool. Fehlt etwas, installiert es die App über
+  [Homebrew](https://brew.sh), auch Homebrew selbst.
+- Freier Platz für Zwischendateien: bis zum Doppelten der Filmgröße. In den Einstellungen lässt sich ein anderes
+  Laufwerk wählen.
+
+| | |
+|---|---|
+| **Eingabe** | MKV, MP4, M4V mit HEVC oder H.264, 8 oder 10 Bit |
+| **Ausgabe** | MKV mit HEVC Main 10 |
+| **Wenig getestet** | Dolby Vision Profil 7 (wird nach 8.1 umgewandelt) |
+| **Geht nicht** | Dolby Vision Profil 5, Zeilensprung-Video, Intel-Macs |
+
+Auf einem M4 läuft ein 4K-Film mit Entrauschen mit etwa 43 Bildern pro Sekunde, Full HD mit etwa 130.
+
+## Installation
+
+1. `RefineOwl-*.zip` aus dem [aktuellen Release](https://github.com/krobipd/RefineOwl/releases/latest) laden, öffnen
+   und **RefineOwl** in den Ordner „Programme“ ziehen.
+2. App öffnen. macOS blockiert sie beim ersten Mal, weil sie nicht mit einem kostenpflichtigen
+   Apple-Entwicklerkonto signiert ist. Auf **Fertig** klicken.
+3. **Systemeinstellungen > Datenschutz & Sicherheit** öffnen, nach unten scrollen und **Dennoch öffnen** klicken.
+
+Das ist einmal je Fassung nötig. Wer mag, baut die App selbst (siehe unten).
+
+## Presets und Einstellungen
+
+*Standard 4K* und *Standard Full HD* sind eingebaut. Wer Qualität, Entrauschen, Ton oder Untertitel für eine Auflösung
+ändern will, dupliziert eines davon. Änderungen im Hauptfenster gelten nur bis zum Beenden der App, das Preset selbst
+bleibt, wie es ist.
+
+In den Einstellungen stehen außerdem die eigenen Sprachen, der Zusatz im Dateinamen, was danach mit der Quelle
+passiert (nichts oder Papierkorb) und der Ordner für Zwischendateien.
+
+## Datenschutz
+
+Kein Konto, keine Statistik, keine Suche nach Updates. Ins Internet geht die App nur, um fehlende Werkzeuge zu
+installieren, und nur auf Knopfdruck.
+
+## Selbst bauen
+
+Nötig ist Xcode mit dem SDK von macOS 26.
+
+```sh
+./build.sh --install       # baut RefineOwl.app und kopiert sie nach /Applications
+tests/model.sh             # Presets, Sprachen, Dateinamen (Sekunden)
+tests/edge-cases.sh        # ungewöhnliche Quellen, mit ffmpeg erzeugt (einige Minuten)
+```
+
+## Lizenz
+
+[MIT](LICENSE). Die Szenenerkennung für Dolby Vision folgt [hdr-analyze](https://github.com/tinof/hdr-analyze) (MIT),
+siehe [THIRD_PARTY.md](THIRD_PARTY.md). RefineOwl ist ein unabhängiges Projekt ohne Verbindung zu Apple, Dolby oder den
+Herstellern der benutzten Werkzeuge. Dolby und Dolby Vision sind Marken der Dolby Laboratories.

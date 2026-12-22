@@ -1,0 +1,378 @@
+001	%@ kényszerített (%@)
+002	%@ már létezik ott
+003	%@ elkészült
+004	%@ – %@, minden ellenőrzés sikeres
+005	one=%lld szakasz|other=%lld szakasz
+006	%lld kép/mp
+007	one=%lld film|other=%lld film
+009	one=%lld csatorna|other=%lld csatorna
+010	one=%lld probléma|other=%lld probléma
+011	one=%lld napló|other=%lld napló
+012	one=Törli a(z) %lld naplót?|other=Törli a(z) %lld naplót?
+013	%lld kész
+015	%lld folyamatban
+018	%lld előkészítve
+019	%lld várakozik
+020	%lld kihagyva
+022	Megszakítás
+023	Megszakítás és kilépés
+024	Befejezés
+025	Minden 30 napnál régebbi napló. A folyamatban lévő filmek naplói megmaradnak.
+026	Minden eszköz telepítve van.
+027	Összes indítása
+028	Mentés alapértelmezett mappaként
+029	Elemzés
+030	Ki
+031	Eltávolítás a listából
+032	Auto
+033	Auto: zajszint %@ (Full HD) → erősség %@
+034	Auto: zajszint %@ → erősség %@
+035	Auto: filmenként mérve – erősség %@
+036	Auto: filmenként mérve – erősség %@–%@
+037	Auto: filmenként lesz megmérve
+038	Auto: túl kevés használható képkocka, erősség %@
+039	Talált sávok: %lld / %lld
+040	Megtartás
+041	Képkockák
+042	Kép vágás után
+043	A videó nem 0-nál kezdődik – a hang és a kép elcsúszna
+044	A cél már létezik: %@
+045	Ez nem sikerült
+046	Fájl
+047	Hossz
+048	A Homebrew telepítője nincs az elvárt módon hitelesítve az Apple által – megszakítva
+049	A Homebrew telepítőjét nem sikerült letölteni
+050	A Mac ébren marad, amíg a film el nem készül.
+051	A Mac ébren marad, amíg a film el nem készül. Kérjük, ne csukja le a MacBookot.
+052	A Mac ébren marad, amíg a lista el nem készül.
+053	A Mac ébren marad, amíg a lista el nem készül. Kérjük, ne csukja le a MacBookot.
+054	A következő film egyszer újra megméri, kb. 2 perc
+055	Részletek
+056	Részletek · %@
+057	Az ideiglenes fájlok törlődnek, és visszatér a kiválasztáshoz.
+058	Folytatás mégis
+060	A Dolby Vision 5-ös profil (HDR10 alap nélkül) nem támogatott
+061	Dolby Vision létrehozása HDR10+-ból
+062	Dolby Vision létrehozása a mérésből
+063	Dolby Vision beillesztése
+064	Dolby Vision hozzáadása
+065	Dolby Vision és HDR10+ beillesztése
+066	Dolby Vision- és HDR10+-adatok mentése
+067	Dolby Vision-adatok mentése
+068	Egy film, több film vagy teljes mappák – MKV vagy MP4 HEVC vagy H.264 kódolással
+069	Zajszűrés
+070	Zajszűrés és kódolás
+071	Zajszűrés, kódolás és fényerőmérés
+072	Eredmény ellenőrzése
+073	Hiányoznak eszközök
+076	Ha maga a Homebrew hiányzik, az app megnyitja annak hivatalos telepítőjét. A Mac egyszer elkéri a jelszavát.
+077	Kész
+079	Film beolvasása
+080	A film elkészült
+083	Húzza ide a filmeket
+084	Filmek hozzáadása…
+085	Válasszon filmeket vagy mappákat (MKV vagy MP4 HEVC vagy H.264 kódolással)
+086	Tárolva
+088	Egyidejű szakaszok
+089	Méret
+090	A BT.2020 színtér nélküli HDR nem támogatott
+091	HDR10+ beillesztése
+092	HDR10+-adatok mentése
+093	A Homebrew telepítve van.
+095	Az aktuális film után szünetel
+096	A Filmek mappában
+097	Megjelenítés a Finderben
+099	A telepítés hiányos (még hiányzik: %@)
+100	A telepítő megnyílt: kattintson végig a telepítőablakon; a Mac egyszer elkéri a jelszavát.
+101	Telepítés Homebrew-val: %@…
+102	Most
+103	Telepítés most
+104	Nem található videósáv
+105	Nem található hangsáv az Ön nyelvein:\n%@
+106	Kattintson egy filmre a naplója Finderben való megjelenítéséhez
+107	Kódolás
+108	Megszakítja a kódolást?
+110	A kódolás sikertelen – részletek a naplóban
+111	Kódolás folyamatban
+113	A Homebrew hivatalos telepítőjének letöltése…
+114	A folyamatban lévő filmek megszakadnak, ideiglenes fájljaik törlődnek. Az elkészültek elkészültek maradnak, a többi a listában vár.
+115	Enyhe
+116	Lista
+117	Megszakítja a listát?
+119	A lista elkészült
+120	one=A lista elkészült – %lld film hibás|other=A lista elkészült – %lld film hibás
+121	Lista · %lld / %lld kész
+122	Törlés
+123	Közepes
+124	Monó
+125	Szüneteltetés e film után
+126	Párhuzamosan
+127	Újramérés
+129	Zajszűrés nélkül – csak kódolás
+130	Mappa megnyitása
+131	Hely
+132	Probléma
+133	Napló megjelenítése a Finderben
+134	Naplók
+135	Ellenőrzések
+138	A forrás nem található: %@
+139	Forrás kiválasztása…
+141	Húzással módosíthatja a sorrendet · további filmeket vagy mappákat dobjon az ablakra
+142	Bezárás
+144	Fekete sávok eltávolítása
+146	Erős
+147	Sztereó
+148	Erősség %@
+149	Erősség %@ – nagyjából mint az NLMeans Strong
+150	Erősség %@ – nagyon zajos filmekhez
+151	Erősség %@ – mint az NLMeans Light
+152	Sebesség
+153	A Mac sebessége
+154	A Mac sebességének egyszeri mérése
+155	Sebességmérés %@
+156	Hang
+157	Hang beillesztése
+158	Hang és fejezetek beillesztése
+159	Hang és feliratok beillesztése
+160	Hang, feliratok és fejezetek beillesztése
+161	Ismeretlen színinformáció a forrásban (%@/%@)
+162	Feliratok
+163	Nem támogatott videóformátum (%@ %@) – csak HEVC vagy H.264, 8 vagy 10 bites
+165	Kódolás folytatása
+166	Ha most kilép, a folyamatban lévő filmek megszakadnak, ideiglenes fájljaik törlődnek. A lista mentve marad.
+167	Hiányzó eszköz: %@
+168	Eszközök ellenőrzése…
+169	Eszközök telepítése
+170	Kiválasztás
+171	A váltottsoros videó nem támogatott
+172	Cél
+173	A cél már létezik
+175	Célmappa
+176	Célmappa az elkészült filmekhez
+177	A célmappa nem érhető el
+179	Kevés a hely az összeállításhoz: %@ szabad, kb. %@ kell
+180	Kevés a hely: %@ szabad, kb. %@ kell
+181	Kevés a hely: %@ szabad, kb. %@ kell (film + %@ tartalék)
+182	Kevés a hely: kevesebb mint %@ szabad – a kódolás leállt, mielőtt a meghajtó megtelt volna
+183	Vissza
+184	mind sikeres
+185	összes megjelenítése
+186	ki
+187	HDR10+-ból létrehozva
+188	HDR10+-ból és saját mérésből
+189	mérésből létrehozva
+190	eltávolítás a listából
+191	saját mérésből
+192	kiválasztva marad, amíg mást nem választ
+193	kb. %@
+195	beolvasás %@
+196	beillesztés
+197	észlelve: %@ → %@
+198	hiányzik
+199	kész kb. %@-kor · még kb. %@
+200	mérve: %@
+201	összesen · kész kb. %@-kor
+204	nem találhatók sávok
+205	nincs
+206	kódolás %@
+208	bal oldalt %lld px
+209	macOS 26 vagy újabb szükséges – az Apple zajszűrője csak a macOS 26-tól érhető el.
+210	lehetséges: %lld / %lld (HDR10 Dolby Vision nélkül)
+211	szüneteltetve a film után
+212	a forrás mellett
+213	nem lehetséges: a forrásból hiányoznak a mastering értékek
+214	még nincs mérve
+215	csak a problémák megjelenítése
+216	csak a kész elemek megjelenítése
+217	csak a folyamatban lévők megjelenítése
+218	csak az előkészítettek megjelenítése
+219	csak a várakozók megjelenítése
+220	fent %lld px
+221	vagy
+222	zajszűrés nélkül
+223	ellenőrzés
+224	jobb oldalt %lld px
+225	ismeretlen
+226	lent %lld px
+227	Kép
+228	Szöveg
+229	hátralévő
+230	eltelt
+231	előkészítve
+232	telepítve
+234	A RefineOwlnek szüksége van ezekre a programokra. Amíg valami hiányzik, nem választható forrás.
+235	one=RefineOwl · %lld film|other=RefineOwl · %lld film
+236	várakozik
+237	befejezésre vár
+238	elemzésre vár
+239	beolvasás
+240	összeállítás
+241	30 napnál régebbiek törlése…
+242	Módosítás…
+243	megtartva
+244	kihagyva: %@
+246	%lld. sáv: %@
+247	nincs
+248	nincs
+249	nincs
+250	%lld bit
+251	%lld px
+252	A(z) %@ program leállt a(z) „%@” lépésnél
+253	one=%lld film kimarad – %@|other=%lld film kimarad – %@
+254	one=%lld naplót nem sikerült törölni: %@|other=%lld naplót nem sikerült törölni: %@
+255	Szabadítson fel helyet a célhelyen, vagy válasszon másik célmappát, majd kattintson a Folytatás gombra.
+256	A(z) „%@” köteten nincs elég hely a filmhez.
+257	Az eredmény hibás lenne, ezért nem kerül felhasználásra.
+258	A probléma megoldódott.
+259	A(z) %@ program hibával leállt. Utolsó üzenetei a „Technikai részletek” alatt láthatók.
+260	A kódolt videó még megvan. A Folytatás gomb a(z) „%@” lépésnél folytatja a munkát.
+261	A beolvasott film még megvan. A Folytatás gomb a(z) „%@” lépésnél folytatja a munkát.
+262	A kész film, minden ellenőrzés sikeres. A Filmek mappán belül, a „RefineOwl” mappában található.
+263	Indítsa újra az appot, ekkor felajánlja a telepítést.
+265	Az ellenőrzés eltérést talált
+266	A tárolt mérést nem sikerült törölni: %@
+267	Ezt a forrást a RefineOwl nem tudja feldolgozni.
+268	Egy program váratlan eredményt adott. A részletek a „Technikai részletek” alatt láthatók.
+269	Válasszon másik célmappát, majd kattintson a Folytatás gombra.
+270	Válasszon másik célmappát, majd kattintson az Újrakezdés gombra.
+271	Megmaradt
+272	Újraelemzés
+273	Kattintson az Újraelemzés gombra.
+274	Elkészült filmek, amelyeket nem sikerült áthelyezni a célmappába
+275	Film beolvasása a(z) „%@” kötetről
+276	Folytatás
+277	Kattintson a Folytatás gombra a lépés megismétléséhez.
+278	Áthelyezés a célmappába
+279	Kattintson egy filmre: probléma esetén megjelenik az üzenet, egyébként a napló a Finderben
+280	Át nem helyezett filmek
+281	Már semmi – a részeredmények törlődtek, mert egy másik filmnek kellett a hely.
+282	Már semmi – az app újraindítása után az ideiglenes fájlok elvesztek.
+283	Semmi – a film feldolgozását újra kell kezdeni.
+284	Még semmi – a Folytatás gomb újra beolvassa a filmet.
+285	OK
+286	Szabadítson fel helyet a Macen, majd kattintson a Folytatás gombra.
+287	Szabadítson fel helyet a Macen, majd kattintson az Újrakezdés gombra.
+288	Napló megjelenítése
+289	A forrás nem válaszol
+290	A forrás nem érhető el
+291	Amint a(z) „%@” kötet újra válaszol, kattintson a Folytatás gombra.
+292	Amint a(z) „%@” kötet újra elérhető, kattintson a Folytatás gombra.
+293	Amint a(z) „%@” kötet újra elérhető, kattintson az Újrakezdés gombra.
+294	Technikai részletek
+295	Váratlan hiba
+296	Váratlan hiba a(z) „%@” lépésnél
+297	Újrakezdés
+298	Kattintson az Újrakezdés gombra.
+299	Miért
+300	Teendő
+301	Hiányzó eszköz
+302	A célfájl már létezik
+303	A célmappa nem válaszol
+304	A(z) „%@” köteten lévő célmappa írásvédett
+305	Nem megfelelő célmappa
+306	A célmappa megtelt
+307	Célmappa módosítása…
+308	A(z) „%@” célmappa nem érhető el
+309	Kevés a hely a Macen
+310	Elemzés
+311	Dolby Vision létrehozása
+312	Beolvasás
+313	Beillesztés
+314	Kódolás
+315	Ellenőrzés
+316	Adatok mentése
+317	Sebességmérés
+318	Áthelyezés
+319	Összeállítás
+320	áthelyezés %@
+321	A(z) „%@” kötet a(z) „%@” lépésnél nem válaszolt tovább.
+322	A(z) „%@” kötet FAT32-es: 4 GB-nál nagyobb fájlok nem férnek el rajta
+323	A(z) „%@” kötet FAT32 formátumú, ezért 4 GB-nál nagyobb fájlok nem menthetők rá.
+324	one=A(z) „%@” kötet nem érhető el – %lld film vár|other=A(z) „%@” kötet nem érhető el – %lld film vár
+325	A(z) „%@” kötet írásvédett.
+326	A(z) „%@” kötet nem volt elérhető – kihúzták, leválasztották vagy kikapcsolták.
+327	Mindkettő megtartása
+328	Csere
+329	Zaj: pont %lld / %lld
+330	Fekete sávok: pont %lld / %lld
+331	Sávok és formátum beolvasása
+332	Előnézeti kép készítése
+333	A(z) „%@” már létezik a célhelyen.
+334	A forrás hiányos
+335	Kódolás megszakítása
+336	Lista megszakítása
+337	Eltávolítja a(z) „%@” elemet a listából? A részeredmények törlődnek.
+338	Mégsem
+339	%@ (módosítva)
+340	%@ másolata
+341	%@ – legfeljebb %@
+342	4K – minden, ami nagyobb a Full HD-nél
+343	Általános
+344	Az app az utótagról ismeri fel a kész filmeket, és kihagyja őket, amikor Ön egy teljes mappát ad hozzá.
+345	Módosítások visszavonása
+346	a Macen
+347	Tárolás a Macen
+348	Felbontás
+349	Kódolás közben egy filmnek itt a forrás méretének akár kétszeresére van szüksége. Utána az app törli ezeket a fájlokat.
+350	Példa
+351	Legjobb + 5.1
+352	Utána áthelyezés a Kukába
+353	Ez nem olvasható filmfájl
+354	Az ideiglenes fájlok meghajtója már nem érhető el.
+355	Fájlnév
+356	Az appnak nincs engedélye ehhez a fájlhoz vagy a mappájához.
+357	A filmnek nincs hangsávja
+358	A Homebrew telepítőjét bezárták, mielőtt a Homebrew települt volna.
+359	Az ideiglenes fájlok mappája nem érhető el vagy írásvédett: %@\nCsatlakoztassa a meghajtót, vagy válasszon másik mappát a beállítások „Tárhely” részében.
+360	Az app a hangot a legfelső olyan nyelven használja, amely a filmben is megvan. A feliratokra ugyanezek a nyelvek vonatkoznak.
+361	Ezen a Macen nincs meg az Apple zajszűrője – a kódolás zajszűrés nélkül történik.
+362	Ez a mappa nem érhető el.
+363	Ez a mappa írásvédett.
+364	Ez a meghajtó FAT32 formátumú. Az ideiglenes fájlok 4 GB-nál nagyobbak, és nem férnek el rajta.
+365	Ez az előbeállítás beépített. A testreszabáshoz kettőzze meg.
+366	Megkettőzés
+367	Egyéni erősség
+368	Tárhely
+369	Eltávolítás
+370	Csak akkor, ha minden ellenőrzés sikeres, és a kész film a célhelyen van. Semmi sem törlődik véglegesen.
+371	Film elutasítása
+372	A beállítások „Általános” részében adjon hozzá nyelveket, vagy ott engedélyezze az alapértelmezett hangsávot.
+373	Engedélyezze a hozzáférést a Rendszerbeállítások „Adatvédelem és biztonság” > „Fájlok és mappák” részében, majd elemezze újra.
+374	Telepítés folyamatban
+375	Telepítve, de nem indul el: %@
+376	Ha a filmben egyik sincs meg
+377	Meghajtó vagy mappa az ideiglenes fájloknak
+378	Csatlakoztassa újra a meghajtót, majd kezdje újra.
+379	A macOS nem engedélyezi a fájl olvasását
+380	A jobb minőség nagyobb fájlokat jelent. A Dolby Vision csak HDR10-es filmeknél lehetséges.
+381	Mozgatás felfelé
+382	Név
+383	Csak a legjobb
+384	Csak a kényszerítettek
+385	Mappa
+386	Szabadítson fel helyet a(z) „%@” meghajtón, majd kattintson a Folytatás gombra.
+387	Szabadítson fel helyet a(z) „%@” meghajtón, majd kattintson az Újrakezdés gombra.
+388	Előbeállítás
+389	Kép
+390	Előbeállítások
+391	Előbeállítások szerkesztése…
+392	Minőség
+393	Forrás
+394	A forrás még a régi helyén van – nem sikerült a Kukába helyezni
+395	Nyelv hozzáadása
+396	Nyelvek
+397	Normál %@
+398	Az alapértelmezett hangsáv használata
+399	Erősség
+400	Hang és feliratok
+401	Mind a saját nyelveimen
+402	Mind a saját nyelveimen
+403	Nincs
+404	Telepítés folytatása
+405	Ha most kilép, a telepítés megszakad. A következő indításkor újrakezdheti.
+406	Kevés a hely a(z) „%@” meghajtón
+407	Utótag
+408	Ideiglenes fájlok
+409	Az ideiglenes fájlokhoz közvetlenül a Machez csatlakoztatott meghajtó kell. Hálózati meghajtó nem használható.
+410	Az ideiglenes fájlok nem érhetők el
+411	Kuka nélküli meghajtók, gyakran hálózati meghajtók: a forrás a helyén marad.

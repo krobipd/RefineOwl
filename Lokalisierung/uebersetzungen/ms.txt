@@ -1,0 +1,378 @@
+001	%@ dipaksa (%@)
+002	%@ sudah wujud di situ
+003	%@ selesai
+004	%@ – %@, semua semakan lulus
+005	%lld segmen
+006	%lld bingkai/s
+007	%lld filem
+009	%lld saluran
+010	%lld masalah
+011	%lld log
+012	Padam %lld log?
+013	Selesai: %lld
+015	Berjalan: %lld
+018	Disediakan: %lld
+019	Menunggu: %lld
+020	Dilangkau: %lld
+022	Batalkan
+023	Batalkan dan Keluar
+024	Menyelesaikan
+025	Semua log yang lebih lama daripada 30 hari. Log filem yang sedang berjalan dikekalkan.
+026	Semua alat sudah dipasang.
+027	Mulakan Semua
+028	Ingat sebagai folder lalai
+029	Analisis
+030	Mati
+031	Keluarkan daripada Senarai
+032	Auto
+033	Auto: tahap hingar %@ (Full HD) → kekuatan %@
+034	Auto: tahap hingar %@ → kekuatan %@
+035	Auto: diukur bagi setiap filem – kekuatan %@
+036	Auto: diukur bagi setiap filem – kekuatan %@ hingga %@
+037	Auto: akan diukur bagi setiap filem
+038	Auto: terlalu sedikit bingkai yang boleh digunakan, kekuatan %@
+039	Jalur ditemui: %lld daripada %lld
+040	Kekalkan
+041	Bingkai
+042	Imej selepas dipangkas
+043	Video tidak bermula pada 0 – bunyi dan imej akan teranjak
+044	Destinasi sudah wujud: %@
+045	Itu tidak berjaya
+046	Fail
+047	Tempoh
+048	Pemasang Homebrew tidak dinotarikan oleh Apple seperti dijangka – dibatalkan
+049	Pemasang Homebrew tidak dapat dimuat turun
+050	Mac kekal berjaga sehingga filem selesai.
+051	Mac kekal berjaga sehingga filem selesai. Jangan tutup MacBook.
+052	Mac kekal berjaga sehingga senarai selesai.
+053	Mac kekal berjaga sehingga senarai selesai. Jangan tutup MacBook.
+054	Filem seterusnya akan mengukurnya sekali lagi, kira-kira 2 minit
+055	Butiran
+056	Butiran · %@
+057	Fail sementara akan dipadam dan anda kembali ke pilihan.
+058	Teruskan Juga
+060	Dolby Vision profil 5 (tanpa asas HDR10) tidak disokong
+061	Cipta Dolby Vision daripada HDR10+
+062	Cipta Dolby Vision daripada pengukuran
+063	Sisipkan Dolby Vision
+064	Tambah Dolby Vision
+065	Sisipkan Dolby Vision dan HDR10+
+066	Simpan data Dolby Vision dan HDR10+
+067	Simpan data Dolby Vision
+068	Satu filem, beberapa filem atau seluruh folder – MKV atau MP4 dengan HEVC atau H.264
+069	Pengurangan hingar
+070	Kurangkan hingar dan kodkan
+071	Kurangkan hingar, kodkan dan ukur kecerahan
+072	Semak hasil
+073	Beberapa alat tiada
+076	Jika Homebrew sendiri tiada, app membuka pemasang rasminya. Mac meminta kata laluan anda sekali.
+077	Selesai
+079	Baca filem
+080	Filem Selesai
+083	Seret filem ke sini
+084	Tambah Filem…
+085	Pilih filem atau folder (MKV atau MP4 dengan HEVC atau H.264)
+086	Disimpan
+088	Segmen serentak
+089	Saiz
+090	HDR tanpa ruang warna BT.2020 tidak disokong
+091	Sisipkan HDR10+
+092	Simpan data HDR10+
+093	Homebrew sudah dipasang.
+095	Akan dijeda selepas filem semasa
+096	Dalam folder Filem
+097	Tunjukkan dalam Finder
+099	Pemasangan tidak lengkap (masih tiada: %@)
+100	Pemasang dibuka: ikuti tetingkap pemasangan; Mac meminta kata laluan anda sekali.
+101	Memasang melalui Homebrew: %@…
+102	Sekarang
+103	Pasang Sekarang
+104	Trek video tidak ditemui
+105	Trek audio dalam bahasa anda tidak ditemui:\n%@
+106	Klik filem untuk menunjukkan lognya dalam Finder
+107	Kodkan
+108	Batalkan pengekodan?
+110	Pengekodan gagal – butiran dalam log
+111	Pengekodan Sedang Berjalan
+113	Memuat turun pemasang rasmi Homebrew…
+114	Filem yang sedang berjalan akan dibatalkan dan fail sementaranya dipadam. Yang telah selesai kekal selesai, selebihnya menunggu dalam senarai.
+115	Ringan
+116	Senarai
+117	Batalkan senarai?
+119	Senarai Selesai
+120	Senarai selesai – %lld filem bermasalah
+121	Senarai · %lld daripada %lld selesai
+122	Padam
+123	Sederhana
+124	Mono
+125	Jeda Selepas Filem Ini
+126	Serentak
+127	Ukur Semula
+129	Tanpa pengurangan hingar – kodkan sahaja
+130	Buka Folder
+131	Lokasi
+132	Masalah
+133	Tunjukkan Log dalam Finder
+134	Log
+135	Semakan
+138	Sumber tidak ditemui: %@
+139	Pilih Sumber…
+141	Seret untuk menukar susunan · lepaskan filem atau folder lain ke tetingkap
+142	Tutup
+144	Buang jalur hitam
+146	Kuat
+147	Stereo
+148	Kekuatan %@
+149	Kekuatan %@ – lebih kurang seperti NLMeans Strong
+150	Kekuatan %@ – untuk filem yang sangat berhingar
+151	Kekuatan %@ – seperti NLMeans Light
+152	Kelajuan
+153	Kelajuan Mac Ini
+154	Ukur kelajuan Mac ini sekali
+155	Mengukur kelajuan %@
+156	Audio
+157	Sisipkan audio
+158	Sisipkan audio dan bab
+159	Sisipkan audio dan sari kata
+160	Sisipkan audio, sari kata dan bab
+161	Maklumat warna sumber tidak diketahui (%@/%@)
+162	Sari kata
+163	Format video tidak disokong (%@ %@) – hanya HEVC atau H.264 dengan 8 atau 10 bit
+165	Teruskan Pengekodan
+166	Jika anda keluar sekarang, filem yang sedang berjalan akan dibatalkan dan fail sementaranya dipadam. Senarai kekal disimpan.
+167	Alat tiada: %@
+168	Menyemak alat…
+169	Memasang alat
+170	Pilih
+171	Video berjalin (interlaced) tidak disokong
+172	Destinasi
+173	Destinasi sudah wujud
+175	Folder Destinasi
+176	Folder destinasi untuk filem yang telah selesai
+177	Folder destinasi tidak dapat dicapai
+179	Ruang tidak cukup untuk penggabungan: %@ kosong, perlu kira-kira %@
+180	Ruang tidak cukup: %@ kosong, perlu kira-kira %@
+181	Ruang tidak cukup: %@ kosong, perlu kira-kira %@ (filem + simpanan %@)
+182	Ruang tidak cukup: kurang daripada %@ kosong – pengekodan dihentikan sebelum cakera penuh
+183	Kembali
+184	semua lulus
+185	tunjukkan semua
+186	mati
+187	dicipta daripada HDR10+
+188	daripada HDR10+ dan pengukuran sendiri
+189	dicipta daripada pengukuran
+190	keluarkan daripada senarai
+191	daripada pengukuran sendiri
+192	kekal dipilih sehingga anda memilih yang lain
+193	kira-kira %@
+195	membaca %@
+196	menyisipkan
+197	dikesan: %@ → %@
+198	tiada
+199	selesai kira-kira pukul %@ · tinggal kira-kira %@
+200	diukur pada %@
+201	jumlah · selesai kira-kira pukul %@
+204	tiada jalur dikesan
+205	tiada
+206	mengekod %@
+208	kiri %lld px
+209	Perlu macOS 26 atau lebih baharu – penapis hingar Apple hanya tersedia sejak macOS 26.
+210	boleh ditambah: %lld daripada %lld (HDR10 tanpa Dolby Vision)
+211	dijeda selepas filem ini
+212	dalam folder sumber
+213	tidak mungkin: sumber tiada nilai mastering
+214	belum diukur
+215	tunjukkan masalah sahaja
+216	tunjukkan yang selesai sahaja
+217	tunjukkan yang berjalan sahaja
+218	tunjukkan yang disediakan sahaja
+219	tunjukkan yang menunggu sahaja
+220	atas %lld px
+221	atau
+222	tanpa pengurangan hingar
+223	menyemak
+224	kanan %lld px
+225	tidak diketahui
+226	bawah %lld px
+227	Imej
+228	Teks
+229	tinggal
+230	berlalu
+231	disediakan
+232	ada
+234	RefineOwl memerlukan program-program ini. Selagi ada yang belum dipasang, sumber tidak boleh dipilih.
+235	RefineOwl · %lld filem
+236	menunggu
+237	menunggu penyelesaian
+238	menunggu analisis
+239	membaca
+240	menggabungkan
+241	Padam yang Lebih Lama daripada 30 Hari…
+242	Tukar…
+243	daripada sumber
+244	dilangkau: %@
+246	Trek %lld: %@
+247	tiada
+248	tiada
+249	tiada
+250	%lld bit
+251	%lld px
+252	%@ terhenti pada langkah “%@”
+253	other=%lld filem akan dilangkau – %@
+254	other=%lld log tidak dapat dipadam: %@
+255	Kosongkan ruang di destinasi atau pilih folder destinasi lain, kemudian sambung semula.
+256	Ruang di “%@” tidak cukup untuk filem ini.
+257	Hasilnya akan rosak, oleh itu ia tidak digunakan.
+258	Masalah telah diselesaikan.
+259	Program %@ berhenti dengan ralat. Mesej terakhirnya ada di bawah “Butiran Teknikal”.
+260	Video yang telah dikodkan masih ada. “Sambung Semula” akan menyambung dari langkah “%@”.
+261	Filem yang telah dibaca masih ada. “Sambung Semula” akan menyambung dari langkah “%@”.
+262	Filem yang telah selesai, semua semakan lulus. Ia berada dalam folder “RefineOwl” di dalam folder Filem anda.
+263	Mulakan semula app, kemudian app akan menawarkan pemasangan.
+265	Semakan menemui percanggahan
+266	Hasil pengukuran yang disimpan tidak dapat dipadam: %@
+267	RefineOwl tidak dapat memproses sumber ini.
+268	Sebuah program memberikan hasil yang tidak dijangka. Butirannya ada di bawah “Butiran Teknikal”.
+269	Pilih folder destinasi lain, kemudian sambung semula.
+270	Pilih folder destinasi lain, kemudian mulakan dari awal.
+271	Masih ada
+272	Analisis Semula
+273	Analisis semula.
+274	Filem yang telah selesai tetapi tidak dapat dialihkan ke folder destinasi
+275	Baca filem daripada “%@”
+276	Sambung Semula
+277	“Sambung Semula” akan mencuba langkah ini sekali lagi.
+278	Alihkan ke folder destinasi
+279	Klik filem: jika ada masalah, mesejnya ditunjukkan; jika tidak, lognya dalam Finder
+280	Filem yang Tidak Dialihkan
+281	Tiada lagi – kemajuan sementara telah dipadam kerana filem lain memerlukan ruang itu.
+282	Tiada lagi – selepas app dimulakan semula, fail sementara telah hilang.
+283	Tiada – filem perlu dimulakan dari awal.
+284	Belum ada – “Sambung Semula” akan membaca filem semula.
+285	OK
+286	Kosongkan ruang pada Mac, kemudian sambung semula.
+287	Kosongkan ruang pada Mac, kemudian mulakan dari awal.
+288	Tunjukkan Log
+289	Sumber tidak bertindak balas
+290	Sumber tidak dapat dicapai
+291	Sebaik sahaja “%@” bertindak balas semula: Sambung Semula.
+292	Sebaik sahaja “%@” dapat dicapai semula: Sambung Semula.
+293	Sebaik sahaja “%@” dapat dicapai semula: Mulakan dari Awal.
+294	Butiran Teknikal
+295	Ralat tidak dijangka
+296	Ralat tidak dijangka pada langkah “%@”
+297	Mulakan dari Awal
+298	Mulakan dari awal.
+299	Sebab
+300	Tindakan
+301	Alat tiada
+302	Fail destinasi sudah wujud
+303	Folder destinasi tidak bertindak balas
+304	Folder destinasi pada “%@” adalah baca sahaja
+305	Folder destinasi tidak sesuai
+306	Folder destinasi penuh
+307	Tukar Folder Destinasi…
+308	Folder destinasi “%@” tidak dapat dicapai
+309	Ruang pada Mac tidak cukup
+310	Analisis
+311	Penciptaan Dolby Vision
+312	Pembacaan
+313	Penyisipan
+314	Pengekodan
+315	Semakan
+316	Penyimpanan data
+317	Pengukuran kelajuan
+318	Pengalihan
+319	Penggabungan
+320	mengalihkan %@
+321	“%@” berhenti bertindak balas pada langkah “%@”.
+322	“%@” ialah FAT32: fail melebihi 4 GB tidak muat di situ
+323	“%@” diformatkan dengan FAT32 dan tidak dapat menyimpan fail melebihi 4 GB.
+324	other=“%@” tidak dapat dicapai – %lld filem menunggu
+325	“%@” adalah baca sahaja.
+326	“%@” tidak dapat dicapai – dicabut, terputus atau dimatikan.
+327	Simpan Kedua-dua
+328	Ganti
+329	Hingar: titik %lld daripada %lld
+330	Jalur hitam: titik %lld daripada %lld
+331	Membaca trek dan format
+332	Mencipta imej pratonton
+333	“%@” sudah wujud di destinasi.
+334	Sumber tidak lengkap
+335	Batalkan Pengekodan
+336	Batalkan Senarai
+337	Keluarkan “%@” daripada senarai? Kemajuan sementara akan dipadam.
+338	Batal
+339	%@ (diubah)
+340	Salinan %@
+341	%@ – hingga %@
+342	4K – semua yang melebihi Full HD
+343	Umum
+344	App mengenali filem yang telah selesai melalui akhiran dan melangkaunya apabila anda menambah seluruh folder.
+345	Set Semula Perubahan
+346	pada Mac
+347	Simpan pada Mac
+348	Resolusi
+349	Semasa pengekodan, filem memerlukan ruang di sini sehingga dua kali saiz sumber. Selepas itu semua fail ini dipadam.
+350	Contoh
+351	Terbaik + 5.1
+352	Kemudian alihkan ke Sampah
+353	Ini bukan fail filem yang boleh dibaca
+354	Cakera untuk fail sementara sudah tiada.
+355	Nama Fail
+356	App tidak mempunyai keizinan untuk fail ini atau foldernya.
+357	Filem tidak mempunyai trek audio
+358	Pemasang Homebrew ditutup sebelum Homebrew dipasang.
+359	Folder untuk fail sementara tidak dapat dicapai atau baca sahaja: %@\nSambungkan cakera atau pilih folder lain dalam seting di bawah “Storan”.
+360	App menggunakan audio dalam bahasa teratas dalam senarai yang ada pada filem. Sari kata mengikut bahasa-bahasa yang sama.
+361	Mac ini tidak mempunyai penapis hingar Apple – pengekodan dibuat tanpa pengurangan hingar.
+362	Folder ini tidak dapat dicapai.
+363	Folder ini adalah baca sahaja.
+364	Cakera ini diformatkan dengan FAT32. Fail sementara lebih besar daripada 4 GB dan tidak muat di situ.
+365	Praset ini terbina dalam. Duplikasikan untuk menyesuaikannya.
+366	Duplikasi
+367	Kekuatan Tersuai
+368	Storan
+369	Keluarkan
+370	Hanya selepas semua semakan lulus dan filem yang selesai berada di destinasi. Tiada apa-apa yang dipadam secara kekal.
+371	Tolak filem
+372	Tambah bahasa dalam seting di bawah “Umum”, atau benarkan trek audio lalai di situ.
+373	Benarkan akses dalam Seting Sistem di bawah “Privasi & Keselamatan” > “Fail & Folder”, kemudian analisis semula.
+374	Pemasangan Sedang Berjalan
+375	Dipasang tetapi tidak bermula: %@
+376	Jika filem tidak mempunyai mana-mana bahasa itu
+377	Cakera atau folder untuk fail sementara
+378	Sambungkan semula cakera, kemudian mulakan dari awal.
+379	macOS tidak membenarkan fail ini dibaca
+380	Kualiti lebih tinggi bermakna fail lebih besar. Dolby Vision hanya tersedia untuk filem HDR10.
+381	Alih ke Atas
+382	Nama
+383	Yang terbaik sahaja
+384	Yang dipaksa sahaja
+385	Folder
+386	Kosongkan ruang pada “%@”, kemudian sambung semula.
+387	Kosongkan ruang pada “%@”, kemudian mulakan dari awal.
+388	Praset
+389	Imej
+390	Praset
+391	Edit Praset…
+392	Kualiti
+393	Sumber
+394	Sumber masih di tempatnya – tidak dapat dialihkan ke Sampah
+395	Tambah Bahasa
+396	Bahasa
+397	Standard %@
+398	Gunakan trek audio lalai
+399	Kekuatan
+400	Audio dan Sari Kata
+401	Semua dalam bahasa saya
+402	Semua dalam bahasa saya
+403	Tiada
+404	Teruskan Memasang
+405	Jika anda keluar sekarang, pemasangan akan dibatalkan. Anda boleh memulakannya semula apabila membuka app nanti.
+406	Ruang pada “%@” tidak cukup
+407	Akhiran
+408	Fail Sementara
+409	Fail sementara memerlukan cakera yang disambungkan terus ke Mac. Cakera rangkaian tidak boleh digunakan.
+410	Fail sementara tidak dapat dicapai
+411	Cakera tanpa Sampah, selalunya cakera rangkaian: sumber kekal di tempatnya.

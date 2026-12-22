@@ -1,0 +1,380 @@
+001	%@ erzwungen (%@)
+002	%@ gibt es dort schon
+003	%@ ist fertig
+004	%@ – %@, alle Prüfungen bestanden
+005	%lld Abschnitte
+006	%lld Bilder/s
+007	%lld Filme
+009	%lld Kanäle
+010	%lld Probleme
+011	%lld Protokolle
+012	%lld Protokolle löschen?
+013	%lld fertig
+015	%lld läuft
+018	%lld vorbereitet
+019	%lld wartet
+020	%lld übersprungen
+022	Abbrechen
+023	Abbrechen und beenden
+024	Abschluss
+025	Alle Protokolle, die älter als 30 Tage sind. Protokolle laufender Filme bleiben.
+026	Alle Werkzeuge sind da.
+027	Alle starten
+028	Als Standardordner merken
+029	Analyse
+030	Aus
+031	Aus der Liste nehmen
+032	Auto
+033	Auto: Rauschwert %@ (Full HD) → Stärke %@
+034	Auto: Rauschwert %@ → Stärke %@
+035	Auto: je Film gemessen – Stärke %@
+036	Auto: je Film gemessen – Stärke %@ bis %@
+037	Auto: wird je Film gemessen
+038	Auto: zu wenig auswertbare Bilder, Stärke %@
+039	Balken erkannt: %lld von %lld
+040	Behalten
+041	Bild
+042	Bild nach Zuschnitt
+043	Das Video beginnt nicht bei 0 – Ton und Bild würden verschoben
+044	Das Ziel gibt es schon: %@
+045	Das hat nicht geklappt
+046	Datei
+047	Dauer
+048	Der Homebrew-Installer ist nicht wie erwartet von Apple notarisiert – abgebrochen
+049	Der Homebrew-Installer konnte nicht geladen werden
+050	Der Mac bleibt wach, bis der Film fertig ist.
+051	Der Mac bleibt wach, bis der Film fertig ist. MacBook bitte nicht zuklappen.
+052	Der Mac bleibt wach, bis die Liste fertig ist.
+053	Der Mac bleibt wach, bis die Liste fertig ist. MacBook bitte nicht zuklappen.
+054	Der nächste Film misst es einmal neu, etwa 2 Minuten
+055	Details
+056	Details · %@
+057	Die Zwischendateien werden gelöscht, du kommst zurück zur Auswahl.
+058	Doch weitermachen
+059	Dolby Vision
+060	Dolby Vision Profil 5 (ohne HDR10-Basis) wird nicht unterstützt
+061	Dolby Vision aus HDR10+ erzeugen
+062	Dolby Vision aus der Messung erzeugen
+063	Dolby Vision einsetzen
+064	Dolby Vision hinzufügen
+065	Dolby Vision und HDR10+ einsetzen
+066	Dolby-Vision- und HDR10+-Daten sichern
+067	Dolby-Vision-Daten sichern
+068	Einen Film, mehrere oder ganze Ordner – MKV oder MP4 mit HEVC oder H.264
+069	Entrauschen
+070	Entrauschen und kodieren
+071	Entrauschen, kodieren und Helligkeit messen
+072	Ergebnis prüfen
+073	Es fehlen Werkzeuge
+076	Fehlt Homebrew selbst, öffnet die App dessen offiziellen Installer. Der Mac fragt einmal nach deinem Passwort.
+077	Fertig
+079	Film einlesen
+080	Film fertig
+083	Filme hierher ziehen
+084	Filme hinzufügen …
+085	Filme oder Ordner wählen (MKV oder MP4 mit HEVC oder H.264)
+086	Gespeichert
+088	Gleichzeitige Abschnitte
+089	Größe
+090	HDR ohne BT.2020-Farbraum wird nicht unterstützt
+091	HDR10+ einsetzen
+092	HDR10+-Daten sichern
+093	Homebrew ist installiert.
+095	Hält nach dem laufenden Film an
+096	Im Filme-Ordner
+097	Im Finder zeigen
+099	Installation unvollständig (es fehlt noch: %@)
+100	Installer geöffnet: bitte im Installationsfenster durchklicken, der Mac fragt einmal nach deinem Passwort.
+101	Installiere per Homebrew: %@ …
+102	Jetzt
+103	Jetzt installieren
+104	Keine Videospur gefunden
+105	Keine Tonspur in deinen Sprachen gefunden:\n%@
+106	Klick auf einen Film zeigt sein Protokoll im Finder
+107	Kodieren
+108	Kodieren abbrechen?
+110	Kodieren fehlgeschlagen – Details im Protokoll
+111	Kodieren läuft
+113	Lade den offiziellen Homebrew-Installer …
+114	Laufende Filme werden abgebrochen und ihre Zwischendateien gelöscht. Fertige bleiben fertig, der Rest wartet in der Liste.
+115	Leicht
+116	Liste
+117	Liste abbrechen?
+119	Liste fertig
+120	Liste fertig – %lld Filme mit Problem
+121	Liste · %lld von %lld fertig
+122	Löschen
+123	Mittel
+124	Mono
+125	Nach diesem Film anhalten
+126	Nebenher
+127	Neu messen
+129	Ohne Entrauschen – nur kodieren
+130	Ordner öffnen
+131	Ort
+132	Problem
+133	Protokoll im Finder zeigen
+134	Protokolle
+135	Prüfungen
+138	Quelle nicht gefunden: %@
+139	Quelle wählen …
+141	Reihenfolge durch Ziehen ändern · weitere Filme oder Ordner einfach aufs Fenster ziehen
+142	Schließen
+144	Schwarze Balken entfernen
+146	Stark
+147	Stereo
+148	Stärke %@
+149	Stärke %@ – etwa wie NLMeans Strong
+150	Stärke %@ – für sehr verrauschte Filme
+151	Stärke %@ – wie NLMeans Light
+152	Tempo
+153	Tempo dieses Macs
+154	Tempo dieses Macs einmalig messen
+155	Tempo messen %@
+156	Ton
+157	Ton einfügen
+158	Ton und Kapitel einfügen
+159	Ton und Untertitel einfügen
+160	Ton, Untertitel und Kapitel einfügen
+161	Unbekannte Farbangabe der Quelle (%@/%@)
+162	Untertitel
+163	Videoformat nicht unterstützt (%@ %@) – nur HEVC oder H.264 mit 8 oder 10 Bit
+165	Weiter kodieren
+166	Wenn du jetzt beendest, werden die laufenden Filme abgebrochen und ihre Zwischendateien gelöscht. Die Liste bleibt gespeichert.
+167	Werkzeug fehlt: %@
+168	Werkzeuge werden geprüft …
+169	Werkzeuge werden installiert
+170	Wählen
+171	Zeilensprung-Video (interlaced) wird nicht unterstützt
+172	Ziel
+173	Ziel gibt es schon
+175	Zielordner
+176	Zielordner für die fertigen Filme
+177	Zielordner nicht erreichbar
+179	Zu wenig Platz für den Zusammenbau: %@ frei, gebraucht etwa %@
+180	Zu wenig Platz: %@ frei, gebraucht etwa %@
+181	Zu wenig Platz: %@ frei, gebraucht etwa %@ (Film + %@ Reserve)
+182	Zu wenig Platz: unter %@ frei – Kodieren abgebrochen, bevor das Laufwerk voll ist
+183	Zurück
+184	alle bestanden
+185	alle zeigen
+186	aus
+187	aus HDR10+ erzeugt
+188	aus HDR10+ und eigener Messung
+189	aus Messung erzeugt
+190	aus der Liste nehmen
+191	aus eigener Messung
+192	bleibt gewählt, bis du einen anderen nimmst
+193	ca. %@
+195	einlesen %@
+196	einsetzen
+197	erkannt: %@ → %@
+198	fehlt
+199	fertig gegen %@ Uhr · noch ca. %@
+200	gemessen am %@
+201	gesamt · fertig gegen %@ Uhr
+204	keine Balken erkannt
+205	keins
+206	kodiert %@
+208	links %lld px
+209	macOS 26 oder neuer nötig – Apples Rauschfilter gibt es erst ab macOS 26.
+210	möglich: %lld von %lld (HDR10 ohne Dolby Vision)
+211	nach diesem Film angehalten
+212	neben der Quelle
+213	nicht möglich: der Quelle fehlen die Mastering-Werte
+214	noch nicht gemessen
+215	nur Probleme zeigen
+216	nur fertige zeigen
+217	nur laufende zeigen
+218	nur vorbereitete zeigen
+219	nur wartende zeigen
+220	oben %lld px
+221	oder
+222	ohne Entrauschen
+223	prüfen
+224	rechts %lld px
+225	unbekannt
+226	unten %lld px
+227	untertitel.bild
+228	untertitel.text
+229	verbleibend
+230	vergangen
+231	vorbereitet
+232	vorhanden
+234	RefineOwl braucht diese Programme. Solange etwas fehlt, lässt sich keine Quelle wählen.
+235	RefineOwl · %lld Filme
+236	wartet
+237	wartet auf Abschluss
+238	wartet auf die Analyse
+239	wird eingelesen
+240	zusammensetzen
+241	Ältere als 30 Tage löschen …
+242	Ändern …
+243	übernommen
+244	übersprungen: %@
+245	–
+246	Spur %lld: %@
+247	untertitel.keine
+248	protokolle.keine
+249	filme.keine
+250	%lld bit
+251	%lld px
+252	%@ ist beim Schritt „%@“ abgebrochen
+253	%lld Filme werden übersprungen – %@
+254	%lld Protokolle ließen sich nicht löschen: %@
+255	Am Ziel Platz schaffen oder einen anderen Zielordner wählen, dann Fortsetzen.
+256	Auf „%@“ ist nicht genug Platz für den Film.
+257	Das Ergebnis wäre fehlerhaft und wird deshalb nicht verwendet.
+258	Das Problem ist erledigt.
+259	Das Programm %@ hat mit einem Fehler aufgehört. Seine letzten Meldungen stehen unter „Technische Details“.
+260	Das kodierte Video ist noch da. Fortsetzen macht beim Schritt „%@“ weiter.
+261	Der eingelesene Film ist noch da. Fortsetzen macht beim Schritt „%@“ weiter.
+262	Der fertige Film, alle Prüfungen bestanden. Er liegt im Ordner „RefineOwl“ in deinem Filme-Ordner.
+263	Die App neu starten, sie bietet die Installation dann an.
+265	Die Prüfung hat eine Abweichung gefunden
+266	Die gemerkte Messung ließ sich nicht löschen: %@
+267	Diese Quelle kann RefineOwl nicht verarbeiten.
+268	Ein Programm hat etwas Unerwartetes geliefert. Einzelheiten stehen unter „Technische Details“.
+269	Einen anderen Zielordner wählen, dann Fortsetzen.
+270	Einen anderen Zielordner wählen, dann von vorn beginnen.
+271	Erhalten
+272	Erneut analysieren
+273	Erneut analysieren.
+274	Fertige Filme, die nicht in den Zielordner verschoben werden konnten
+275	Film von „%@“ einlesen
+276	Fortsetzen
+277	Fortsetzen versucht den Schritt noch einmal.
+278	In den Zielordner verschieben
+279	Klick auf einen Film: bei einem Problem die Meldung, sonst sein Protokoll im Finder
+280	Nicht verschobene Filme
+281	Nichts mehr – der Zwischenstand wurde gelöscht, weil ein anderer Film den Platz brauchte.
+282	Nichts mehr – nach dem Neustart der App sind die Zwischendateien weg.
+283	Nichts – der Film muss von vorn beginnen.
+284	Noch nichts – Fortsetzen liest den Film neu ein.
+285	OK
+286	Platz auf dem Mac schaffen, dann Fortsetzen.
+287	Platz auf dem Mac schaffen, dann von vorn beginnen.
+288	Protokoll zeigen
+289	Quelle antwortet nicht
+290	Quelle nicht erreichbar
+291	Sobald „%@“ wieder antwortet: Fortsetzen.
+292	Sobald „%@“ wieder erreichbar ist: Fortsetzen.
+293	Sobald „%@“ wieder erreichbar ist: Von vorn beginnen.
+294	Technische Details
+295	Unerwarteter Fehler
+296	Unerwarteter Fehler beim Schritt „%@“
+297	Von vorn beginnen
+298	Von vorn beginnen.
+299	Warum
+300	Was tun
+301	Werkzeug fehlt
+302	Zieldatei gibt es schon
+303	Zielordner antwortet nicht
+304	Zielordner auf „%@“ ist schreibgeschützt
+305	Zielordner ungeeignet
+306	Zielordner voll
+307	Zielordner ändern …
+308	Zielordner „%@“ ist nicht erreichbar
+309	Zu wenig Platz auf dem Mac
+310	schritt.analyse
+311	schritt.dvErzeugen
+312	schritt.einlesen
+313	schritt.einsetzen
+314	schritt.kodieren
+315	schritt.pruefen
+316	schritt.sichern
+317	schritt.tempo
+318	schritt.verschieben
+319	schritt.zusammensetzen
+320	verschieben %@
+321	„%@“ hat beim Schritt „%@“ nicht mehr geantwortet.
+322	„%@“ ist FAT32: Dateien über 4 GB passen dort nicht
+323	„%@“ ist mit FAT32 formatiert und kann keine Dateien über 4 GB speichern.
+324	„%@“ ist nicht erreichbar – %lld Filme warten
+325	„%@“ ist schreibgeschützt.
+326	„%@“ war nicht erreichbar – abgezogen, getrennt oder ausgeschaltet.
+327	Beide behalten
+328	Ersetzen
+329	Rauschen: Stelle %lld von %lld
+330	Schwarze Balken: Stelle %lld von %lld
+331	Spuren und Format werden gelesen
+332	Vorschaubild wird erstellt
+333	„%@“ gibt es am Ziel schon.
+334	Die Quelle ist unvollständig
+335	Kodieren abbrechen
+336	Liste abbrechen
+337	„%@“ aus der Liste nehmen? Der Zwischenstand wird gelöscht.
+338	abbrechen.knopf
+339	%@ (geändert)
+340	%@ Kopie
+341	%@ – bis %@
+342	4K – alles über Full HD
+343	Allgemein
+344	Am Zusatz erkennt die App fertige Filme und lässt sie aus, wenn du einen ganzen Ordner hinzufügst.
+345	Änderungen zurücksetzen
+346	auf dem Mac
+347	Auf dem Mac speichern
+348	Auflösung
+349	Beim Kodieren braucht ein Film hier bis zu doppelt so viel Platz wie die Quelle. Danach löscht die App diese Dateien wieder.
+350	Beispiel
+351	Beste + 5.1
+352	Danach in den Papierkorb legen
+353	Das ist keine lesbare Filmdatei
+354	Das Laufwerk für die Zwischendateien ist nicht mehr da.
+355	Dateiname
+356	Der App fehlt die Berechtigung für diese Datei oder ihren Ordner.
+357	Der Film hat keine Tonspur
+358	Der Homebrew-Installer wurde geschlossen, bevor Homebrew installiert war.
+359	Der Ordner für Zwischendateien ist nicht erreichbar oder schreibgeschützt: %@\nDas Laufwerk anschließen oder in den Einstellungen unter „Speicher“ einen anderen Ordner wählen.
+360	Die App nimmt den Ton in der obersten Sprache, die der Film hat. Untertitel richten sich nach denselben Sprachen.
+361	Dieser Mac hat Apples Rauschfilter nicht – es wird ohne Entrauschen kodiert.
+362	Dieser Ordner ist nicht erreichbar.
+363	Dieser Ordner ist schreibgeschützt.
+364	Dieses Laufwerk ist mit FAT32 formatiert. Zwischendateien sind größer als 4 GB und passen dort nicht.
+365	Dieses Preset ist fest eingebaut. Zum Anpassen duplizieren.
+366	Duplizieren
+367	Eigene Stärke
+368	einstellungen.speicher
+369	Entfernen
+370	Erst wenn alle Prüfungen bestanden sind und der fertige Film am Ziel liegt. Endgültig gelöscht wird nie etwas.
+371	Film ablehnen
+372	In den Einstellungen unter „Allgemein“ die Sprachen ergänzen oder die Standard-Tonspur erlauben.
+373	In den Systemeinstellungen unter „Datenschutz & Sicherheit“ > „Dateien & Ordner“ den Zugriff erlauben, dann erneut analysieren.
+374	Installation läuft
+375	Installiert, startet aber nicht: %@
+376	Ist keine davon im Film
+377	Laufwerk oder Ordner für Zwischendateien
+378	Laufwerk wieder anschließen, dann von vorn beginnen.
+379	macOS erlaubt das Lesen dieser Datei nicht
+380	Mehr Qualität heißt größere Dateien. Dolby Vision geht nur bei Filmen mit HDR10.
+381	Nach oben
+382	Name
+383	Nur die beste
+384	Nur erzwungene
+385	Ordner
+386	Platz auf „%@“ schaffen, dann Fortsetzen.
+387	Platz auf „%@“ schaffen, dann von vorn beginnen.
+388	Preset
+389	preset.bild
+390	Presets
+391	Presets bearbeiten …
+392	Qualität
+393	Quelle
+394	Quelle liegt noch am alten Ort – sie ließ sich nicht in den Papierkorb legen
+395	Sprache hinzufügen
+396	Sprachen
+397	Standard %@
+398	Standard-Tonspur nehmen
+399	Stärke
+400	Ton und Untertitel
+401	ton.alle
+402	untertitel.alle
+403	untertitel.wahl.keine
+404	Weiter installieren
+405	Wenn du jetzt beendest, wird die Installation abgebrochen. Beim nächsten Start kannst du sie neu beginnen.
+406	Zu wenig Platz auf „%@“
+407	Zusatz
+408	Zwischendateien
+409	Zwischendateien brauchen ein Laufwerk, das direkt am Mac hängt. Netzlaufwerke gehen nicht.
+410	Zwischendateien nicht erreichbar
+411	Laufwerke ohne Papierkorb, oft Netzlaufwerke: Die Quelle bleibt liegen.

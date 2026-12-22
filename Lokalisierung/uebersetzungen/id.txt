@@ -1,0 +1,378 @@
+001	%@ dipaksa (%@)
+002	%@ sudah ada di sana
+003	%@ selesai
+004	%@ – %@, semua pemeriksaan lulus
+005	%lld segmen
+006	%lld fps
+007	%lld film
+009	%lld kanal
+010	%lld masalah
+011	%lld log
+012	Hapus %lld log?
+013	Selesai: %lld
+015	Berjalan: %lld
+018	Disiapkan: %lld
+019	Menunggu: %lld
+020	Dilewati: %lld
+022	Batalkan
+023	Batalkan dan Keluar
+024	Menyelesaikan
+025	Semua log yang lebih lama dari 30 hari. Log film yang sedang berjalan tetap disimpan.
+026	Semua alat sudah terinstal.
+027	Mulai Semua
+028	Ingat sebagai folder default
+029	Analisis
+030	Mati
+031	Hapus dari Daftar
+032	Otomatis
+033	Otomatis: tingkat derau %@ (Full HD) → kekuatan %@
+034	Otomatis: tingkat derau %@ → kekuatan %@
+035	Otomatis: diukur per film – kekuatan %@
+036	Otomatis: diukur per film – kekuatan %@ hingga %@
+037	Otomatis: akan diukur untuk setiap film
+038	Otomatis: terlalu sedikit bingkai yang bisa dipakai, kekuatan %@
+039	Bilah ditemukan: %lld dari %lld
+040	Pertahankan
+041	Bingkai
+042	Gambar setelah dipotong
+043	Video tidak dimulai dari 0 – suara dan gambar akan bergeser
+044	Tujuan sudah ada: %@
+045	Itu tidak berhasil
+046	File
+047	Durasi
+048	Penginstal Homebrew tidak dinotarisasi Apple seperti yang diharapkan – dibatalkan
+049	Penginstal Homebrew tidak dapat diunduh
+050	Mac tetap aktif sampai film selesai.
+051	Mac tetap aktif sampai film selesai. Jangan tutup MacBook.
+052	Mac tetap aktif sampai daftar selesai.
+053	Mac tetap aktif sampai daftar selesai. Jangan tutup MacBook.
+054	Film berikutnya akan mengukurnya sekali lagi, sekitar 2 menit
+055	Detail
+056	Detail · %@
+057	File sementara akan dihapus dan Anda kembali ke pilihan.
+058	Tetap Lanjutkan
+060	Dolby Vision profil 5 (tanpa dasar HDR10) tidak didukung
+061	Buat Dolby Vision dari HDR10+
+062	Buat Dolby Vision dari pengukuran
+063	Sisipkan Dolby Vision
+064	Tambahkan Dolby Vision
+065	Sisipkan Dolby Vision dan HDR10+
+066	Simpan data Dolby Vision dan HDR10+
+067	Simpan data Dolby Vision
+068	Satu film, beberapa film, atau seluruh folder – MKV atau MP4 dengan HEVC atau H.264
+069	Pengurangan derau
+070	Kurangi derau dan enkode
+071	Kurangi derau, enkode, dan ukur kecerahan
+072	Periksa hasil
+073	Ada alat yang kurang
+076	Jika Homebrew sendiri tidak ada, app membuka penginstal resminya. Mac menanyakan kata sandi Anda sekali.
+077	Selesai
+079	Baca film
+080	Film Selesai
+083	Seret film ke sini
+084	Tambahkan Film…
+085	Pilih film atau folder (MKV atau MP4 dengan HEVC atau H.264)
+086	Tersimpan
+088	Segmen bersamaan
+089	Ukuran
+090	HDR tanpa ruang warna BT.2020 tidak didukung
+091	Sisipkan HDR10+
+092	Simpan data HDR10+
+093	Homebrew sudah terinstal.
+095	Akan dijeda setelah film saat ini
+096	Di folder Film
+097	Tampilkan di Finder
+099	Instalasi belum lengkap (masih kurang: %@)
+100	Penginstal dibuka: ikuti jendela instalasi; Mac menanyakan kata sandi Anda sekali.
+101	Menginstal melalui Homebrew: %@…
+102	Sekarang
+103	Instal Sekarang
+104	Trek video tidak ditemukan
+105	Trek audio dalam bahasa Anda tidak ditemukan:\n%@
+106	Klik film untuk menampilkan lognya di Finder
+107	Enkode
+108	Batalkan enkode?
+110	Enkode gagal – detail ada di log
+111	Enkode Berjalan
+113	Mengunduh penginstal resmi Homebrew…
+114	Film yang sedang berjalan akan dibatalkan dan file sementaranya dihapus. Yang selesai tetap selesai, sisanya menunggu di daftar.
+115	Ringan
+116	Daftar
+117	Batalkan daftar?
+119	Daftar Selesai
+120	Daftar selesai – %lld film bermasalah
+121	Daftar · %lld dari %lld selesai
+122	Hapus
+123	Sedang
+124	Mono
+125	Jeda Setelah Film Ini
+126	Bersamaan
+127	Ukur Lagi
+129	Tanpa pengurangan derau – hanya enkode
+130	Buka Folder
+131	Lokasi
+132	Masalah
+133	Tampilkan Log di Finder
+134	Log
+135	Pemeriksaan
+138	Sumber tidak ditemukan: %@
+139	Pilih Sumber…
+141	Seret untuk mengubah urutan · jatuhkan film atau folder lain ke jendela
+142	Tutup
+144	Hapus bilah hitam
+146	Kuat
+147	Stereo
+148	Kekuatan %@
+149	Kekuatan %@ – kira-kira seperti NLMeans Strong
+150	Kekuatan %@ – untuk film yang sangat berderau
+151	Kekuatan %@ – seperti NLMeans Light
+152	Kecepatan
+153	Kecepatan Mac Ini
+154	Ukur kecepatan Mac ini sekali
+155	Mengukur kecepatan %@
+156	Audio
+157	Sisipkan audio
+158	Sisipkan audio dan bab
+159	Sisipkan audio dan subtitle
+160	Sisipkan audio, subtitle, dan bab
+161	Informasi warna sumber tidak dikenal (%@/%@)
+162	Subtitle
+163	Format video tidak didukung (%@ %@) – hanya HEVC atau H.264 dengan 8 atau 10 bit
+165	Lanjutkan Enkode
+166	Jika Anda keluar sekarang, film yang sedang berjalan akan dibatalkan dan file sementaranya dihapus. Daftar tetap tersimpan.
+167	Alat tidak ada: %@
+168	Memeriksa alat…
+169	Menginstal alat
+170	Pilih
+171	Video interlaced tidak didukung
+172	Tujuan
+173	Tujuan sudah ada
+175	Folder Tujuan
+176	Folder tujuan untuk film yang selesai
+177	Folder tujuan tidak terjangkau
+179	Ruang tidak cukup untuk penggabungan: %@ kosong, butuh sekitar %@
+180	Ruang tidak cukup: %@ kosong, butuh sekitar %@
+181	Ruang tidak cukup: %@ kosong, butuh sekitar %@ (film + cadangan %@)
+182	Ruang tidak cukup: kurang dari %@ kosong – enkode dihentikan sebelum disk penuh
+183	Kembali
+184	semua lulus
+185	tampilkan semua
+186	mati
+187	dibuat dari HDR10+
+188	dari HDR10+ dan pengukuran sendiri
+189	dibuat dari pengukuran
+190	hapus dari daftar
+191	dari pengukuran sendiri
+192	tetap dipilih sampai Anda memilih yang lain
+193	sekitar %@
+195	membaca %@
+196	menyisipkan
+197	terdeteksi: %@ → %@
+198	tidak ada
+199	selesai sekitar pukul %@ · sisa sekitar %@
+200	diukur pada %@
+201	total · selesai sekitar pukul %@
+204	tidak ada bilah terdeteksi
+205	tidak ada
+206	mengenkode %@
+208	kiri %lld px
+209	Perlu macOS 26 atau lebih baru – filter derau Apple baru tersedia sejak macOS 26.
+210	dapat ditambahkan: %lld dari %lld (HDR10 tanpa Dolby Vision)
+211	dijeda setelah film ini
+212	di folder sumber
+213	tidak mungkin: sumber tidak punya nilai mastering
+214	belum diukur
+215	tampilkan masalah saja
+216	tampilkan yang selesai saja
+217	tampilkan yang berjalan saja
+218	tampilkan yang disiapkan saja
+219	tampilkan yang menunggu saja
+220	atas %lld px
+221	atau
+222	tanpa pengurangan derau
+223	memeriksa
+224	kanan %lld px
+225	tidak diketahui
+226	bawah %lld px
+227	Gambar
+228	Teks
+229	tersisa
+230	berlalu
+231	disiapkan
+232	ada
+234	RefineOwl membutuhkan program-program ini. Selama masih ada yang kurang, sumber tidak dapat dipilih.
+235	RefineOwl · %lld film
+236	menunggu
+237	menunggu penyelesaian
+238	menunggu analisis
+239	membaca
+240	menggabungkan
+241	Hapus yang Lebih Lama dari 30 Hari…
+242	Ubah…
+243	dari sumber
+244	dilewati: %@
+246	Trek %lld: %@
+247	tidak ada
+248	tidak ada
+249	tidak ada
+250	%lld bit
+251	%lld px
+252	%@ berhenti pada langkah “%@”
+253	other=%lld film akan dilewati – %@
+254	other=%lld log tidak dapat dihapus: %@
+255	Kosongkan ruang di tujuan atau pilih folder tujuan lain, lalu lanjutkan.
+256	Ruang di “%@” tidak cukup untuk film ini.
+257	Hasilnya akan rusak, jadi tidak digunakan.
+258	Masalah sudah teratasi.
+259	Program %@ berhenti karena kesalahan. Pesan terakhirnya ada di “Detail Teknis”.
+260	Video yang sudah dienkode masih ada. “Lanjutkan” akan melanjutkan dari langkah “%@”.
+261	Film yang sudah dibaca masih ada. “Lanjutkan” akan melanjutkan dari langkah “%@”.
+262	Film yang sudah selesai, semua pemeriksaan lulus. Film ini ada di folder “RefineOwl” di dalam folder Film Anda.
+263	Mulai ulang app, lalu app akan menawarkan instalasi.
+265	Pemeriksaan menemukan ketidaksesuaian
+266	Hasil pengukuran yang tersimpan tidak dapat dihapus: %@
+267	RefineOwl tidak dapat memproses sumber ini.
+268	Sebuah program memberikan hasil yang tidak terduga. Rinciannya ada di “Detail Teknis”.
+269	Pilih folder tujuan lain, lalu lanjutkan.
+270	Pilih folder tujuan lain, lalu mulai dari awal.
+271	Masih ada
+272	Analisis Ulang
+273	Analisis ulang.
+274	Film selesai yang tidak dapat dipindahkan ke folder tujuan
+275	Baca film dari “%@”
+276	Lanjutkan
+277	“Lanjutkan” akan mencoba langkah ini sekali lagi.
+278	Pindahkan ke folder tujuan
+279	Klik film: jika ada masalah, pesannya ditampilkan; jika tidak, lognya di Finder
+280	Film yang Tidak Dipindahkan
+281	Tidak ada lagi – progres sementara dihapus karena film lain membutuhkan ruangnya.
+282	Tidak ada lagi – setelah app dimulai ulang, file sementara sudah hilang.
+283	Tidak ada – film harus dimulai dari awal.
+284	Belum ada – “Lanjutkan” akan membaca film lagi.
+285	OKE
+286	Kosongkan ruang di Mac, lalu lanjutkan.
+287	Kosongkan ruang di Mac, lalu mulai dari awal.
+288	Tampilkan Log
+289	Sumber tidak merespons
+290	Sumber tidak terjangkau
+291	Setelah “%@” merespons lagi: Lanjutkan.
+292	Setelah “%@” terjangkau lagi: Lanjutkan.
+293	Setelah “%@” terjangkau lagi: Mulai dari Awal.
+294	Detail Teknis
+295	Kesalahan tak terduga
+296	Kesalahan tak terduga pada langkah “%@”
+297	Mulai dari Awal
+298	Mulai dari awal.
+299	Penyebab
+300	Tindakan
+301	Alat tidak ada
+302	File tujuan sudah ada
+303	Folder tujuan tidak merespons
+304	Folder tujuan di “%@” bersifat hanya baca
+305	Folder tujuan tidak sesuai
+306	Folder tujuan penuh
+307	Ubah Folder Tujuan…
+308	Folder tujuan “%@” tidak terjangkau
+309	Ruang di Mac tidak cukup
+310	Analisis
+311	Pembuatan Dolby Vision
+312	Pembacaan
+313	Penyisipan
+314	Enkode
+315	Pemeriksaan
+316	Penyimpanan data
+317	Pengukuran kecepatan
+318	Pemindahan
+319	Penggabungan
+320	memindahkan %@
+321	“%@” berhenti merespons pada langkah “%@”.
+322	“%@” adalah FAT32: file di atas 4 GB tidak muat di sana
+323	“%@” diformat dengan FAT32 dan tidak dapat menyimpan file di atas 4 GB.
+324	other=“%@” tidak terjangkau – %lld film menunggu
+325	“%@” bersifat hanya baca.
+326	“%@” tidak terjangkau – dicabut, terputus, atau dimatikan.
+327	Simpan Keduanya
+328	Ganti
+329	Derau: titik %lld dari %lld
+330	Bilah hitam: titik %lld dari %lld
+331	Membaca trek dan format
+332	Membuat gambar pratinjau
+333	“%@” sudah ada di tujuan.
+334	Sumber tidak lengkap
+335	Batalkan Enkode
+336	Batalkan Daftar
+337	Hapus “%@” dari daftar? Progres sementara akan dihapus.
+338	Batalkan
+339	%@ (diubah)
+340	Salinan %@
+341	%@ – hingga %@
+342	4K – semua di atas Full HD
+343	Umum
+344	App mengenali film yang sudah selesai dari akhiran namanya dan melewatinya saat Anda menambahkan seluruh folder.
+345	Atur Ulang Perubahan
+346	di Mac
+347	Simpan di Mac
+348	Resolusi
+349	Saat enkode, film memerlukan ruang di sini hingga dua kali ukuran sumber. Setelah itu semua file ini dihapus.
+350	Contoh
+351	Terbaik + 5.1
+352	Pindahkan ke Tong Sampah setelahnya
+353	Ini bukan file film yang dapat dibaca
+354	Disk untuk file sementara sudah tidak ada.
+355	Nama File
+356	App tidak memiliki izin untuk file ini atau foldernya.
+357	Film tidak memiliki trek audio
+358	Penginstal Homebrew ditutup sebelum Homebrew terinstal.
+359	Folder untuk file sementara tidak terjangkau atau bersifat hanya baca: %@\nHubungkan disk atau pilih folder lain di pengaturan pada “Penyimpanan”.
+360	App memakai audio dalam bahasa paling atas di daftar yang tersedia di film. Subtitle mengikuti bahasa-bahasa yang sama.
+361	Mac ini tidak memiliki filter derau Apple – enkode berjalan tanpa pengurangan derau.
+362	Folder ini tidak terjangkau.
+363	Folder ini bersifat hanya baca.
+364	Disk ini diformat dengan FAT32. File sementara lebih besar dari 4 GB dan tidak muat di sana.
+365	Preset ini bawaan app. Duplikatkan untuk menyesuaikannya.
+366	Duplikatkan
+367	Kekuatan Kustom
+368	Penyimpanan
+369	Hapus
+370	Hanya setelah semua pemeriksaan lulus dan film yang selesai berada di tujuan. Tidak ada yang pernah dihapus permanen.
+371	Tolak film
+372	Tambahkan bahasa di pengaturan pada “Umum”, atau izinkan trek audio default di sana.
+373	Izinkan akses di Pengaturan Sistem pada “Privasi & Keamanan” > “File & Folder”, lalu analisis ulang.
+374	Instalasi Berjalan
+375	Terinstal, tetapi tidak dapat dijalankan: %@
+376	Jika tidak satu pun ada di film
+377	Disk atau folder untuk file sementara
+378	Hubungkan kembali disk, lalu mulai dari awal.
+379	macOS tidak mengizinkan pembacaan file ini
+380	Kualitas lebih tinggi berarti file lebih besar. Dolby Vision hanya bisa untuk film HDR10.
+381	Pindahkan ke Atas
+382	Nama
+383	Hanya yang terbaik
+384	Hanya yang dipaksa
+385	Folder
+386	Kosongkan ruang di “%@”, lalu lanjutkan.
+387	Kosongkan ruang di “%@”, lalu mulai dari awal.
+388	Preset
+389	Gambar
+390	Preset
+391	Edit Preset…
+392	Kualitas
+393	Sumber
+394	Sumber masih di tempatnya – tidak dapat dipindahkan ke Tong Sampah
+395	Tambahkan Bahasa
+396	Bahasa
+397	Standar %@
+398	Gunakan trek audio default
+399	Kekuatan
+400	Audio dan Subtitle
+401	Semua dalam bahasa saya
+402	Semua dalam bahasa saya
+403	Tidak ada
+404	Lanjutkan Instalasi
+405	Jika Anda keluar sekarang, instalasi akan dibatalkan. Anda dapat memulainya lagi saat berikutnya Anda membuka app.
+406	Ruang di “%@” tidak cukup
+407	Akhiran
+408	File Sementara
+409	File sementara memerlukan disk yang terhubung langsung ke Mac. Disk jaringan tidak bisa digunakan.
+410	File sementara tidak terjangkau
+411	Disk tanpa Tong Sampah, sering kali disk jaringan: sumber tetap di tempatnya.

@@ -1,0 +1,378 @@
+001	%@, vsiljeni (%@)
+002	%@ tam že obstaja
+003	%@ je končan
+004	%@ – %@, vsa preverjanja uspešna
+005	one=%lld segment|two=%lld segmenta|few=%lld segmenti|other=%lld segmentov
+006	%lld sl./s
+007	one=%lld film|two=%lld filma|few=%lld filmi|other=%lld filmov
+009	one=%lld kanal|two=%lld kanala|few=%lld kanali|other=%lld kanalov
+010	one=%lld težava|two=%lld težavi|few=%lld težave|other=%lld težav
+011	one=%lld dnevnik|two=%lld dnevnika|few=%lld dnevniki|other=%lld dnevnikov
+012	one=Želite izbrisati %lld dnevnik?|two=Želite izbrisati %lld dnevnika?|few=Želite izbrisati %lld dnevnike?|other=Želite izbrisati %lld dnevnikov?
+013	Končano: %lld
+015	V teku: %lld
+018	Pripravljeno: %lld
+019	Čaka: %lld
+020	Preskočeno: %lld
+022	Prekliči
+023	Prekliči in zapri
+024	Zaključevanje
+025	Vsi dnevniki, starejši od 30 dni. Dnevniki filmov v teku ostanejo.
+026	Vsa orodja so nameščena.
+027	Zaženi vse
+028	Zapomni si kot privzeto mapo
+029	Analiza
+030	Izklop
+031	Odstrani s seznama
+032	Samodejno
+033	Samodejno: raven šuma %@ (Full HD) → moč %@
+034	Samodejno: raven šuma %@ → moč %@
+035	Samodejno: izmerjeno za vsak film – moč %@
+036	Samodejno: izmerjeno za vsak film – moč od %@ do %@
+037	Samodejno: bo izmerjeno za vsak film
+038	Samodejno: premalo uporabnih sličic, moč %@
+039	Najdeni pasovi: %lld od %lld
+040	Obdrži
+041	Sličice
+042	Slika po obrezovanju
+043	Video se ne začne pri 0 – zvok in slika bi se zamaknila
+044	Cilj že obstaja: %@
+045	To ni uspelo
+046	Datoteka
+047	Trajanje
+048	Namestitveni program za Homebrew ni overjen pri Applu, kot je pričakovano – preklicano
+049	Namestitvenega programa za Homebrew ni bilo mogoče prenesti
+050	Mac ostane buden, dokler film ni končan.
+051	Mac ostane buden, dokler film ni končan. Ne zapirajte MacBooka.
+052	Mac ostane buden, dokler seznam ni končan.
+053	Mac ostane buden, dokler seznam ni končan. Ne zapirajte MacBooka.
+054	Naslednji film jo še enkrat izmeri, približno 2 minuti
+055	Podrobnosti
+056	Podrobnosti · %@
+057	Začasne datoteke bodo izbrisane in vrnili se boste na izbiro.
+058	Vseeno nadaljuj
+060	Dolby Vision profil 5 (brez osnove HDR10) ni podprt
+061	Ustvari Dolby Vision iz HDR10+
+062	Ustvari Dolby Vision iz meritve
+063	Vstavi Dolby Vision
+064	Dodaj Dolby Vision
+065	Vstavi Dolby Vision in HDR10+
+066	Shrani podatke Dolby Vision in HDR10+
+067	Shrani podatke Dolby Vision
+068	En film, več filmov ali cele mape – MKV ali MP4 s HEVC ali H.264
+069	Odstranjevanje šuma
+070	Odstrani šum in kodiraj
+071	Odstrani šum, kodiraj in izmeri svetlost
+072	Preveri rezultat
+073	Manjkajo orodja
+076	Če manjka sam Homebrew, aplikacija odpre njegov uradni namestitveni program. Mac vas enkrat vpraša za geslo.
+077	Končano
+079	Preberi film
+080	Film končan
+083	Povlecite filme sem
+084	Dodaj filme…
+085	Izberite filme ali mape (MKV ali MP4 s HEVC ali H.264)
+086	Shranjeno
+088	Hkratni segmenti
+089	Velikost
+090	HDR brez barvnega prostora BT.2020 ni podprt
+091	Vstavi HDR10+
+092	Shrani podatke HDR10+
+093	Homebrew je nameščen.
+095	Začasna zaustavitev po trenutnem filmu
+096	V mapi Filmi
+097	Pokaži v Finderju
+099	Namestitev ni dokončana (še manjka: %@)
+100	Namestitveni program je odprt: sledite oknu namestitve; Mac vas enkrat vpraša za geslo.
+101	Nameščanje prek Homebrewa: %@…
+102	Zdaj
+103	Namesti zdaj
+104	Video sled ni bila najdena
+105	Zvočna sled v vaših jezikih ni bila najdena:\n%@
+106	Kliknite film, da v Finderju pokažete njegov dnevnik
+107	Kodiraj
+108	Preklic kodiranja?
+110	Kodiranje ni uspelo – podrobnosti v dnevniku
+111	Kodiranje poteka
+113	Prenašanje uradnega namestitvenega programa za Homebrew…
+114	Filmi v teku bodo preklicani, njihove začasne datoteke pa izbrisane. Končani ostanejo končani, ostali čakajo na seznamu.
+115	Rahlo
+116	Seznam
+117	Preklic seznama?
+119	Seznam končan
+120	one=Seznam končan – %lld film s težavo|two=Seznam končan – %lld filma s težavo|few=Seznam končan – %lld filmi s težavo|other=Seznam končan – %lld filmov s težavo
+121	Seznam · končanih %lld od %lld
+122	Izbriši
+123	Srednje
+124	Mono
+125	Začasno zaustavi po tem filmu
+126	Vzporedno
+127	Izmeri znova
+129	Brez odstranjevanja šuma – samo kodiranje
+130	Odpri mapo
+131	Mesto
+132	Težava
+133	Pokaži dnevnik v Finderju
+134	Dnevniki
+135	Preverjanja
+138	Vir ni bil najden: %@
+139	Izberi vir…
+141	Povlecite za spremembo vrstnega reda · spustite več filmov ali map na okno
+142	Zapri
+144	Odstrani črne pasove
+146	Močno
+147	Stereo
+148	Moč %@
+149	Moč %@ – približno kot NLMeans Strong
+150	Moč %@ – za zelo šumne filme
+151	Moč %@ – kot NLMeans Light
+152	Hitrost
+153	Hitrost tega Maca
+154	Enkrat izmeri hitrost tega Maca
+155	Merjenje hitrosti %@
+156	Zvok
+157	Vstavi zvok
+158	Vstavi zvok in poglavja
+159	Vstavi zvok in podnapise
+160	Vstavi zvok, podnapise in poglavja
+161	Neznani podatki o barvah v viru (%@/%@)
+162	Podnapisi
+163	Oblika videa ni podprta (%@ %@) – samo HEVC ali H.264 z 8 ali 10 biti
+165	Nadaljuj kodiranje
+166	Če zdaj zaprete aplikacijo, bodo filmi v teku preklicani in njihove začasne datoteke izbrisane. Seznam ostane shranjen.
+167	Manjka orodje: %@
+168	Preverjanje orodij…
+169	Nameščanje orodij
+170	Izberi
+171	Prepleteni video ni podprt
+172	Cilj
+173	Cilj že obstaja
+175	Ciljna mapa
+176	Ciljna mapa za končane filme
+177	Ciljna mapa ni dosegljiva
+179	Premalo prostora za sestavljanje: prosto %@, potrebno približno %@
+180	Premalo prostora: prosto %@, potrebno približno %@
+181	Premalo prostora: prosto %@, potrebno približno %@ (film + %@ rezerve)
+182	Premalo prostora: prosto manj kot %@ – kodiranje ustavljeno, preden se disk zapolni
+183	Nazaj
+184	vsa uspešna
+185	pokaži vse
+186	izklop
+187	ustvarjeno iz HDR10+
+188	iz HDR10+ in lastne meritve
+189	ustvarjeno iz meritve
+190	odstrani s seznama
+191	iz lastne meritve
+192	ostane izbrana, dokler ne izberete druge
+193	pribl. %@
+195	branje %@
+196	vstavljanje
+197	najdeno: %@ → %@
+198	manjka
+199	končano okoli %@ · še pribl. %@
+200	izmerjeno %@
+201	skupaj · končano okoli %@
+204	pasovi niso bili najdeni
+205	nič
+206	kodiranje %@
+208	levo %lld px
+209	Potreben je macOS 26 ali novejši – Applov filter šuma obstaja šele od macOS 26.
+210	mogoče: %lld od %lld (HDR10 brez Dolby Vision)
+211	začasno zaustavljeno po tem filmu
+212	poleg vira
+213	ni mogoče: viru manjkajo vrednosti masteringa
+214	še ni izmerjeno
+215	pokaži samo težave
+216	pokaži samo končane
+217	pokaži samo tiste v teku
+218	pokaži samo pripravljene
+219	pokaži samo čakajoče
+220	zgoraj %lld px
+221	ali
+222	brez odstranjevanja šuma
+223	preverjanje
+224	desno %lld px
+225	neznano
+226	spodaj %lld px
+227	Slika
+228	Besedilo
+229	preostalo
+230	preteklo
+231	pripravljeno
+232	nameščeno
+234	RefineOwl potrebuje te programe. Dokler kaj manjka, vira ni mogoče izbrati.
+235	one=RefineOwl · %lld film|two=RefineOwl · %lld filma|few=RefineOwl · %lld filmi|other=RefineOwl · %lld filmov
+236	čaka
+237	čaka na zaključek
+238	čaka na analizo
+239	branje
+240	sestavljanje
+241	Izbriši starejše od 30 dni…
+242	Spremeni…
+243	prevzeto
+244	preskočeno: %@
+246	Sled %lld: %@
+247	brez
+248	nobenega
+249	nobenega
+250	one=%lld bit|two=%lld bita|few=%lld biti|other=%lld bitov
+251	%lld px
+252	Program %@ se je prekinil v koraku »%@«
+253	one=%lld film bo preskočen – %@|two=%lld filma bosta preskočena – %@|few=%lld filmi bodo preskočeni – %@|other=%lld filmov bo preskočenih – %@
+254	one=Ni bilo mogoče izbrisati %lld dnevnika: %@|two=Ni bilo mogoče izbrisati %lld dnevnikov: %@|few=Ni bilo mogoče izbrisati %lld dnevnikov: %@|other=Ni bilo mogoče izbrisati %lld dnevnikov: %@
+255	Sprostite prostor na cilju ali izberite drugo ciljno mapo, nato kliknite Nadaljuj.
+256	Na nosilcu »%@« ni dovolj prostora za film.
+257	Rezultat bi bil napačen, zato ne bo uporabljen.
+258	Težava je odpravljena.
+259	Program %@ se je končal z napako. Njegova zadnja sporočila najdete v razdelku »Tehnične podrobnosti«.
+260	Kodirani video je še vedno na voljo. Z gumbom Nadaljuj se delo nadaljuje v koraku »%@«.
+261	Prebrani film je še vedno na voljo. Z gumbom Nadaljuj se delo nadaljuje v koraku »%@«.
+262	Končani film, vsa preverjanja uspešna. Najdete ga v mapi »RefineOwl« v svoji mapi Filmi.
+263	Znova zaženite aplikacijo, nato bo ponudila namestitev.
+265	Preverjanje je odkrilo odstopanje
+266	Shranjene meritve ni bilo mogoče izbrisati: %@
+267	Tega vira RefineOwl ne more obdelati.
+268	Eden od programov je vrnil nekaj nepričakovanega. Podrobnosti najdete v razdelku »Tehnične podrobnosti«.
+269	Izberite drugo ciljno mapo, nato kliknite Nadaljuj.
+270	Izberite drugo ciljno mapo, nato kliknite Začni znova.
+271	Ohranjeno
+272	Analiziraj znova
+273	Kliknite Analiziraj znova.
+274	Končani filmi, ki jih ni bilo mogoče premakniti v ciljno mapo
+275	Preberi film z nosilca »%@«
+276	Nadaljuj
+277	Kliknite Nadaljuj, da se korak ponovi.
+278	Premakni v ciljno mapo
+279	Kliknite film: ob težavi se pokaže sporočilo, sicer njegov dnevnik v Finderju
+280	Nepremaknjeni filmi
+281	Nič več – vmesni rezultati so bili izbrisani, ker je prostor potreboval drug film.
+282	Nič več – po ponovnem zagonu aplikacije začasnih datotek ni več.
+283	Nič – obdelavo filma je treba začeti znova.
+284	Še nič – z gumbom Nadaljuj se film prebere znova.
+285	V redu
+286	Sprostite prostor v Macu, nato kliknite Nadaljuj.
+287	Sprostite prostor v Macu, nato kliknite Začni znova.
+288	Pokaži dnevnik
+289	Vir se ne odziva
+290	Vir ni dosegljiv
+291	Ko se nosilec »%@« znova odzove, kliknite Nadaljuj.
+292	Ko bo nosilec »%@« znova dosegljiv, kliknite Nadaljuj.
+293	Ko bo nosilec »%@« znova dosegljiv, kliknite Začni znova.
+294	Tehnične podrobnosti
+295	Nepričakovana napaka
+296	Nepričakovana napaka v koraku »%@«
+297	Začni znova
+298	Kliknite Začni znova.
+299	Zakaj
+300	Kaj storiti
+301	Manjka orodje
+302	Ciljna datoteka že obstaja
+303	Ciljna mapa se ne odziva
+304	Ciljna mapa na nosilcu »%@« je zaščitena pred pisanjem
+305	Neprimerna ciljna mapa
+306	Ciljna mapa je polna
+307	Spremeni ciljno mapo…
+308	Ciljna mapa »%@« ni dosegljiva
+309	Premalo prostora v Macu
+310	Analiza
+311	Ustvarjanje Dolby Vision
+312	Branje
+313	Vstavljanje
+314	Kodiranje
+315	Preverjanje
+316	Shranjevanje podatkov
+317	Merjenje hitrosti
+318	Premikanje
+319	Sestavljanje
+320	premikanje %@
+321	Nosilec »%@« se v koraku »%@« ni več odzival.
+322	Nosilec »%@« uporablja FAT32: datoteke, večje od 4 GB, ne gredo nanj
+323	Nosilec »%@« je formatiran v FAT32 in ne more sprejeti datotek, večjih od 4 GB.
+324	one=Nosilec »%@« ni dosegljiv – %lld film čaka|two=Nosilec »%@« ni dosegljiv – %lld filma čakata|few=Nosilec »%@« ni dosegljiv – %lld filmi čakajo|other=Nosilec »%@« ni dosegljiv – %lld filmov čaka
+325	Nosilec »%@« je zaščiten pred pisanjem.
+326	Nosilec »%@« ni bil dosegljiv – izvlečen, odklopljen ali izklopljen.
+327	Obdrži obe
+328	Zamenjaj
+329	Šum: mesto %lld od %lld
+330	Črni pasovi: mesto %lld od %lld
+331	Branje sledi in formata
+332	Ustvarjanje slike predogleda
+333	»%@« že obstaja na cilju.
+334	Vir je nepopoln
+335	Prekliči kodiranje
+336	Prekliči seznam
+337	Želite odstraniti »%@« s seznama? Vmesni rezultati bodo izbrisani.
+338	Prekliči
+339	%@ (spremenjeno)
+340	%@ – kopija
+341	%@ – do %@
+342	4K – vse nad Full HD
+343	Splošno
+344	Aplikacija prepozna končane filme po dodatku k imenu in jih izpusti, ko dodate celo mapo.
+345	Razveljavi spremembe
+346	v Macu
+347	Shranjuj v Mac
+348	Ločljivost
+349	Med kodiranjem film tukaj potrebuje do dvakrat toliko prostora kot vir. Nato aplikacija te datoteke izbriše.
+350	Primer
+351	Najboljša + 5.1
+352	Nato premakni v Koš
+353	To ni berljiva filmska datoteka
+354	Disk za začasne datoteke ni več na voljo.
+355	Ime datoteke
+356	Aplikacija nima dovoljenja za to datoteko ali njeno mapo.
+357	Film nima zvočne sledi
+358	Namestitveni program za Homebrew je bil zaprt, preden je bil Homebrew nameščen.
+359	Mapa za začasne datoteke ni dosegljiva ali je zaščitena pred pisanjem: %@\nPriključite disk ali v nastavitvah v razdelku »Shramba« izberite drugo mapo.
+360	Aplikacija uporabi zvok v prvem jeziku s seznama, ki ga film vsebuje. Za podnapise veljajo isti jeziki.
+361	Ta Mac nima Applovega filtra šuma – kodira se brez odstranjevanja šuma.
+362	Ta mapa ni dosegljiva.
+363	Ta mapa je zaščitena pred pisanjem.
+364	Ta disk je formatiran v FAT32. Začasne datoteke so večje od 4 GB in ne gredo nanj.
+365	Ta prednastavitev je vgrajena. Če jo želite prilagoditi, jo podvojite.
+366	Podvoji
+367	Moč po meri
+368	Shramba
+369	Odstrani
+370	Šele ko so vsa preverjanja uspešna in je končani film na cilju. Nič se nikoli ne izbriše trajno.
+371	Zavrni film
+372	V nastavitvah v razdelku »Splošno« dodajte jezike ali tam dovolite privzeto zvočno sled.
+373	Dovolite dostop v Sistemskih nastavitvah v razdelku »Zasebnost in varnost« > »Datoteke in mape«, nato kliknite Analiziraj znova.
+374	Namestitev poteka
+375	Nameščeno, vendar se ne zažene: %@
+376	Če film nima nobenega od njih
+377	Disk ali mapa za začasne datoteke
+378	Znova priključite disk, nato kliknite Začni znova.
+379	macOS ne dovoli branja te datoteke
+380	Višja kakovost pomeni večje datoteke. Dolby Vision je mogoč samo pri filmih s HDR10.
+381	Premakni navzgor
+382	Ime
+383	Samo najboljša
+384	Samo vsiljeni
+385	Mapa
+386	Sprostite prostor na disku »%@«, nato kliknite Nadaljuj.
+387	Sprostite prostor na disku »%@«, nato kliknite Začni znova.
+388	Prednastavitev
+389	Slika
+390	Prednastavitve
+391	Uredi prednastavitve…
+392	Kakovost
+393	Vir
+394	Vir je še na starem mestu – ni ga bilo mogoče premakniti v Koš
+395	Dodaj jezik
+396	Jeziki
+397	Standard %@
+398	Uporabi privzeto zvočno sled
+399	Moč
+400	Zvok in podnapisi
+401	Vse v mojih jezikih
+402	Vsi v mojih jezikih
+403	Brez
+404	Nadaljuj nameščanje
+405	Če zdaj zaprete aplikacijo, bo namestitev preklicana. Ob naslednjem zagonu jo lahko začnete znova.
+406	Premalo prostora na disku »%@«
+407	Dodatek k imenu
+408	Začasne datoteke
+409	Začasne datoteke potrebujejo disk, ki je priključen neposredno na Mac. Omrežnih diskov ni mogoče uporabiti.
+410	Začasne datoteke niso dosegljive
+411	Diski brez Koša, pogosto omrežni: vir ostane na svojem mestu.

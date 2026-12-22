@@ -1,0 +1,115 @@
+<div align="center">
+
+<img src="Symbol/RefineOwl.svg" width="160" alt="RefineOwl icon">
+
+# RefineOwl
+
+**Makes films smaller and cleaner on Apple silicon: denoise, crop, keep or add Dolby Vision, encode to HEVC**
+
+[![Build](https://github.com/krobipd/RefineOwl/actions/workflows/build.yml/badge.svg)](https://github.com/krobipd/RefineOwl/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/krobipd/RefineOwl?sort=semver&label=Release&color=2ea44f)](https://github.com/krobipd/RefineOwl/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![macOS 26+](https://img.shields.io/badge/macOS-26%2B-000000?logo=apple&logoColor=white)
+![Apple silicon](https://img.shields.io/badge/Apple%20silicon-only-555555)
+
+[Deutsche Beschreibung](README.de.md)
+
+</div>
+
+---
+
+RefineOwl is a native Mac app that re-encodes films using Apple's own hardware: the media engine decodes and
+encodes, and Apple's temporal noise filter removes grain and noise in between. Drop in one film or a whole
+folder, press **Start All**, and collect the finished files.
+
+![Main window](docs/img/main-window.png)
+
+## Features
+
+- **Denoising in hardware** with Apple's temporal noise filter. *Auto* measures the noise of each film at 20
+  places and picks the strength; Light, Medium, Strong or a strength of your own are one click away.
+- **Dolby Vision and HDR10+ are kept.** For films that only have HDR10, RefineOwl can create Dolby Vision
+  (profile 8.1), from HDR10+ data if present and from its own brightness measurement.
+- **Black bars** are detected and removed before encoding.
+- **Audio is never re-encoded.** The best track in your languages is copied as it is, plus a 5.1 track if you
+  like. Forced subtitles and chapters come along.
+- **Presets per resolution.** 4K, Full HD, 720p and SD each get their own settings, and the app assigns every
+  film by itself.
+- **A real queue.** While one film is encoding, the next one is already being read in. The list survives a restart.
+- **Checked results.** Frame count, HDR values, audio timing and tracks are verified before the film is moved to
+  its destination. If a step fails, the app says what happened and continues from there where possible.
+- **37 languages**, following your system language.
+
+## Requirements
+
+- A Mac with Apple silicon and **macOS 26** or later
+- ffmpeg, MKVToolNix, dovi_tool and hdr10plus_tool. If something is missing, the app installs it through
+  [Homebrew](https://brew.sh), including Homebrew itself.
+- Free space for temporary files: up to twice the size of the film. Another drive can be chosen in Settings.
+
+| | |
+|---|---|
+| **Input** | MKV, MP4, M4V with HEVC or H.264, 8 or 10 bit |
+| **Output** | MKV with HEVC Main 10 |
+| **Little tested** | Dolby Vision profile 7 (is converted to 8.1) |
+| **Not supported** | Dolby Vision profile 5, interlaced video, Intel Macs |
+
+On an M4, a 4K film runs at about 43 frames per second with denoising, Full HD at about 130.
+
+## Installation
+
+1. Download `RefineOwl-*.zip` from the [latest release](https://github.com/krobipd/RefineOwl/releases/latest),
+   open it and move **RefineOwl** to your Applications folder.
+2. Open the app. macOS blocks it the first time, because it is not signed with a paid Apple developer account.
+   Click **Done**.
+3. Go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
+
+This is needed once per version. If you prefer, build the app yourself (see below).
+
+## Presets and settings
+
+*Standard 4K* and *Standard Full HD* are built in. Duplicate one of them to change quality, denoising, audio or
+subtitles for a resolution. Changes in the main window only apply until you quit the app; the preset stays as it is.
+
+<p>
+<img src="docs/img/preset.png" width="330" alt="Editing a preset">
+<img src="docs/img/settings.png" width="475" alt="General settings">
+</p>
+
+Settings also cover your languages, the suffix of the file name, what happens to the source afterwards
+(nothing, or move it to the Trash) and the folder for temporary files.
+
+## Privacy
+
+No account, no telemetry, no update check. The app only goes online to install missing tools, and only when you ask it to.
+
+## Building
+
+Needs Xcode with the macOS 26 SDK.
+
+```sh
+./build.sh --install       # builds RefineOwl.app and copies it to /Applications
+tests/model.sh             # presets, languages, file names (seconds)
+tests/edge-cases.sh        # unusual sources, generated with ffmpeg (a few minutes)
+```
+
+| Path | Content |
+|---|---|
+| `Sources/VTCore` | the whole process: analysis, plan, encoding, Dolby Vision, checks |
+| `Sources/VTOberflaeche` | user interface (SwiftUI), queue, presets, settings |
+| `Sources/vtenc` | helper that runs decoder, noise filter and encoder |
+| `Sources/vtk` | command line version |
+| `Lokalisierung` | translations |
+
+Code comments and log files are in German.
+
+## Translations
+
+Found a wording that sounds wrong in your language? Every language is a plain text file in
+`Lokalisierung/uebersetzungen`, one numbered line per text. Corrections are welcome as an issue or pull request.
+
+## License
+
+[MIT](LICENSE). Scene detection for Dolby Vision follows [hdr-analyze](https://github.com/tinof/hdr-analyze)
+(MIT), see [THIRD_PARTY.md](THIRD_PARTY.md). RefineOwl is an independent project and not affiliated with Apple,
+Dolby or the makers of the tools it uses. Dolby and Dolby Vision are trademarks of Dolby Laboratories.

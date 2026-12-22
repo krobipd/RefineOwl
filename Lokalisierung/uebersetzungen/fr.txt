@@ -1,0 +1,378 @@
+001	%@ forcés (%@)
+002	%@ existe déjà à cet endroit
+003	%@ est terminé
+004	%@ – %@, tous les contrôles réussis
+005	one=%lld segment|many=%lld segments|other=%lld segments
+006	%lld img/s
+007	one=%lld film|many=%lld films|other=%lld films
+009	one=%lld canal|many=%lld canaux|other=%lld canaux
+010	one=%lld problème|many=%lld problèmes|other=%lld problèmes
+011	one=%lld journal|many=%lld journaux|other=%lld journaux
+012	one=Supprimer %lld journal ?|many=Supprimer %lld journaux ?|other=Supprimer %lld journaux ?
+013	Terminés : %lld
+015	En cours : %lld
+018	Préparés : %lld
+019	En attente : %lld
+020	Ignorés : %lld
+022	Annuler
+023	Annuler et quitter
+024	Finalisation
+025	Tous les journaux de plus de 30 jours. Les journaux des films en cours sont conservés.
+026	Tous les outils sont installés.
+027	Tout démarrer
+028	Mémoriser comme dossier par défaut
+029	Analyse
+030	Désactivé
+031	Retirer de la liste
+032	Auto
+033	Auto : niveau de bruit %@ (Full HD) → intensité %@
+034	Auto : niveau de bruit %@ → intensité %@
+035	Auto : mesuré par film – intensité %@
+036	Auto : mesuré par film – intensité %@ à %@
+037	Auto : sera mesuré pour chaque film
+038	Auto : trop peu d’images exploitables, intensité %@
+039	Bandes détectées : %lld sur %lld
+040	Conserver
+041	Images
+042	Image après recadrage
+043	La vidéo ne commence pas à 0 – le son et l’image seraient décalés
+044	La destination existe déjà : %@
+045	Cela n’a pas fonctionné
+046	Fichier
+047	Durée
+048	Le programme d’installation de Homebrew n’est pas notarié par Apple comme prévu – annulé
+049	Le programme d’installation de Homebrew n’a pas pu être téléchargé
+050	Le Mac reste éveillé jusqu’à la fin du film.
+051	Le Mac reste éveillé jusqu’à la fin du film. Merci de ne pas fermer le MacBook.
+052	Le Mac reste éveillé jusqu’à la fin de la liste.
+053	Le Mac reste éveillé jusqu’à la fin de la liste. Merci de ne pas fermer le MacBook.
+054	Le prochain film la mesurera à nouveau, environ 2 minutes
+055	Détails
+056	Détails · %@
+057	Les fichiers temporaires seront supprimés et vous revenez à la sélection.
+058	Continuer quand même
+060	Dolby Vision profil 5 (sans base HDR10) n’est pas pris en charge
+061	Créer le Dolby Vision à partir du HDR10+
+062	Créer le Dolby Vision à partir de la mesure
+063	Insérer le Dolby Vision
+064	Ajouter le Dolby Vision
+065	Insérer le Dolby Vision et le HDR10+
+066	Sauvegarder les données Dolby Vision et HDR10+
+067	Sauvegarder les données Dolby Vision
+068	Un film, plusieurs ou des dossiers entiers – MKV ou MP4 en HEVC ou H.264
+069	Débruitage
+070	Débruiter et encoder
+071	Débruiter, encoder et mesurer la luminosité
+072	Vérifier le résultat
+073	Des outils manquent
+076	Si Homebrew lui-même manque, l’app ouvre son programme d’installation officiel. Le Mac demande une fois votre mot de passe.
+077	Terminé
+079	Charger le film
+080	Film terminé
+083	Glissez des films ici
+084	Ajouter des films…
+085	Choisissez des films ou des dossiers (MKV ou MP4 en HEVC ou H.264)
+086	Enregistrés
+088	Segments simultanés
+089	Taille
+090	Le HDR sans espace colorimétrique BT.2020 n’est pas pris en charge
+091	Insérer le HDR10+
+092	Sauvegarder les données HDR10+
+093	Homebrew est installé.
+095	Mise en pause après le film en cours
+096	Dans le dossier Vidéos
+097	Afficher dans le Finder
+099	Installation incomplète (il manque encore : %@)
+100	Programme d’installation ouvert : suivez les étapes de la fenêtre d’installation, le Mac demande une fois votre mot de passe.
+101	Installation via Homebrew : %@…
+102	Maintenant
+103	Installer maintenant
+104	Aucune piste vidéo trouvée
+105	Aucune piste audio trouvée dans vos langues :\n%@
+106	Cliquez sur un film pour afficher son journal dans le Finder
+107	Encoder
+108	Annuler l’encodage ?
+110	Échec de l’encodage – détails dans le journal
+111	Encodage en cours
+113	Téléchargement du programme d’installation officiel de Homebrew…
+114	Les films en cours seront annulés et leurs fichiers temporaires supprimés. Les films terminés le restent, les autres attendent dans la liste.
+115	Léger
+116	Liste
+117	Annuler la liste ?
+119	Liste terminée
+120	one=Liste terminée – %lld film avec un problème|many=Liste terminée – %lld films avec un problème|other=Liste terminée – %lld films avec un problème
+121	Liste · %lld sur %lld terminés
+122	Supprimer
+123	Moyen
+124	Mono
+125	Mettre en pause après ce film
+126	En parallèle
+127	Mesurer à nouveau
+129	Sans débruitage – encodage uniquement
+130	Ouvrir le dossier
+131	Emplacement
+132	Problème
+133	Afficher le journal dans le Finder
+134	Journaux
+135	Contrôles
+138	Source introuvable : %@
+139	Choisir la source…
+141	Faites glisser pour changer l’ordre · déposez d’autres films ou dossiers sur la fenêtre
+142	Fermer
+144	Supprimer les bandes noires
+146	Fort
+147	Stéréo
+148	Intensité %@
+149	Intensité %@ – à peu près comme NLMeans Strong
+150	Intensité %@ – pour les films très bruités
+151	Intensité %@ – comme NLMeans Light
+152	Vitesse
+153	Vitesse de ce Mac
+154	Mesurer une fois la vitesse de ce Mac
+155	Mesure de la vitesse %@
+156	Audio
+157	Insérer l’audio
+158	Insérer l’audio et les chapitres
+159	Insérer l’audio et les sous-titres
+160	Insérer l’audio, les sous-titres et les chapitres
+161	Informations de couleur inconnues dans la source (%@/%@)
+162	Sous-titres
+163	Format vidéo non pris en charge (%@ %@) – uniquement HEVC ou H.264 en 8 ou 10 bits
+165	Continuer l’encodage
+166	Si vous quittez maintenant, les films en cours seront annulés et leurs fichiers temporaires supprimés. La liste est enregistrée.
+167	Outil manquant : %@
+168	Vérification des outils…
+169	Installation des outils
+170	Choisir
+171	La vidéo entrelacée n’est pas prise en charge
+172	Destination
+173	La destination existe déjà
+175	Dossier de destination
+176	Dossier de destination pour les films terminés
+177	Dossier de destination inaccessible
+179	Espace insuffisant pour l’assemblage : %@ libres, environ %@ nécessaires
+180	Espace insuffisant : %@ libres, environ %@ nécessaires
+181	Espace insuffisant : %@ libres, environ %@ nécessaires (film + %@ de réserve)
+182	Espace insuffisant : moins de %@ libres – encodage arrêté avant que le disque soit plein
+183	Retour
+184	tous réussis
+185	tout afficher
+186	désactivé
+187	créé à partir du HDR10+
+188	à partir du HDR10+ et de sa propre mesure
+189	créé à partir de la mesure
+190	retirer de la liste
+191	à partir de sa propre mesure
+192	reste sélectionné jusqu’à ce que vous en choisissiez un autre
+193	env. %@
+195	chargement %@
+196	insertion
+197	détecté : %@ → %@
+198	manquant
+199	fin vers %@ · encore env. %@
+200	mesuré le %@
+201	total · fin vers %@
+204	aucune bande détectée
+205	aucun
+206	encodage %@
+208	gauche %lld px
+209	macOS 26 ou ultérieur requis – le filtre anti-bruit d’Apple n’existe qu’à partir de macOS 26.
+210	possible : %lld sur %lld (HDR10 sans Dolby Vision)
+211	en pause après ce film
+212	à côté de la source
+213	impossible : la source n’a pas de valeurs de mastering
+214	pas encore mesuré
+215	afficher uniquement les problèmes
+216	afficher uniquement les terminés
+217	afficher uniquement ceux en cours
+218	afficher uniquement les préparés
+219	afficher uniquement ceux en attente
+220	haut %lld px
+221	ou
+222	sans débruitage
+223	vérification
+224	droite %lld px
+225	inconnu
+226	bas %lld px
+227	Image
+228	Texte
+229	restant
+230	écoulé
+231	préparé
+232	installé
+234	RefineOwl a besoin de ces programmes. Tant qu’il en manque un, aucune source ne peut être choisie.
+235	one=RefineOwl · %lld film|many=RefineOwl · %lld films|other=RefineOwl · %lld films
+236	en attente
+237	en attente de finalisation
+238	en attente d’analyse
+239	chargement
+240	assemblage
+241	Supprimer ceux de plus de 30 jours…
+242	Modifier…
+243	conservé
+244	ignoré : %@
+246	Piste %lld : %@
+247	aucun
+248	aucun
+249	aucun
+250	%lld bits
+251	%lld px
+252	%@ s’est arrêté à l’étape « %@ »
+253	one=%lld film sera ignoré – %@|many=%lld films seront ignorés – %@|other=%lld films seront ignorés – %@
+254	one=Impossible de supprimer %lld journal : %@|many=Impossible de supprimer %lld journaux : %@|other=Impossible de supprimer %lld journaux : %@
+255	Libérez de l’espace à la destination ou choisissez un autre dossier de destination, puis cliquez sur Reprendre.
+256	Il n’y a pas assez d’espace sur « %@ » pour le film.
+257	Le résultat serait défectueux et n’est donc pas utilisé.
+258	Le problème est résolu.
+259	Le programme %@ s’est arrêté avec une erreur. Ses derniers messages figurent sous « Détails techniques ».
+260	La vidéo encodée est toujours là. En cliquant sur Reprendre, vous continuez à l’étape « %@ ».
+261	Le film chargé est toujours là. En cliquant sur Reprendre, vous continuez à l’étape « %@ ».
+262	Le film terminé, tous les contrôles réussis. Il se trouve dans le dossier « RefineOwl » de votre dossier Vidéos.
+263	Redémarrez l’app, elle proposera alors l’installation.
+265	Le contrôle a détecté un écart
+266	La mesure mémorisée n’a pas pu être supprimée : %@
+267	RefineOwl ne peut pas traiter cette source.
+268	Un programme a renvoyé un résultat inattendu. Les détails figurent sous « Détails techniques ».
+269	Choisissez un autre dossier de destination, puis cliquez sur Reprendre.
+270	Choisissez un autre dossier de destination, puis cliquez sur Recommencer.
+271	Conservé
+272	Analyser à nouveau
+273	Cliquez sur Analyser à nouveau.
+274	Films terminés qui n’ont pas pu être déplacés vers le dossier de destination
+275	Charger le film depuis « %@ »
+276	Reprendre
+277	Cliquez sur Reprendre pour réessayer l’étape.
+278	Déplacer vers le dossier de destination
+279	Cliquez sur un film pour afficher son message en cas de problème, sinon son journal dans le Finder
+280	Films non déplacés
+281	Plus rien – l’état intermédiaire a été supprimé, car un autre film avait besoin de l’espace.
+282	Plus rien – après le redémarrage de l’app, les fichiers temporaires ont disparu.
+283	Rien – le film doit recommencer depuis le début.
+284	Rien pour l’instant – en cliquant sur Reprendre, vous chargez à nouveau le film.
+285	OK
+286	Libérez de l’espace sur le Mac, puis cliquez sur Reprendre.
+287	Libérez de l’espace sur le Mac, puis cliquez sur Recommencer.
+288	Afficher le journal
+289	La source ne répond pas
+290	Source inaccessible
+291	Dès que « %@ » répond à nouveau, cliquez sur Reprendre.
+292	Dès que « %@ » est de nouveau accessible, cliquez sur Reprendre.
+293	Dès que « %@ » est de nouveau accessible, cliquez sur Recommencer.
+294	Détails techniques
+295	Erreur inattendue
+296	Erreur inattendue à l’étape « %@ »
+297	Recommencer
+298	Cliquez sur Recommencer.
+299	Pourquoi
+300	Que faire
+301	Outil manquant
+302	Le fichier de destination existe déjà
+303	Le dossier de destination ne répond pas
+304	Le dossier de destination sur « %@ » est en lecture seule
+305	Dossier de destination inadapté
+306	Dossier de destination plein
+307	Modifier le dossier de destination…
+308	Le dossier de destination « %@ » est inaccessible
+309	Espace insuffisant sur le Mac
+310	Analyse
+311	Création du Dolby Vision
+312	Chargement
+313	Insertion
+314	Encodage
+315	Vérification
+316	Sauvegarde des données
+317	Mesure de la vitesse
+318	Déplacement
+319	Assemblage
+320	déplacement %@
+321	« %@ » a cessé de répondre à l’étape « %@ ».
+322	« %@ » est en FAT32 : les fichiers de plus de 4 Go n’y tiennent pas
+323	« %@ » est formaté en FAT32 et ne peut pas stocker de fichiers de plus de 4 Go.
+324	one=« %@ » est inaccessible – %lld film en attente|many=« %@ » est inaccessible – %lld films en attente|other=« %@ » est inaccessible – %lld films en attente
+325	« %@ » est en lecture seule.
+326	« %@ » était inaccessible – débranché, déconnecté ou éteint.
+327	Garder les deux
+328	Remplacer
+329	Bruit : point %lld sur %lld
+330	Bandes noires : point %lld sur %lld
+331	Chargement des pistes et du format
+332	Création de l’aperçu
+333	« %@ » existe déjà à la destination.
+334	La source est incomplète
+335	Annuler l’encodage
+336	Annuler la liste
+337	Retirer « %@ » de la liste ? L’état intermédiaire sera supprimé.
+338	Annuler
+339	%@ (modifié)
+340	%@ copie
+341	%@ – jusqu’à %@
+342	4K – tout ce qui dépasse le Full HD
+343	Général
+344	L’app reconnaît les films terminés à leur suffixe et les ignore lorsque vous ajoutez un dossier entier.
+345	Annuler les modifications
+346	sur le Mac
+347	Stocker sur le Mac
+348	Résolution
+349	Pendant l’encodage, un film occupe ici jusqu’à deux fois la taille de la source. L’app supprime ensuite ces fichiers.
+350	Exemple
+351	Meilleure + 5.1
+352	Placer ensuite dans la corbeille
+353	Ce n’est pas un fichier de film lisible
+354	Le disque des fichiers temporaires n’est plus là.
+355	Nom du fichier
+356	L’app n’a pas l’autorisation d’accéder à ce fichier ou à son dossier.
+357	Le film n’a aucune piste audio
+358	Le programme d’installation de Homebrew a été fermé avant que Homebrew soit installé.
+359	Le dossier des fichiers temporaires est inaccessible ou en lecture seule : %@\nConnectez le disque ou choisissez un autre dossier dans les réglages, sous « Stockage ».
+360	L’app utilise l’audio dans la première langue de la liste que le film propose. Les sous-titres suivent les mêmes langues.
+361	Ce Mac ne dispose pas du filtre anti-bruit d’Apple – l’encodage se fait sans débruitage.
+362	Ce dossier est inaccessible.
+363	Ce dossier est en lecture seule.
+364	Ce disque est formaté en FAT32. Les fichiers temporaires dépassent 4 Go et n’y tiennent pas.
+365	Ce préréglage est intégré. Dupliquez-le pour l’adapter.
+366	Dupliquer
+367	Intensité personnalisée
+368	Stockage
+369	Supprimer
+370	Seulement lorsque tous les contrôles sont réussis et que le film terminé est à destination. Rien n’est jamais supprimé définitivement.
+371	Refuser le film
+372	Ajoutez des langues dans les réglages, sous « Général », ou autorisez-y la piste audio par défaut.
+373	Autorisez l’accès dans Réglages Système, sous « Confidentialité et sécurité » > « Fichiers et dossiers », puis cliquez sur Analyser à nouveau.
+374	Installation en cours
+375	Installé, mais ne démarre pas : %@
+376	Si le film n’en contient aucune
+377	Disque ou dossier pour les fichiers temporaires
+378	Reconnectez le disque, puis cliquez sur Recommencer.
+379	macOS n’autorise pas la lecture de ce fichier
+380	Une qualité plus élevée donne des fichiers plus volumineux. Dolby Vision n’est possible qu’avec les films en HDR10.
+381	Déplacer vers le haut
+382	Nom
+383	Seulement la meilleure
+384	Seulement les forcés
+385	Dossier
+386	Libérez de l’espace sur « %@ », puis cliquez sur Reprendre.
+387	Libérez de l’espace sur « %@ », puis cliquez sur Recommencer.
+388	Préréglage
+389	Image
+390	Préréglages
+391	Modifier les préréglages…
+392	Qualité
+393	Source
+394	La source est toujours à son emplacement d’origine – impossible de la placer dans la corbeille
+395	Ajouter une langue
+396	Langues
+397	%@ standard
+398	Utiliser la piste audio par défaut
+399	Intensité
+400	Audio et sous-titres
+401	Toutes dans mes langues
+402	Tous dans mes langues
+403	Aucun
+404	Continuer l’installation
+405	Si vous quittez maintenant, l’installation sera annulée. Vous pourrez la relancer à la prochaine ouverture de l’app.
+406	Espace insuffisant sur « %@ »
+407	Suffixe
+408	Fichiers temporaires
+409	Les fichiers temporaires nécessitent un disque connecté directement au Mac. Les disques réseau ne conviennent pas.
+410	Fichiers temporaires inaccessibles
+411	Disques sans corbeille, souvent des disques réseau : la source reste à sa place.

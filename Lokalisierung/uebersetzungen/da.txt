@@ -1,0 +1,378 @@
+001	%@ tvungen (%@)
+002	%@ findes allerede der
+003	%@ er færdig
+004	%@ – %@, alle kontroller bestået
+005	one=%lld segment|other=%lld segmenter
+006	%lld billeder/s
+007	one=%lld film|other=%lld film
+009	one=%lld kanal|other=%lld kanaler
+010	one=%lld problem|other=%lld problemer
+011	one=%lld log|other=%lld logs
+012	one=Slet %lld log?|other=Slet %lld logs?
+013	one=%lld færdig|other=%lld færdige
+015	%lld i gang
+018	one=%lld forberedt|other=%lld forberedte
+019	%lld venter
+020	%lld sprunget over
+022	Annuller
+023	Annuller og afslut
+024	Afslutter
+025	Alle logs ældre end 30 dage. Logs for film, der er i gang, beholdes.
+026	Alle værktøjer er installeret.
+027	Start alle
+028	Husk som standardmappe
+029	Analyse
+030	Fra
+031	Fjern fra listen
+032	Auto
+033	Auto: støjniveau %@ (Full HD) → styrke %@
+034	Auto: støjniveau %@ → styrke %@
+035	Auto: målt pr. film – styrke %@
+036	Auto: målt pr. film – styrke %@ til %@
+037	Auto: måles for hver film
+038	Auto: for få brugbare billeder, styrke %@
+039	Sorte kanter fundet: %lld af %lld
+040	Behold
+041	Billeder
+042	Billede efter beskæring
+043	Videoen starter ikke ved 0 – lyd og billede ville blive forskudt
+044	Destinationen findes allerede: %@
+045	Det lykkedes ikke
+046	Fil
+047	Varighed
+048	Homebrew-installeringsprogrammet er ikke notariseret af Apple som forventet – annulleret
+049	Homebrew-installeringsprogrammet kunne ikke hentes
+050	Mac'en forbliver vågen, indtil filmen er færdig.
+051	Mac'en forbliver vågen, indtil filmen er færdig. Klap venligst ikke MacBook'en sammen.
+052	Mac'en forbliver vågen, indtil listen er færdig.
+053	Mac'en forbliver vågen, indtil listen er færdig. Klap venligst ikke MacBook'en sammen.
+054	Den næste film måler det igen én gang, ca. 2 minutter
+055	Detaljer
+056	Detaljer · %@
+057	De midlertidige filer slettes, og du vender tilbage til valget.
+058	Fortsæt alligevel
+060	Dolby Vision profil 5 (uden HDR10-basis) understøttes ikke
+061	Opret Dolby Vision fra HDR10+
+062	Opret Dolby Vision fra målingen
+063	Indsæt Dolby Vision
+064	Tilføj Dolby Vision
+065	Indsæt Dolby Vision og HDR10+
+066	Gem Dolby Vision- og HDR10+-data
+067	Gem Dolby Vision-data
+068	Én film, flere eller hele mapper – MKV eller MP4 med HEVC eller H.264
+069	Støjreduktion
+070	Støjreducer og kod
+071	Støjreducer, kod og mål lysstyrken
+072	Kontroller resultatet
+073	Der mangler værktøjer
+076	Hvis Homebrew selv mangler, åbner appen det officielle installeringsprogram. Mac'en beder om din adgangskode én gang.
+077	Færdig
+079	Indlæs film
+080	Film færdig
+083	Træk film hertil
+084	Tilføj film…
+085	Vælg film eller mapper (MKV eller MP4 med HEVC eller H.264)
+086	Gemt
+088	Samtidige segmenter
+089	Størrelse
+090	HDR uden BT.2020-farverum understøttes ikke
+091	Indsæt HDR10+
+092	Gem HDR10+-data
+093	Homebrew er installeret.
+095	Holder pause efter den aktuelle film
+096	I mappen Film
+097	Vis i Finder
+099	Installationen er ufuldstændig (mangler stadig: %@)
+100	Installeringsprogrammet er åbnet: klik dig gennem installationsvinduet, Mac'en beder om din adgangskode én gang.
+101	Installerer via Homebrew: %@…
+102	Nu
+103	Installer nu
+104	Intet videospor fundet
+105	Intet lydspor fundet på dine sprog:\n%@
+106	Klik på en film for at vise dens log i Finder
+107	Kod
+108	Annuller kodningen?
+110	Kodningen mislykkedes – detaljer i loggen
+111	Kodning i gang
+113	Henter det officielle Homebrew-installeringsprogram…
+114	Film, der er i gang, annulleres, og deres midlertidige filer slettes. Færdige film forbliver færdige, resten venter på listen.
+115	Let
+116	Liste
+117	Annuller listen?
+119	Listen er færdig
+120	one=Listen er færdig – %lld film med problem|other=Listen er færdig – %lld film med problemer
+121	Liste · %lld af %lld færdige
+122	Slet
+123	Middel
+124	Mono
+125	Sæt på pause efter denne film
+126	Samtidig
+127	Mål igen
+129	Ingen støjreduktion – kun kodning
+130	Åbn mappe
+131	Sted
+132	Problem
+133	Vis log i Finder
+134	Logs
+135	Kontroller
+138	Kilden blev ikke fundet: %@
+139	Vælg kilde…
+141	Træk for at ændre rækkefølgen · slip flere film eller mapper på vinduet
+142	Luk
+144	Fjern sorte kanter
+146	Kraftig
+147	Stereo
+148	Styrke %@
+149	Styrke %@ – omtrent som NLMeans Strong
+150	Styrke %@ – til meget støjende film
+151	Styrke %@ – som NLMeans Light
+152	Hastighed
+153	Denne Macs hastighed
+154	Mål denne Macs hastighed én gang
+155	Måler hastighed %@
+156	Lyd
+157	Indsæt lyd
+158	Indsæt lyd og kapitler
+159	Indsæt lyd og undertekster
+160	Indsæt lyd, undertekster og kapitler
+161	Ukendt farveinformation i kilden (%@/%@)
+162	Undertekster
+163	Videoformatet understøttes ikke (%@ %@) – kun HEVC eller H.264 med 8 eller 10 bit
+165	Fortsæt kodning
+166	Hvis du afslutter nu, annulleres de film, der er i gang, og deres midlertidige filer slettes. Listen gemmes.
+167	Værktøj mangler: %@
+168	Kontrollerer værktøjer…
+169	Installerer værktøjer
+170	Vælg
+171	Interlaced video understøttes ikke
+172	Destination
+173	Destinationen findes allerede
+175	Destinationsmappe
+176	Destinationsmappe til de færdige film
+177	Destinationsmappen kan ikke nås
+179	For lidt plads til samlingen: %@ ledig, ca. %@ kræves
+180	For lidt plads: %@ ledig, ca. %@ kræves
+181	For lidt plads: %@ ledig, ca. %@ kræves (film + %@ reserve)
+182	For lidt plads: under %@ ledig – kodningen stoppet, før drevet blev fuldt
+183	Tilbage
+184	alle bestået
+185	vis alle
+186	fra
+187	oprettet fra HDR10+
+188	fra HDR10+ og egen måling
+189	oprettet fra måling
+190	fjern fra listen
+191	fra egen måling
+192	forbliver valgt, indtil du vælger en anden
+193	ca. %@
+195	indlæser %@
+196	indsætter
+197	fundet: %@ → %@
+198	mangler
+199	færdig omkring %@ · ca. %@ tilbage
+200	målt %@
+201	i alt · færdig omkring %@
+204	ingen sorte kanter fundet
+205	ingen
+206	koder %@
+208	venstre %lld px
+209	macOS 26 eller nyere kræves – Apples støjfilter findes først fra macOS 26.
+210	muligt: %lld af %lld (HDR10 uden Dolby Vision)
+211	sat på pause efter denne film
+212	ved siden af kilden
+213	ikke muligt: kilden mangler masteringværdier
+214	endnu ikke målt
+215	vis kun problemer
+216	vis kun færdige
+217	vis kun igangværende
+218	vis kun forberedte
+219	vis kun ventende
+220	top %lld px
+221	eller
+222	ingen støjreduktion
+223	kontrollerer
+224	højre %lld px
+225	ukendt
+226	bund %lld px
+227	Billede
+228	Tekst
+229	tilbage
+230	forløbet
+231	forberedt
+232	installeret
+234	RefineOwl har brug for disse programmer. Så længe noget mangler, kan du ikke vælge en kilde.
+235	one=RefineOwl · %lld film|other=RefineOwl · %lld film
+236	venter
+237	venter på afslutning
+238	venter på analyse
+239	indlæses
+240	samler
+241	Slet ældre end 30 dage…
+242	Skift…
+243	bevaret
+244	sprunget over: %@
+246	Spor %lld: %@
+247	ingen
+248	ingen
+249	ingen
+250	%lld bit
+251	%lld px
+252	%@ blev afbrudt ved trinnet “%@”
+253	one=%lld film springes over – %@|other=%lld film springes over – %@
+254	one=%lld log kunne ikke slettes: %@|other=%lld logs kunne ikke slettes: %@
+255	Frigør plads på destinationen, eller vælg en anden destinationsmappe, og klik derefter på Genoptag.
+256	Der er ikke nok plads til filmen på “%@”.
+257	Resultatet ville være fejlbehæftet og bruges derfor ikke.
+258	Problemet er løst.
+259	Programmet %@ stoppede med en fejl. Dets seneste meddelelser står under “Tekniske detaljer”.
+260	Den kodede video er der stadig. Genoptag fortsætter ved trinnet “%@”.
+261	Den indlæste film er der stadig. Genoptag fortsætter ved trinnet “%@”.
+262	Den færdige film, alle kontroller bestået. Den ligger i mappen “RefineOwl” i mappen Film.
+263	Genstart appen, så tilbyder den installationen.
+265	Kontrollen fandt en afvigelse
+266	Den gemte måling kunne ikke slettes: %@
+267	RefineOwl kan ikke behandle denne kilde.
+268	Et program returnerede noget uventet. Flere oplysninger står under “Tekniske detaljer”.
+269	Vælg en anden destinationsmappe, og klik derefter på Genoptag.
+270	Vælg en anden destinationsmappe, og klik derefter på Start forfra.
+271	Bevaret
+272	Analyser igen
+273	Analyser igen.
+274	Færdige film, der ikke kunne flyttes til destinationsmappen
+275	Indlæs film fra “%@”
+276	Genoptag
+277	Genoptag prøver trinnet igen.
+278	Flyt til destinationsmappen
+279	Klik på en film: ved et problem vises meddelelsen, ellers dens log i Finder
+280	Film, der ikke er flyttet
+281	Intet tilbage – mellemresultatet blev slettet, fordi en anden film skulle bruge pladsen.
+282	Intet tilbage – efter genstart af appen er de midlertidige filer væk.
+283	Intet – filmen skal startes forfra.
+284	Intet endnu – Genoptag indlæser filmen igen.
+285	OK
+286	Frigør plads på Mac'en, og klik derefter på Genoptag.
+287	Frigør plads på Mac'en, og klik derefter på Start forfra.
+288	Vis log
+289	Kilden svarer ikke
+290	Kilden kan ikke nås
+291	Klik på Genoptag, når “%@” svarer igen.
+292	Klik på Genoptag, når “%@” kan nås igen.
+293	Klik på Start forfra, når “%@” kan nås igen.
+294	Tekniske detaljer
+295	Uventet fejl
+296	Uventet fejl ved trinnet “%@”
+297	Start forfra
+298	Start forfra.
+299	Hvorfor
+300	Sådan gør du
+301	Værktøj mangler
+302	Destinationsfilen findes allerede
+303	Destinationsmappen svarer ikke
+304	Destinationsmappen på “%@” er skrivebeskyttet
+305	Destinationsmappen er uegnet
+306	Destinationsmappen er fuld
+307	Skift destinationsmappe…
+308	Destinationsmappen “%@” kan ikke nås
+309	For lidt plads på Mac'en
+310	Analyse
+311	Oprettelse af Dolby Vision
+312	Indlæsning
+313	Indsættelse
+314	Kodning
+315	Kontrol
+316	Lagring af data
+317	Hastighedsmåling
+318	Flytning
+319	Samling
+320	flytter %@
+321	“%@” holdt op med at svare ved trinnet “%@”.
+322	“%@” er FAT32: filer over 4 GB kan ikke gemmes der
+323	“%@” er formateret med FAT32 og kan ikke gemme filer over 4 GB.
+324	one=“%@” kan ikke nås – %lld film venter|other=“%@” kan ikke nås – %lld film venter
+325	“%@” er skrivebeskyttet.
+326	“%@” kunne ikke nås – taget ud, afbrudt eller slukket.
+327	Bevar begge
+328	Erstat
+329	Støj: sted %lld af %lld
+330	Sorte kanter: sted %lld af %lld
+331	Indlæser spor og format
+332	Opretter eksempelbillede
+333	“%@” findes allerede på destinationen.
+334	Kilden er ufuldstændig
+335	Annuller kodningen
+336	Annuller listen
+337	Fjern “%@” fra listen? Mellemresultatet bliver slettet.
+338	Annuller
+339	%@ (ændret)
+340	%@ – kopi
+341	%@ – op til %@
+342	4K – alt over Full HD
+343	Generelt
+344	Appen genkender færdige film på suffikset i filnavnet og springer dem over, når du tilføjer en hel mappe.
+345	Nulstil ændringer
+346	på Mac'en
+347	Gem på Mac'en
+348	Opløsning
+349	Under kodningen skal en film bruge op til dobbelt så meget plads her som kilden. Bagefter sletter appen disse filer.
+350	Eksempel
+351	Bedste + 5.1
+352	Læg derefter i papirkurven
+353	Det er ikke en læsbar filmfil
+354	Drevet til de midlertidige filer er der ikke længere.
+355	Filnavn
+356	Appen mangler tilladelse til denne fil eller dens mappe.
+357	Filmen har intet lydspor
+358	Homebrew-installeringsprogrammet blev lukket, før Homebrew var installeret.
+359	Mappen til midlertidige filer kan ikke nås eller er skrivebeskyttet: %@\nTilslut drevet, eller vælg en anden mappe i indstillingerne under “Lagringsplads”.
+360	Appen bruger lyden på det øverste sprog, som filmen har. Undertekster følger de samme sprog.
+361	Denne Mac har ikke Apples støjfilter – der kodes uden støjreduktion.
+362	Denne mappe kan ikke nås.
+363	Denne mappe er skrivebeskyttet.
+364	Dette drev er formateret med FAT32. Midlertidige filer er større end 4 GB og kan ikke være der.
+365	Denne forindstilling er indbygget. Dubler den for at tilpasse den.
+366	Dubler
+367	Egen styrke
+368	Lagringsplads
+369	Fjern
+370	Først når alle kontroller er bestået, og den færdige film ligger på destinationen. Intet slettes nogensinde permanent.
+371	Afvis filmen
+372	Tilføj sprog i indstillingerne under “Generelt”, eller tillad standardlydsporet dér.
+373	Tillad adgang i Systemindstillinger under “Anonymitet & sikkerhed” > “Arkiver & mapper”, og analyser derefter igen.
+374	Installation i gang
+375	Installeret, men starter ikke: %@
+376	Hvis filmen ikke har nogen af dem
+377	Drev eller mappe til midlertidige filer
+378	Tilslut drevet igen, og start derefter forfra.
+379	macOS tillader ikke, at denne fil læses
+380	Højere kvalitet giver større filer. Dolby Vision er kun muligt med film i HDR10.
+381	Flyt op
+382	Navn
+383	Kun det bedste
+384	Kun tvungne
+385	Mappe
+386	Frigør plads på “%@”, og klik derefter på Genoptag.
+387	Frigør plads på “%@”, og klik derefter på Start forfra.
+388	Forindstilling
+389	Billede
+390	Forindstillinger
+391	Rediger forindstillinger…
+392	Kvalitet
+393	Kilde
+394	Kilden ligger stadig på sin plads – den kunne ikke lægges i papirkurven
+395	Tilføj sprog
+396	Sprog
+397	Standard %@
+398	Brug standardlydsporet
+399	Styrke
+400	Lyd og undertekster
+401	Alle på mine sprog
+402	Alle på mine sprog
+403	Ingen
+404	Fortsæt installationen
+405	Hvis du afslutter nu, annulleres installationen. Du kan starte den igen, næste gang du åbner appen.
+406	For lidt plads på “%@”
+407	Suffiks
+408	Midlertidige filer
+409	Midlertidige filer kræver et drev, der er sluttet direkte til Mac'en. Netværksdrev kan ikke bruges.
+410	Midlertidige filer kan ikke nås
+411	Drev uden papirkurv, ofte netværksdrev: Kilden bliver liggende.

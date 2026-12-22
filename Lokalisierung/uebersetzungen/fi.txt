@@ -1,0 +1,378 @@
+001	%@ pakotettu (%@)
+002	%@ on jo olemassa siellä
+003	%@ on valmis
+004	%@ – %@, kaikki tarkistukset läpäisty
+005	one=%lld osa|other=%lld osaa
+006	%lld kuvaa/s
+007	one=%lld elokuva|other=%lld elokuvaa
+009	one=%lld kanava|other=%lld kanavaa
+010	one=%lld ongelma|other=%lld ongelmaa
+011	one=%lld loki|other=%lld lokia
+012	one=Poistetaanko %lld loki?|other=Poistetaanko %lld lokia?
+013	Valmiit: %lld
+015	Käynnissä: %lld
+018	Valmistellut: %lld
+019	Odottamassa: %lld
+020	Ohitetut: %lld
+022	Kumoa
+023	Kumoa ja lopeta
+024	Viimeistely
+025	Kaikki yli 30 päivää vanhat lokit. Käynnissä olevien elokuvien lokit säilytetään.
+026	Kaikki työkalut on asennettu.
+027	Aloita kaikki
+028	Muista oletuskansiona
+029	Analyysi
+030	Pois
+031	Poista luettelosta
+032	Auto
+033	Auto: kohinataso %@ (Full HD) → voimakkuus %@
+034	Auto: kohinataso %@ → voimakkuus %@
+035	Auto: mitattu elokuvittain – voimakkuus %@
+036	Auto: mitattu elokuvittain – voimakkuus %@–%@
+037	Auto: mitataan jokaisesta elokuvasta
+038	Auto: liian vähän käyttökelpoisia kuvia, voimakkuus %@
+039	Mustat palkit löydetty: %lld / %lld
+040	Säilytä
+041	Kuvat
+042	Rajattu kuva
+043	Video ei ala kohdasta 0 – ääni ja kuva siirtyisivät
+044	Kohde on jo olemassa: %@
+045	Se ei onnistunut
+046	Tiedosto
+047	Kesto
+048	Homebrew-asennusohjelma ei ole Applen notarisoima odotetusti – keskeytetty
+049	Homebrew-asennusohjelmaa ei voitu ladata
+050	Mac pysyy hereillä, kunnes elokuva on valmis.
+051	Mac pysyy hereillä, kunnes elokuva on valmis. Älä sulje MacBookin kantta.
+052	Mac pysyy hereillä, kunnes luettelo on valmis.
+053	Mac pysyy hereillä, kunnes luettelo on valmis. Älä sulje MacBookin kantta.
+054	Seuraava elokuva mittaa sen kerran uudelleen, noin 2 minuuttia
+055	Tiedot
+056	Tiedot · %@
+057	Väliaikaiset tiedostot poistetaan, ja palaat valintaan.
+058	Jatka silti
+060	Dolby Vision -profiilia 5 (ilman HDR10-pohjaa) ei tueta
+061	Luo Dolby Vision HDR10+:sta
+062	Luo Dolby Vision mittauksesta
+063	Lisää Dolby Vision
+064	Lisää Dolby Vision
+065	Lisää Dolby Vision ja HDR10+
+066	Tallenna Dolby Vision- ja HDR10+-tiedot
+067	Tallenna Dolby Vision -tiedot
+068	Yksi elokuva, useampi tai kokonaisia kansioita – MKV tai MP4 (HEVC tai H.264)
+069	Kohinanpoisto
+070	Poista kohina ja koodaa
+071	Poista kohina, koodaa ja mittaa kirkkaus
+072	Tarkista tulos
+073	Työkaluja puuttuu
+076	Jos Homebrew itse puuttuu, appi avaa sen virallisen asennusohjelman. Mac kysyy salasanaasi kerran.
+077	Valmis
+079	Lue elokuva
+080	Elokuva valmis
+083	Vedä elokuvat tähän
+084	Lisää elokuvia…
+085	Valitse elokuvia tai kansioita (MKV tai MP4, jossa HEVC tai H.264)
+086	Tallennettu
+088	Samanaikaiset osat
+089	Koko
+090	HDR ilman BT.2020-väriavaruutta ei ole tuettu
+091	Lisää HDR10+
+092	Tallenna HDR10+-tiedot
+093	Homebrew on asennettu.
+095	Pitää tauon nykyisen elokuvan jälkeen
+096	Elokuvat-kansiossa
+097	Näytä Finderissa
+099	Asennus kesken (puuttuu vielä: %@)
+100	Asennusohjelma avattu: käy asennusikkuna läpi; Mac kysyy salasanaasi kerran.
+101	Asennetaan Homebrew’lla: %@…
+102	Nyt
+103	Asenna nyt
+104	Videoraitaa ei löytynyt
+105	Ääniraitaa ei löytynyt valitsemillasi kielillä:\n%@
+106	Näytä elokuvan loki Finderissa klikkaamalla sitä
+107	Koodaa
+108	Kumotaanko koodaus?
+110	Koodaus epäonnistui – tiedot lokissa
+111	Koodaus käynnissä
+113	Ladataan virallista Homebrew-asennusohjelmaa…
+114	Käynnissä olevat elokuvat keskeytetään ja niiden väliaikaiset tiedostot poistetaan. Valmiit pysyvät valmiina, muut odottavat luettelossa.
+115	Kevyt
+116	Luettelo
+117	Kumotaanko luettelo?
+119	Luettelo valmis
+120	one=Luettelo valmis – %lld elokuvassa ongelma|other=Luettelo valmis – %lld elokuvassa ongelma
+121	Luettelo · %lld / %lld valmiina
+122	Poista
+123	Keskitaso
+124	Mono
+125	Pidä tauko tämän elokuvan jälkeen
+126	Samalla
+127	Mittaa uudelleen
+129	Ei kohinanpoistoa – vain koodaus
+130	Avaa kansio
+131	Sijainti
+132	Ongelma
+133	Näytä loki Finderissa
+134	Lokit
+135	Tarkistukset
+138	Lähdettä ei löytynyt: %@
+139	Valitse lähde…
+141	Muuta järjestystä vetämällä · pudota lisää elokuvia tai kansioita ikkunaan
+142	Sulje
+144	Poista mustat palkit
+146	Voimakas
+147	Stereo
+148	Voimakkuus %@
+149	Voimakkuus %@ – suunnilleen kuten NLMeans Strong
+150	Voimakkuus %@ – hyvin kohinaisille elokuville
+151	Voimakkuus %@ – kuten NLMeans Light
+152	Nopeus
+153	Tämän Macin nopeus
+154	Mittaa tämän Macin nopeus kerran
+155	Mitataan nopeutta %@
+156	Ääni
+157	Lisää ääni
+158	Lisää ääni ja luvut
+159	Lisää ääni ja tekstitykset
+160	Lisää ääni, tekstitykset ja luvut
+161	Tuntematon väritieto lähteessä (%@/%@)
+162	Tekstitykset
+163	Videomuotoa ei tueta (%@ %@) – vain HEVC tai H.264, 8 tai 10 bittiä
+165	Jatka koodausta
+166	Jos lopetat nyt, käynnissä olevat elokuvat keskeytetään ja niiden väliaikaiset tiedostot poistetaan. Luettelo tallennetaan.
+167	Työkalu puuttuu: %@
+168	Tarkistetaan työkaluja…
+169	Asennetaan työkaluja
+170	Valitse
+171	Lomitettua videota ei tueta
+172	Kohde
+173	Kohde on jo olemassa
+175	Kohdekansio
+176	Kohdekansio valmiille elokuville
+177	Kohdekansio ei tavoitettavissa
+179	Liian vähän tilaa kokoamiseen: %@ vapaana, tarvitaan noin %@
+180	Liian vähän tilaa: %@ vapaana, tarvitaan noin %@
+181	Liian vähän tilaa: %@ vapaana, tarvitaan noin %@ (elokuva + %@ varaus)
+182	Liian vähän tilaa: alle %@ vapaana – koodaus pysäytetty ennen kuin levy täyttyy
+183	Takaisin
+184	kaikki läpäisty
+185	näytä kaikki
+186	pois
+187	luotu HDR10+:sta
+188	HDR10+:sta ja omasta mittauksesta
+189	luotu mittauksesta
+190	poista luettelosta
+191	omasta mittauksesta
+192	pysyy valittuna, kunnes valitset toisen
+193	n. %@
+195	luetaan %@
+196	lisätään
+197	löydetty: %@ → %@
+198	puuttuu
+199	valmis noin klo %@ · jäljellä n. %@
+200	mitattu %@
+201	yhteensä · valmis noin klo %@
+204	mustia palkkeja ei löytynyt
+205	ei mitään
+206	koodataan %@
+208	vasemmalla %lld px
+209	Vaatii macOS 26:n tai uudemman – Applen kohinasuodin on saatavilla vasta macOS 26:sta alkaen.
+210	mahdollinen: %lld / %lld (HDR10 ilman Dolby Visionia)
+211	tauolla tämän elokuvan jälkeen
+212	lähteen vieressä
+213	ei mahdollinen: lähteestä puuttuvat masterointiarvot
+214	ei vielä mitattu
+215	näytä vain ongelmat
+216	näytä vain valmiit
+217	näytä vain käynnissä olevat
+218	näytä vain valmistellut
+219	näytä vain odottavat
+220	ylhäällä %lld px
+221	tai
+222	ei kohinanpoistoa
+223	tarkistetaan
+224	oikealla %lld px
+225	tuntematon
+226	alhaalla %lld px
+227	Kuva
+228	Teksti
+229	jäljellä
+230	kulunut
+231	valmisteltu
+232	asennettu
+234	RefineOwl tarvitsee nämä ohjelmat. Niin kauan kuin jotain puuttuu, lähdettä ei voi valita.
+235	one=RefineOwl · %lld elokuva|other=RefineOwl · %lld elokuvaa
+236	odottaa
+237	odottaa viimeistelyä
+238	odottaa analyysiä
+239	luetaan
+240	kootaan
+241	Poista yli 30 päivää vanhat…
+242	Muuta…
+243	säilytetty
+244	ohitettu: %@
+246	Raita %lld: %@
+247	ei mitään
+248	ei yhtään
+249	ei yhtään
+250	one=%lld bitti|other=%lld bittiä
+251	%lld px
+252	%@ keskeytyi vaiheessa ”%@”
+253	one=%lld elokuva ohitetaan – %@|other=%lld elokuvaa ohitetaan – %@
+254	one=%lld lokin poistaminen epäonnistui: %@|other=%lld lokin poistaminen epäonnistui: %@
+255	Vapauta tilaa kohteesta tai valitse toinen kohdekansio ja klikkaa sitten Jatka.
+256	Kohteessa ”%@” ei ole tarpeeksi tilaa elokuvalle.
+257	Tulos olisi virheellinen, joten sitä ei käytetä.
+258	Ongelma on ratkaistu.
+259	Ohjelma %@ päättyi virheeseen. Sen viimeisimmät viestit näkyvät kohdassa ”Tekniset tiedot”.
+260	Koodattu video on yhä tallessa. Jatka-painike jatkaa vaiheesta ”%@”.
+261	Luettu elokuva on yhä tallessa. Jatka-painike jatkaa vaiheesta ”%@”.
+262	Valmis elokuva, kaikki tarkistukset läpäisty. Se on Elokuvat-kansiosi alikansiossa ”RefineOwl”.
+263	Käynnistä appi uudelleen, niin se tarjoaa asennusta.
+265	Tarkistus löysi poikkeaman
+266	Tallennettua mittausta ei voitu poistaa: %@
+267	RefineOwl ei pysty käsittelemään tätä lähdettä.
+268	Ohjelma palautti jotain odottamatonta. Lisätietoja on kohdassa ”Tekniset tiedot”.
+269	Valitse toinen kohdekansio ja klikkaa sitten Jatka.
+270	Valitse toinen kohdekansio ja klikkaa sitten Aloita alusta.
+271	Tallessa
+272	Analysoi uudelleen
+273	Analysoi uudelleen.
+274	Valmiit elokuvat, joita ei voitu siirtää kohdekansioon
+275	Lue elokuva taltiolta ”%@”
+276	Jatka
+277	Jatka-painike yrittää vaihetta uudelleen.
+278	Siirrä kohdekansioon
+279	Klikkaa elokuvaa: ongelmatilanteessa näytetään ilmoitus, muuten loki Finderissa
+280	Siirtämättömät elokuvat
+281	Ei enää mitään – välitulokset poistettiin, koska toinen elokuva tarvitsi tilan.
+282	Ei enää mitään – väliaikaiset tiedostot poistuivat, kun appi käynnistettiin uudelleen.
+283	Ei mitään – elokuva on aloitettava alusta.
+284	Ei vielä mitään – Jatka-painike lukee elokuvan uudelleen.
+285	OK
+286	Vapauta tilaa Macista ja klikkaa sitten Jatka.
+287	Vapauta tilaa Macista ja klikkaa sitten Aloita alusta.
+288	Näytä loki
+289	Lähde ei vastaa
+290	Lähde ei tavoitettavissa
+291	Klikkaa Jatka, kun ”%@” vastaa taas.
+292	Klikkaa Jatka, kun ”%@” on taas tavoitettavissa.
+293	Klikkaa Aloita alusta, kun ”%@” on taas tavoitettavissa.
+294	Tekniset tiedot
+295	Odottamaton virhe
+296	Odottamaton virhe vaiheessa ”%@”
+297	Aloita alusta
+298	Aloita alusta.
+299	Syy
+300	Mitä tehdä
+301	Työkalu puuttuu
+302	Kohdetiedosto on jo olemassa
+303	Kohdekansio ei vastaa
+304	Kohdekansio sijainnissa ”%@” on kirjoitussuojattu
+305	Kohdekansio ei sovellu
+306	Kohdekansio täynnä
+307	Muuta kohdekansiota…
+308	Kohdekansio ”%@” ei ole tavoitettavissa
+309	Liian vähän tilaa Macissa
+310	Analyysi
+311	Dolby Visionin luonti
+312	Lukeminen
+313	Lisäys
+314	Koodaus
+315	Tarkistus
+316	Tietojen tallennus
+317	Nopeusmittaus
+318	Siirto
+319	Kokoaminen
+320	siirretään %@
+321	”%@” lakkasi vastaamasta vaiheessa ”%@”.
+322	”%@” on FAT32-muotoinen: yli 4 Gt:n tiedostot eivät mahdu sinne
+323	”%@” on alustettu FAT32-muotoon, eikä siihen voi tallentaa yli 4 Gt:n tiedostoja.
+324	one=”%@” ei ole tavoitettavissa – %lld elokuva odottaa|other=”%@” ei ole tavoitettavissa – %lld elokuvaa odottaa
+325	”%@” on kirjoitussuojattu.
+326	”%@” ei ollut tavoitettavissa – irrotettu, yhteys katkaistu tai sammutettu.
+327	Pidä molemmat
+328	Korvaa
+329	Kohina: kohta %lld / %lld
+330	Mustat palkit: kohta %lld / %lld
+331	Luetaan raitoja ja muotoa
+332	Luodaan esikatselukuvaa
+333	”%@” on jo kohteessa.
+334	Lähde on epätäydellinen
+335	Kumoa koodaus
+336	Kumoa luettelo
+337	Poistetaanko ”%@” luettelosta? Välitulokset poistetaan.
+338	Kumoa
+339	%@ (muutettu)
+340	%@ – kopio
+341	%@ – enintään %@
+342	4K – kaikki Full HD:tä suuremmat
+343	Yleiset
+344	Appi tunnistaa valmiit elokuvat nimen loppuliitteestä ja ohittaa ne, kun lisäät kokonaisen kansion.
+345	Peru muutokset
+346	Macissa
+347	Tallenna Maciin
+348	Tarkkuus
+349	Koodauksen aikana elokuva tarvitsee tässä kansiossa tilaa enintään kaksi kertaa lähteen koon verran. Sen jälkeen appi poistaa nämä tiedostot.
+350	Esimerkki
+351	Paras + 5.1
+352	Siirrä lopuksi roskakoriin
+353	Tämä ei ole luettavissa oleva elokuvatiedosto
+354	Väliaikaisten tiedostojen levy ei ole enää käytettävissä.
+355	Tiedostonimi
+356	Apilla ei ole käyttöoikeutta tähän tiedostoon tai sen kansioon.
+357	Elokuvassa ei ole ääniraitaa
+358	Homebrew-asennusohjelma suljettiin ennen kuin Homebrew oli asennettu.
+359	Väliaikaisten tiedostojen kansio ei ole tavoitettavissa tai se on kirjoitussuojattu: %@\nLiitä levy tai valitse toinen kansio asetusten kohdasta ”Tallennustila”.
+360	Appi valitsee ääniraidan ylimmällä kielellä, joka elokuvasta löytyy. Tekstityksissä käytetään samoja kieliä.
+361	Tässä Macissa ei ole Applen kohinasuodinta – koodataan ilman kohinanpoistoa.
+362	Tämä kansio ei ole tavoitettavissa.
+363	Kansio on kirjoitussuojattu.
+364	Levy on alustettu FAT32-muotoon. Väliaikaiset tiedostot ovat yli 4 Gt:n kokoisia eivätkä mahdu sinne.
+365	Tämä esiasetus on kiinteä. Monista se, jos haluat muokata sitä.
+366	Monista
+367	Oma voimakkuus
+368	Tallennustila
+369	Poista
+370	Vasta kun kaikki tarkistukset on läpäisty ja valmis elokuva on kohteessa. Mitään ei koskaan poisteta pysyvästi.
+371	Hylkää elokuva
+372	Lisää kieliä asetusten kohdassa ”Yleiset” tai salli siellä oletusääniraita.
+373	Salli käyttö Järjestelmäasetuksissa kohdassa ”Tietosuoja ja suojaus” > ”Tiedostot ja kansiot” ja analysoi uudelleen.
+374	Asennus on käynnissä
+375	Asennettu, mutta ei käynnisty: %@
+376	Jos elokuvassa ei ole mitään niistä
+377	Levy tai kansio väliaikaisille tiedostoille
+378	Liitä levy uudelleen ja aloita alusta.
+379	macOS ei salli tämän tiedoston lukemista
+380	Parempi laatu tarkoittaa suurempia tiedostoja. Dolby Vision onnistuu vain HDR10-elokuvilla.
+381	Siirrä ylös
+382	Nimi
+383	Vain paras
+384	Vain pakotetut
+385	Kansio
+386	Vapauta tilaa levyltä ”%@” ja klikkaa sitten Jatka.
+387	Vapauta tilaa levyltä ”%@” ja klikkaa sitten Aloita alusta.
+388	Esiasetus
+389	Kuva
+390	Esiasetukset
+391	Muokkaa esiasetuksia…
+392	Laatu
+393	Lähde
+394	Lähde on yhä entisellä paikallaan – sitä ei voitu siirtää roskakoriin
+395	Lisää kieli
+396	Kielet
+397	Vakio %@
+398	Käytä oletusääniraitaa
+399	Voimakkuus
+400	Ääni ja tekstitykset
+401	Kaikki omilla kielilläni
+402	Kaikki omilla kielilläni
+403	Ei mitään
+404	Jatka asennusta
+405	Jos lopetat nyt, asennus keskeytetään. Voit aloittaa sen uudelleen, kun avaat apin seuraavan kerran.
+406	Liian vähän tilaa levyllä ”%@”
+407	Loppuliite
+408	Väliaikaiset tiedostot
+409	Väliaikaiset tiedostot tarvitsevat levyn, joka on liitetty suoraan Maciin. Verkkolevyt eivät toimi.
+410	Väliaikaiset tiedostot eivät ole tavoitettavissa
+411	Levyt, joilla ei ole roskakoria, usein verkkolevyt: lähde jää paikalleen.

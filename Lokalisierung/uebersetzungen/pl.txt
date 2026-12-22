@@ -1,0 +1,378 @@
+001	%@, wymuszone (%@)
+002	%@ już tam istnieje
+003	%@ – gotowe
+004	%@ – %@, wszystkie kontrole zaliczone
+005	one=%lld segment|few=%lld segmenty|many=%lld segmentów|other=%lld segmentu
+006	%lld kl./s
+007	one=%lld film|few=%lld filmy|many=%lld filmów|other=%lld filmu
+009	one=%lld kanał|few=%lld kanały|many=%lld kanałów|other=%lld kanału
+010	one=%lld problem|few=%lld problemy|many=%lld problemów|other=%lld problemu
+011	one=%lld dziennik|few=%lld dzienniki|many=%lld dzienników|other=%lld dziennika
+012	one=Usunąć %lld dziennik?|few=Usunąć %lld dzienniki?|many=Usunąć %lld dzienników?|other=Usunąć %lld dziennika?
+013	Gotowe: %lld
+015	W toku: %lld
+018	Przygotowane: %lld
+019	Oczekujące: %lld
+020	Pominięte: %lld
+022	Anuluj
+023	Anuluj i zakończ
+024	Finalizowanie
+025	Wszystkie dzienniki starsze niż 30 dni. Dzienniki filmów w toku pozostają.
+026	Wszystkie narzędzia są zainstalowane.
+027	Uruchom wszystko
+028	Zapamiętaj jako folder domyślny
+029	Analiza
+030	Wył.
+031	Usuń z listy
+032	Auto
+033	Auto: poziom szumu %@ (Full HD) → siła %@
+034	Auto: poziom szumu %@ → siła %@
+035	Auto: mierzone dla każdego filmu – siła %@
+036	Auto: mierzone dla każdego filmu – siła od %@ do %@
+037	Auto: zostanie zmierzone dla każdego filmu
+038	Auto: za mało użytecznych klatek, siła %@
+039	Wykryte pasy: %lld z %lld
+040	Zachowaj
+041	Klatki
+042	Obraz po przycięciu
+043	Wideo nie zaczyna się od 0 – dźwięk i obraz byłyby przesunięte
+044	Plik docelowy już istnieje: %@
+045	To się nie udało
+046	Plik
+047	Czas trwania
+048	Instalator Homebrew nie jest poświadczony przez Apple zgodnie z oczekiwaniami – anulowano
+049	Nie można pobrać instalatora Homebrew
+050	Mac pozostaje aktywny do końca filmu.
+051	Mac pozostaje aktywny do końca filmu. Nie zamykaj pokrywy MacBooka.
+052	Mac pozostaje aktywny do końca listy.
+053	Mac pozostaje aktywny do końca listy. Nie zamykaj pokrywy MacBooka.
+054	Następny film zmierzy to ponownie jeden raz, ok. 2 minuty
+055	Szczegóły
+056	Szczegóły · %@
+057	Pliki tymczasowe zostaną usunięte, a Ty wrócisz do wyboru.
+058	Kontynuuj mimo to
+060	Dolby Vision w profilu 5 (bez bazy HDR10) nie jest obsługiwany
+061	Utwórz Dolby Vision z HDR10+
+062	Utwórz Dolby Vision z pomiaru
+063	Wstaw Dolby Vision
+064	Dodaj Dolby Vision
+065	Wstaw Dolby Vision i HDR10+
+066	Zachowaj dane Dolby Vision i HDR10+
+067	Zachowaj dane Dolby Vision
+068	Jeden film, kilka lub całe foldery – MKV lub MP4 z HEVC lub H.264
+069	Odszumianie
+070	Odszum i koduj
+071	Odszum, koduj i zmierz jasność
+072	Sprawdź wynik
+073	Brakuje narzędzi
+076	Jeśli brakuje samego Homebrew, aplikacja otworzy jego oficjalny instalator. Mac raz poprosi o hasło.
+077	Gotowe
+079	Wczytaj film
+080	Film gotowy
+083	Przeciągnij tutaj filmy
+084	Dodaj filmy…
+085	Wybierz filmy lub foldery (MKV lub MP4 z HEVC lub H.264)
+086	Zapisane
+088	Równoczesne segmenty
+089	Rozmiar
+090	HDR bez przestrzeni barw BT.2020 nie jest obsługiwany
+091	Wstaw HDR10+
+092	Zachowaj dane HDR10+
+093	Homebrew jest zainstalowany.
+095	Wstrzymanie po bieżącym filmie
+096	W folderze Filmy
+097	Pokaż w Finderze
+099	Instalacja niepełna (brakuje jeszcze: %@)
+100	Otwarto instalator: przejdź przez okno instalacji; Mac raz poprosi o hasło.
+101	Instalowanie przez Homebrew: %@…
+102	Teraz
+103	Zainstaluj teraz
+104	Nie znaleziono ścieżki wideo
+105	Nie znaleziono ścieżki dźwiękowej w Twoich językach:\n%@
+106	Kliknij film, aby pokazać jego dziennik w Finderze
+107	Koduj
+108	Anulować kodowanie?
+110	Kodowanie nie powiodło się – szczegóły w dzienniku
+111	Trwa kodowanie
+113	Pobieranie oficjalnego instalatora Homebrew…
+114	Filmy w toku zostaną anulowane, a ich pliki tymczasowe usunięte. Gotowe pozostaną gotowe, reszta czeka na liście.
+115	Lekkie
+116	Lista
+117	Anulować listę?
+119	Lista gotowa
+120	one=Lista gotowa – %lld film z problemem|few=Lista gotowa – %lld filmy z problemem|many=Lista gotowa – %lld filmów z problemem|other=Lista gotowa – %lld filmu z problemem
+121	Lista · %lld z %lld gotowe
+122	Usuń
+123	Średnie
+124	Mono
+125	Wstrzymaj po tym filmie
+126	Równolegle
+127	Zmierz ponownie
+129	Bez odszumiania – tylko kodowanie
+130	Otwórz folder
+131	Miejsce
+132	Problem
+133	Pokaż dziennik w Finderze
+134	Dzienniki
+135	Kontrole
+138	Nie znaleziono źródła: %@
+139	Wybierz źródło…
+141	Przeciągnij, aby zmienić kolejność · upuść na okno kolejne filmy lub foldery
+142	Zamknij
+144	Usuń czarne pasy
+146	Mocne
+147	Stereo
+148	Siła %@
+149	Siła %@ – mniej więcej jak NLMeans Strong
+150	Siła %@ – dla bardzo zaszumionych filmów
+151	Siła %@ – jak NLMeans Light
+152	Szybkość
+153	Szybkość tego Maca
+154	Jednorazowo zmierz szybkość tego Maca
+155	Pomiar szybkości %@
+156	Dźwięk
+157	Wstaw dźwięk
+158	Wstaw dźwięk i rozdziały
+159	Wstaw dźwięk i napisy
+160	Wstaw dźwięk, napisy i rozdziały
+161	Nieznane informacje o kolorze w źródle (%@/%@)
+162	Napisy
+163	Nieobsługiwany format wideo (%@ %@) – tylko HEVC lub H.264 z 8 lub 10 bitami
+165	Koduj dalej
+166	Jeśli zakończysz teraz, filmy w toku zostaną anulowane, a ich pliki tymczasowe usunięte. Lista zostanie zachowana.
+167	Brak narzędzia: %@
+168	Sprawdzanie narzędzi…
+169	Instalowanie narzędzi
+170	Wybierz
+171	Wideo z przeplotem nie jest obsługiwane
+172	Folder docelowy
+173	Plik już istnieje
+175	Folder docelowy
+176	Folder docelowy dla gotowych filmów
+177	Folder docelowy niedostępny
+179	Za mało miejsca na scalanie: wolne %@, potrzeba ok. %@
+180	Za mało miejsca: wolne %@, potrzeba ok. %@
+181	Za mało miejsca: wolne %@, potrzeba ok. %@ (film + %@ rezerwy)
+182	Za mało miejsca: wolne mniej niż %@ – kodowanie przerwane, zanim dysk się zapełnił
+183	Wstecz
+184	wszystkie zaliczone
+185	pokaż wszystko
+186	wył.
+187	utworzone z HDR10+
+188	z HDR10+ i własnego pomiaru
+189	utworzone z pomiaru
+190	usuń z listy
+191	z własnego pomiaru
+192	pozostaje wybrany, dopóki nie wybierzesz innego
+193	ok. %@
+195	wczytywanie %@
+196	wstawianie
+197	wykryto: %@ → %@
+198	brak
+199	gotowe ok. %@ · zostało ok. %@
+200	zmierzono %@
+201	łącznie · gotowe ok. %@
+204	nie wykryto pasów
+205	brak
+206	kodowanie %@
+208	z lewej %lld px
+209	Wymagany macOS 26 lub nowszy – filtr szumów Apple jest dostępny dopiero od macOS 26.
+210	możliwe: %lld z %lld (HDR10 bez Dolby Vision)
+211	wstrzymano po tym filmie
+212	obok źródła
+213	niemożliwe: w źródle brakuje wartości masteringu
+214	jeszcze nie zmierzono
+215	pokaż tylko problemy
+216	pokaż tylko gotowe
+217	pokaż tylko trwające
+218	pokaż tylko przygotowane
+219	pokaż tylko oczekujące
+220	u góry %lld px
+221	lub
+222	bez odszumiania
+223	sprawdzanie
+224	z prawej %lld px
+225	nieznany
+226	u dołu %lld px
+227	Obraz
+228	Tekst
+229	pozostało
+230	upłynęło
+231	przygotowany
+232	zainstalowane
+234	RefineOwl potrzebuje tych programów. Dopóki czegoś brakuje, nie można wybrać źródła.
+235	one=RefineOwl · %lld film|few=RefineOwl · %lld filmy|many=RefineOwl · %lld filmów|other=RefineOwl · %lld filmu
+236	czeka
+237	czeka na finalizację
+238	czeka na analizę
+239	wczytywanie
+240	scalanie
+241	Usuń starsze niż 30 dni…
+242	Zmień…
+243	przejęte
+244	pominięto: %@
+246	Ścieżka %lld: %@
+247	brak
+248	brak
+249	brak
+250	one=%lld bit|few=%lld bity|many=%lld bitów|other=%lld bitu
+251	%lld px
+252	Program %@ przerwał działanie na etapie „%@”
+253	one=%lld film zostanie pominięty – %@|few=%lld filmy zostaną pominięte – %@|many=%lld filmów zostanie pominiętych – %@|other=%lld filmu zostanie pominięte – %@
+254	one=Nie udało się usunąć %lld dziennika: %@|few=Nie udało się usunąć %lld dzienników: %@|many=Nie udało się usunąć %lld dzienników: %@|other=Nie udało się usunąć %lld dziennika: %@
+255	Zwolnij miejsce na woluminie docelowym lub wybierz inny folder docelowy, a potem kliknij we Wznów.
+256	Na woluminie „%@” nie ma wystarczająco dużo miejsca na film.
+257	Wynik byłby wadliwy, dlatego nie zostanie użyty.
+258	Problem został rozwiązany.
+259	Program %@ zakończył działanie z błędem. Jego ostatnie komunikaty znajdziesz w sekcji „Szczegóły techniczne”.
+260	Zakodowane wideo nadal istnieje. Przycisk Wznów kontynuuje od etapu „%@”.
+261	Wczytany film nadal istnieje. Przycisk Wznów kontynuuje od etapu „%@”.
+262	Gotowy film, wszystkie kontrole zaliczone. Znajduje się w folderze „RefineOwl” wewnątrz folderu Filmy.
+263	Uruchom aplikację ponownie – wtedy zaproponuje instalację.
+265	Kontrola wykryła niezgodność
+266	Nie udało się usunąć zapamiętanego pomiaru: %@
+267	RefineOwl nie może przetworzyć tego źródła.
+268	Jeden z programów zwrócił coś nieoczekiwanego. Szczegóły znajdziesz w sekcji „Szczegóły techniczne”.
+269	Wybierz inny folder docelowy, a potem kliknij we Wznów.
+270	Wybierz inny folder docelowy, a potem kliknij w Zacznij od nowa.
+271	Zachowano
+272	Analizuj ponownie
+273	Kliknij w Analizuj ponownie.
+274	Gotowe filmy, których nie udało się przenieść do folderu docelowego
+275	Wczytaj film z woluminu „%@”
+276	Wznów
+277	Aby powtórzyć ten etap, kliknij we Wznów.
+278	Przenieś do folderu docelowego
+279	Kliknij film: przy problemie zobaczysz komunikat, w innym przypadku jego dziennik w Finderze
+280	Nieprzeniesione filmy
+281	Już nic – wyniki pośrednie zostały usunięte, bo inny film potrzebował miejsca.
+282	Już nic – po ponownym uruchomieniu aplikacji pliki tymczasowe zniknęły.
+283	Nic – przetwarzanie filmu trzeba zacząć od nowa.
+284	Jeszcze nic – przycisk Wznów ponownie wczyta film.
+285	OK
+286	Zwolnij miejsce na Macu, a potem kliknij we Wznów.
+287	Zwolnij miejsce na Macu, a potem kliknij w Zacznij od nowa.
+288	Pokaż dziennik
+289	Źródło nie odpowiada
+290	Źródło niedostępne
+291	Gdy wolumin „%@” znów zacznie odpowiadać, kliknij we Wznów.
+292	Gdy wolumin „%@” znów będzie dostępny, kliknij we Wznów.
+293	Gdy wolumin „%@” znów będzie dostępny, kliknij w Zacznij od nowa.
+294	Szczegóły techniczne
+295	Nieoczekiwany błąd
+296	Nieoczekiwany błąd na etapie „%@”
+297	Zacznij od nowa
+298	Kliknij w Zacznij od nowa.
+299	Dlaczego
+300	Co zrobić
+301	Brak narzędzia
+302	Plik docelowy już istnieje
+303	Folder docelowy nie odpowiada
+304	Folder docelowy na woluminie „%@” jest chroniony przed zapisem
+305	Nieodpowiedni folder docelowy
+306	Brak miejsca w folderze docelowym
+307	Zmień folder docelowy…
+308	Folder docelowy „%@” jest niedostępny
+309	Za mało miejsca na Macu
+310	Analiza
+311	Tworzenie Dolby Vision
+312	Wczytywanie
+313	Wstawianie
+314	Kodowanie
+315	Sprawdzanie
+316	Zachowywanie danych
+317	Pomiar szybkości
+318	Przenoszenie
+319	Scalanie
+320	przenoszenie %@
+321	Wolumin „%@” przestał odpowiadać na etapie „%@”.
+322	Wolumin „%@” ma system plików FAT32: pliki powyżej 4 GB się na nim nie zmieszczą
+323	Wolumin „%@” jest sformatowany w systemie FAT32 i nie może przechowywać plików większych niż 4 GB.
+324	one=Wolumin „%@” jest niedostępny – %lld film czeka|few=Wolumin „%@” jest niedostępny – %lld filmy czekają|many=Wolumin „%@” jest niedostępny – %lld filmów czeka|other=Wolumin „%@” jest niedostępny – %lld filmu czeka
+325	Wolumin „%@” jest chroniony przed zapisem.
+326	Wolumin „%@” był niedostępny – wypięty, rozłączony lub wyłączony.
+327	Pozostaw obie
+328	Zastąp
+329	Szum: miejsce %lld z %lld
+330	Czarne pasy: miejsce %lld z %lld
+331	Wczytywanie ścieżek i formatu
+332	Tworzenie obrazu podglądu
+333	Plik „%@” już istnieje w folderze docelowym.
+334	Źródło jest niekompletne
+335	Anuluj kodowanie
+336	Anuluj listę
+337	Usunąć „%@” z listy? Wyniki pośrednie zostaną usunięte.
+338	Anuluj
+339	%@ (zmienione)
+340	%@ – kopia
+341	%@ – do %@
+342	4K – wszystko powyżej Full HD
+343	Ogólne
+344	Aplikacja rozpoznaje gotowe filmy po przyrostku i pomija je, gdy dodajesz cały folder.
+345	Cofnij zmiany
+346	na Macu
+347	Zapisuj na Macu
+348	Rozdzielczość
+349	Podczas kodowania film potrzebuje tu nawet dwa razy tyle miejsca co źródło. Potem aplikacja usuwa te pliki.
+350	Przykład
+351	Najlepsza + 5.1
+352	Potem przenieś do Kosza
+353	Nie można odczytać tego pliku jako filmu
+354	Dysk z plikami tymczasowymi nie jest już dostępny.
+355	Nazwa pliku
+356	Aplikacja nie ma uprawnień do tego pliku lub jego folderu.
+357	Film nie ma ścieżki dźwiękowej
+358	Instalator Homebrew został zamknięty, zanim Homebrew został zainstalowany.
+359	Folder plików tymczasowych jest niedostępny lub chroniony przed zapisem: %@\nPodłącz dysk lub wybierz inny folder w ustawieniach w sekcji „Pamięć masowa”.
+360	Aplikacja używa dźwięku w pierwszym języku z listy dostępnym w filmie. Napisy są wybierane według tych samych języków.
+361	Ten Mac nie ma filtra szumów Apple – kodowanie odbywa się bez odszumiania.
+362	Ten folder jest niedostępny.
+363	Ten folder jest chroniony przed zapisem.
+364	Ten dysk ma format FAT32. Pliki tymczasowe są większe niż 4 GB i się tam nie mieszczą.
+365	Te ustawienia wstępne są wbudowane. Powiel je, aby je dostosować.
+366	Powiel
+367	Własna siła
+368	Pamięć masowa
+369	Usuń
+370	Dopiero gdy wszystkie kontrole są zaliczone, a gotowy film jest w miejscu docelowym. Nic nigdy nie jest usuwane trwale.
+371	Odrzuć film
+372	Dodaj języki w ustawieniach w sekcji „Ogólne” lub zezwól tam na domyślną ścieżkę dźwiękową.
+373	Zezwól na dostęp w Ustawieniach systemowych w sekcji „Prywatność i ochrona” > „Pliki i foldery”, a potem kliknij w Analizuj ponownie.
+374	Trwa instalacja
+375	Zainstalowano, ale się nie uruchamia: %@
+376	Jeśli film nie ma żadnego z nich
+377	Dysk lub folder na pliki tymczasowe
+378	Podłącz dysk ponownie, a potem kliknij w Zacznij od nowa.
+379	macOS nie zezwala na odczyt tego pliku
+380	Wyższa jakość to większe pliki. Dolby Vision jest możliwe tylko w filmach z HDR10.
+381	Przesuń w górę
+382	Nazwa
+383	Tylko najlepsza
+384	Tylko wymuszone
+385	Folder
+386	Zwolnij miejsce na dysku „%@”, a potem kliknij we Wznów.
+387	Zwolnij miejsce na dysku „%@”, a potem kliknij w Zacznij od nowa.
+388	Ustawienia wstępne
+389	Obraz
+390	Ustawienia wstępne
+391	Edytuj ustawienia wstępne…
+392	Jakość
+393	Źródło
+394	Źródło jest nadal na swoim miejscu – nie udało się przenieść go do Kosza
+395	Dodaj język
+396	Języki
+397	Standard %@
+398	Użyj domyślnej ścieżki dźwiękowej
+399	Siła
+400	Dźwięk i napisy
+401	Wszystkie w moich językach
+402	Wszystkie w moich językach
+403	Brak
+404	Kontynuuj instalację
+405	Jeśli zakończysz teraz, instalacja zostanie anulowana. Możesz zacząć ją od nowa przy następnym uruchomieniu.
+406	Za mało miejsca na dysku „%@”
+407	Przyrostek
+408	Pliki tymczasowe
+409	Pliki tymczasowe wymagają dysku podłączonego bezpośrednio do Maca. Dyski sieciowe się nie nadają.
+410	Pliki tymczasowe są niedostępne
+411	Dyski bez Kosza, często sieciowe: źródło pozostaje na swoim miejscu.
