@@ -8,6 +8,9 @@
 
 [English description](README.md)
 
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?logo=ko-fi)](https://ko-fi.com/krobipd)
+[![PayPal](https://img.shields.io/badge/Donate-PayPal-blue.svg)](https://paypal.me/krobipd)
+
 </div>
 
 ---
@@ -58,7 +61,7 @@ Auf einem M4 läuft ein 4K-Film mit Entrauschen mit etwa 43 Bildern pro Sekunde,
    Apple-Entwicklerkonto signiert ist. Auf **Fertig** klicken.
 3. **Systemeinstellungen > Datenschutz & Sicherheit** öffnen, nach unten scrollen und **Dennoch öffnen** klicken.
 
-Das ist einmal je Fassung nötig. Wer mag, baut die App selbst (siehe unten).
+Das ist nur beim ersten Mal nötig, Updates installiert die App danach selbst. Wer mag, baut sie selbst (siehe unten).
 
 ## Presets und Einstellungen
 
@@ -71,8 +74,16 @@ passiert (nichts oder Papierkorb) und der Ordner für Zwischendateien.
 
 ## Datenschutz
 
-Kein Konto, keine Statistik, keine Suche nach Updates. Ins Internet geht die App nur, um fehlende Werkzeuge zu
-installieren, und nur auf Knopfdruck.
+Kein Konto, keine Statistik. Ins Internet geht die App für drei Dinge, alle bei GitHub oder Homebrew:
+
+- **Updates:** Einmal am Tag sucht sie nach einer neuen Fassung, lädt sie im Hintergrund und installiert sie beim Beenden.
+  Nie, während sie kodiert. In den Einstellungen lässt sich das abschalten.
+- **Tempo-Liste:** Beim Start liest sie [`chips.json`](chips.json). Darin steht je Chip, wie viele Abschnitte er am besten
+  gleichzeitig kodiert. Einen Chip, der noch fehlt, misst die App einmal selbst (etwa 2 Minuten) und fragt danach, ob du das
+  Ergebnis teilen willst. Dann öffnet sich ein ausgefülltes GitHub-Issue. Gesendet wird erst, wenn du es abschickst.
+- **Fehlende Werkzeuge:** nur auf Knopfdruck.
+
+Ohne Netz arbeitet die App genauso. Sie nimmt dann die zuletzt geladene Liste oder misst selbst.
 
 ## Selbst bauen
 
@@ -83,6 +94,13 @@ Nötig ist Xcode mit dem SDK von macOS 26.
 tests/model.sh             # Presets, Sprachen, Dateinamen (Sekunden)
 tests/edge-cases.sh        # ungewöhnliche Quellen, mit ffmpeg erzeugt (einige Minuten)
 ```
+
+## Entwicklung unterstützen
+
+RefineOwl ist kostenlos und quelloffen. Wenn dir die App hilft, freue ich mich über einen Kaffee:
+
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?style=for-the-badge&logo=ko-fi)](https://ko-fi.com/krobipd)
+[![PayPal](https://img.shields.io/badge/Donate-PayPal-blue.svg?style=for-the-badge)](https://paypal.me/krobipd)
 
 ## Lizenz
 

@@ -376,3 +376,19 @@
 409	Midlertidige filer kræver et drev, der er sluttet direkte til Mac'en. Netværksdrev kan ikke bruges.
 410	Midlertidige filer kan ikke nås
 411	Drev uden papirkurv, ofte netværksdrev: Kilden bliver liggende.
+412	“%@” er allerede kodet, men endnu ikke samlet. Hvis du afslutter nu, skal appen kode den igen. Listen gemmes.
+413	Del på GitHub…
+414	kendt værdi for %@
+415	Din Mac har en ny chip
+416	Appen søger efter opdateringer på GitHub én gang om dagen, men aldrig mens den koder. Installationen sker, når du afslutter.
+417	En film er ikke færdig endnu
+418	Del måling…
+419	Søg efter opdateringer…
+420	Afslut ikke
+421	Del ikke
+422	RefineOwl er gratis. Hvis du vil støtte udviklingen, bliver jeg glad for en kop kaffe.
+423	RefineOwl kender ikke %@ endnu og har målt hastigheden. Hvis du deler værdien, behøver andre Mac-computere med denne chip ikke at måle den.\n\nDer åbnes en udfyldt side på GitHub med chip, macOS-version, billedstørrelse og hastighed. Du skal bruge en GitHub-konto for at sende den, og posten er offentlig.
+424	Støt udviklingen
+425	Opdateringer
+426	Installer opdateringer automatisk
+427	Version %@ installeres, når du afslutter

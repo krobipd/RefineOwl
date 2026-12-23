@@ -11,6 +11,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-000000?logo=apple&logoColor=white)
 ![Apple silicon](https://img.shields.io/badge/Apple%20silicon-only-555555)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?logo=ko-fi)](https://ko-fi.com/krobipd)
+[![PayPal](https://img.shields.io/badge/Donate-PayPal-blue.svg)](https://paypal.me/krobipd)
 
 [Deutsche Beschreibung](README.de.md)
 
@@ -64,7 +66,7 @@ On an M4, a 4K film runs at about 43 frames per second with denoising, Full HD a
    Click **Done**.
 3. Go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
 
-This is needed once per version. If you prefer, build the app yourself (see below).
+This is only needed the first time; after that the app installs updates itself. If you prefer, build it yourself (see below).
 
 ## Presets and settings
 
@@ -81,7 +83,16 @@ Settings also cover your languages, the suffix of the file name, what happens to
 
 ## Privacy
 
-No account, no telemetry, no update check. The app only goes online to install missing tools, and only when you ask it to.
+No account, no telemetry. The app goes online for three things, all of them on GitHub or Homebrew:
+
+- **Updates:** once a day it looks for a new release, loads it in the background and installs it when you quit. Never while
+  it is encoding. You can switch this off in the settings.
+- **Speed list:** at launch it reads [`chips.json`](chips.json), which tells it how many segments each chip encodes best at
+  the same time. A chip that is not listed yet is measured once on your Mac (about 2 minutes). The app then asks whether you want
+  to share the result. That opens a filled-in GitHub issue, and nothing is sent until you submit it.
+- **Missing tools:** installed only when you ask it to.
+
+Without a network connection the app works the same; it then uses the list it loaded last or measures on its own.
 
 ## Building
 
@@ -107,6 +118,13 @@ Code comments and log files are in German.
 
 Found a wording that sounds wrong in your language? Every language is a plain text file in
 `Lokalisierung/uebersetzungen`, one numbered line per text. Corrections are welcome as an issue or pull request.
+
+## Support Development
+
+RefineOwl is free and open source. If you find it useful, consider buying me a coffee:
+
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?style=for-the-badge&logo=ko-fi)](https://ko-fi.com/krobipd)
+[![PayPal](https://img.shields.io/badge/Donate-PayPal-blue.svg?style=for-the-badge)](https://paypal.me/krobipd)
 
 ## License
 

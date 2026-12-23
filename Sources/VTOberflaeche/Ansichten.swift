@@ -32,6 +32,19 @@ public struct Hauptinhalt: View {
         .alert("Das hat nicht geklappt", isPresented: Binding(get: { m.meldung != nil }, set: { if !$0 { m.meldung = nil } })) {
             Button("OK", role: .cancel) { m.meldung = nil }
         } message: { Text(m.meldung ?? "") }
+        .alert("Dein Mac hat einen neuen Chip", isPresented: Binding(get: { m.chipFrage != nil }, set: { if !$0 { m.chipFrage = nil } }), presenting: m.chipFrage) { c in
+            Button("Auf GitHub teilen …") { m.chipMelden(c) }
+            Button("Nicht teilen", role: .cancel) {}
+        } message: { c in ChipFrageText(chip: c.chip) }
+    }
+}
+
+/// Text der Frage "Messwert teilen?"
+public struct ChipFrageText: View {
+    let chip: String
+    public init(chip: String) { self.chip = chip }
+    public var body: some View {
+        Text("RefineOwl kennt den \(chip) noch nicht und hat sein Tempo gemessen. Teilst du den Wert, müssen andere Macs mit diesem Chip nicht mehr messen.\n\nEs öffnet sich eine ausgefüllte Seite auf GitHub mit Chip, macOS-Version, Bildgröße und Tempo. Zum Abschicken brauchst du ein GitHub-Konto, der Eintrag ist öffentlich.")
     }
 }
 
@@ -253,6 +266,9 @@ struct AuswahlAnsicht: View {
             VStack(alignment: .leading, spacing: 12) {
                 if let e = m.gewaehlt, e.stand.istProblem {
                     platzhalter(e)   // Problem: Meldung mit Knoepfen, auch wenn der Film schon analysiert war
+                } else if let e = m.gewaehlt, e.stand == .fertig {
+                    // bis 1.5.0 stand hier nach einem Neustart der Einlese-Balken mit "wartet auf die Analyse"
+                    FertigKarte(e: e, m: m).frame(width: 560, alignment: .topLeading)
                 } else if let e = m.gewaehlt, let info = e.info {
                     // feste Hoehe aus dem Seitenverhaeltnis: sonst behaelt das Fenster seine Groesse und das Bild schrumpft
                     // (gemessen 08.12.: Fenster blieb 980x552, nachdem die Vorschau erschien)
@@ -645,20 +661,26 @@ struct Kacheln: View {
 }
 
 /// Liste (auch 30 Eintraege: wie viel ist gemacht, wie viel kommt noch)
-struct ListenStatus: View {
+public struct ListenStatus: View {
     @Bindable var m: AppModell
     @AppStorage("detailsOffenListe") var detailsOffen = false
     @State var gewaehltID: UUID?
-    var body: some View {
+    public init(m: AppModell, gewaehltID: UUID? = nil) { self.m = m; _gewaehltID = State(initialValue: gewaehltID) }
+    public var body: some View {
         let fertig = m.anzahl(.fertig)
-        let det = m.liste.first { $0.id == gewaehltID && $0.lauf.schritt != nil } ?? m.aktuell
+        let gewaehlt = m.liste.first { $0.id == gewaehltID }
+        let det = gewaehlt.flatMap { $0.lauf.schritt != nil ? $0 : nil } ?? m.aktuell
+        // vor dem letzten Neustart fertig geworden: keine Schritte mehr bekannt, nur das Ergebnis
+        let fertigOhneSchritte = gewaehlt.flatMap { $0.stand == .fertig && $0.lauf.schritt == nil ? $0 : nil }
         VStack(alignment: .leading, spacing: 12) {
             Text("Liste · \(fertig) von \(m.liste.count) fertig").font(.headline)
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 Text(prozent(m.listeAnteil)).font(.system(size: 48, weight: .bold)).monospacedDigit()
-                Text("fertig gegen \(Text(m.listeFertigUm, format: .dateTime.hour().minute()).bold().foregroundStyle(.primary)) Uhr · noch ca. \(dauerText(m.listeRest))")
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                if !m.ruhtAngehalten {   // angehalten: keine Uhrzeit, sie wuerde mit jeder Minute falsch
+                    Text("fertig gegen \(Text(m.listeFertigUm, format: .dateTime.hour().minute()).bold().foregroundStyle(.primary)) Uhr · noch ca. \(dauerText(m.listeRest))")
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             ProgressView(value: m.listeAnteil).controlSize(.large)
             Fluss(abstand: 6) {
@@ -691,7 +713,9 @@ struct ListenStatus: View {
                     }
                 }
             }
-            if let d = det {
+            if let f = fertigOhneSchritte {
+                FertigKarte(e: f, m: m)
+            } else if let d = det {
                 DisclosureGroup(isExpanded: $detailsOffen) {
                     VStack(alignment: .leading, spacing: 10) {
                         Schrittliste(l: d.lauf)
@@ -709,7 +733,7 @@ struct ListenStatus: View {
             }
             ListenAnsicht(m: m, modus: .status, gewaehlt: $gewaehltID, knapp: detailsOffen)
             HStack(alignment: .center, spacing: 12) {
-                Text(AppModell.wachTextListe).font(.callout).foregroundStyle(.secondary)
+                Text(m.ruhtAngehalten ? "" : AppModell.wachTextListe).font(.callout).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 switch m.stapel {
@@ -936,6 +960,42 @@ let quelleBliebText = String(localized: "Quelle liegt noch am alten Ort – sie 
 
 // --- Fertig / Fehler -------------------------------------------------------------------------------------------------
 
+/// Ergebnis eines fertigen Films: Name, Dauer, Groesse, Pruefungen, Ort
+struct FertigWerte: View {
+    let e: Eintrag
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Fertig", systemImage: "checkmark.circle.fill").font(.title2.bold()).foregroundStyle(.green)
+            Text("\(e.ergebnisZiel?.lastPathComponent ?? "") ist fertig").font(.headline).lineLimit(2).truncationMode(.middle)
+            Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 4) {
+                GridRow { Text("Dauer").foregroundStyle(.secondary); Text(dauerText(e.ergebnisSekunden)) }
+                GridRow { Text("Größe").foregroundStyle(.secondary); Text(ByteCountFormatter.string(fromByteCount: e.ergebnisBytes, countStyle: .decimal)) }
+                GridRow { Text("Prüfungen").foregroundStyle(.secondary); Text("alle bestanden").foregroundStyle(.green).fontWeight(.semibold) }
+                GridRow { Text("Ort").foregroundStyle(.secondary); Text(e.ergebnisZiel?.deletingLastPathComponent().path ?? "").lineLimit(1).truncationMode(.head) }
+            }
+            if e.quelleBlieb { Text(quelleBliebText).font(.callout).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true) }
+        }
+    }
+}
+
+/// Angeklickter fertiger Film in der Liste
+struct FertigKarte: View {
+    let e: Eintrag
+    let m: AppModell
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            FertigWerte(e: e)
+            HStack {
+                if let z = e.ergebnisZiel { Button("Im Finder zeigen") { NSWorkspace.shared.activateFileViewerSelecting([z]) } }
+                if e.protokollPfad != nil { Button("Protokoll im Finder zeigen") { m.protokollZeigen(e) } }
+            }
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.secondary.opacity(0.08)))
+    }
+}
+
 struct FertigAnsicht: View {
     @Bindable var m: AppModell
     var body: some View {
@@ -945,15 +1005,7 @@ struct FertigAnsicht: View {
     var einzeln: some View {
         let e = m.liste.first
         return VStack(alignment: .leading, spacing: 12) {
-            Label("Fertig", systemImage: "checkmark.circle.fill").font(.title2.bold()).foregroundStyle(.green)
-            Text("\(e?.ergebnisZiel?.lastPathComponent ?? "") ist fertig").font(.headline).lineLimit(2).truncationMode(.middle)
-            Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 4) {
-                GridRow { Text("Dauer").foregroundStyle(.secondary); Text(dauerText(e?.ergebnisSekunden ?? 0)) }
-                GridRow { Text("Größe").foregroundStyle(.secondary); Text(ByteCountFormatter.string(fromByteCount: e?.ergebnisBytes ?? 0, countStyle: .decimal)) }
-                GridRow { Text("Prüfungen").foregroundStyle(.secondary); Text("alle bestanden").foregroundStyle(.green).fontWeight(.semibold) }
-                GridRow { Text("Ort").foregroundStyle(.secondary); Text(e?.ergebnisZiel?.deletingLastPathComponent().path ?? "").lineLimit(1).truncationMode(.head) }
-            }
-            if e?.quelleBlieb == true { Text(quelleBliebText).font(.callout).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true) }
+            if let e = e { FertigWerte(e: e) }
             HStack {
                 Spacer()
                 Button("Schließen") { m.schliessen() }.controlSize(.large)

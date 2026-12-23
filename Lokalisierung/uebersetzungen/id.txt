@@ -376,3 +376,19 @@
 409	File sementara memerlukan disk yang terhubung langsung ke Mac. Disk jaringan tidak bisa digunakan.
 410	File sementara tidak terjangkau
 411	Disk tanpa Tong Sampah, sering kali disk jaringan: sumber tetap di tempatnya.
+412	“%@” sudah dienkode, tetapi belum digabungkan. Jika Anda keluar sekarang, app harus mengenkodenya lagi. Daftar tetap tersimpan.
+413	Bagikan di GitHub…
+414	nilai yang diketahui untuk %@
+415	Mac Anda memiliki chip baru
+416	App memeriksa GitHub sekali sehari, tetapi tidak pernah saat mengenkode. Instalasi dilakukan saat Anda keluar.
+417	Satu film belum selesai
+418	Bagikan Pengukuran…
+419	Periksa Pembaruan…
+420	Jangan Keluar
+421	Jangan Bagikan
+422	RefineOwl gratis. Jika Anda ingin mendukung pengembangannya, saya senang ditraktir kopi.
+423	RefineOwl belum mengenal %@ dan telah mengukur kecepatannya. Jika Anda membagikan nilainya, Mac lain dengan chip ini tidak perlu mengukurnya lagi.\n\nHalaman GitHub yang sudah terisi akan terbuka dengan chip, versi macOS, ukuran gambar, dan kecepatan. Anda memerlukan akun GitHub untuk mengirimkannya, dan entri ini bersifat publik.
+424	Dukung Pengembangan
+425	Pembaruan
+426	Instal pembaruan secara otomatis
+427	Versi %@ akan diinstal saat Anda keluar

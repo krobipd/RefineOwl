@@ -133,7 +133,7 @@ public enum Schritt: Int, Comparable, CaseIterable, Codable, Sendable {
 public enum AnalyseTeil: Sendable { case quelle, balken, rauschen, vorschau }
 
 /// Woher die Abschnittszahl stammt (bis 1.3.2 ein Text, den die Oberflaeche mit "eben gemessen" verglich)
-public enum AbschnittHerkunft: Sendable { case gemessenAm(Date), ebenGemessen, standard }
+public enum AbschnittHerkunft: Equatable, Sendable { case gemessenAm(Date), ebenGemessen, tempoListe, standard }
 
 /// Ereignisse fuer die Oberflaeche. Die Kommandozeile nutzt nur die Protokollzeilen.
 public enum Ereignis {

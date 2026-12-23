@@ -376,3 +376,19 @@
 409	Els arxius temporals necessiten un disc connectat directament al Mac. Els discos de xarxa no funcionen.
 410	Arxius temporals inaccessibles
 411	Discos sense paperera, sovint els de xarxa: l’origen es queda al seu lloc.
+412	“%@” ja està codificada, però encara no assemblada. Si surts ara, l’app l’haurà de tornar a codificar. La llista queda desada.
+413	Comparteix a GitHub…
+414	valor conegut per a %@
+415	El teu Mac té un xip nou
+416	L’app cerca actualitzacions a GitHub un cop al dia, però mai mentre codifica. La instal·lació es fa en sortir.
+417	Una pel·lícula encara no està acabada
+418	Comparteix la mesura…
+419	Cerca actualitzacions…
+420	No surtis
+421	No comparteixis
+422	RefineOwl és gratuïta. Si vols donar suport al desenvolupament, t’agrairé que em convidis a un cafè.
+423	RefineOwl encara no coneix el xip %@ i n’ha mesurat la velocitat. Si comparteixes el valor, els altres Mac amb aquest xip ja no l’hauran de mesurar.\n\nS’obre una pàgina de GitHub ja emplenada amb el xip, la versió del macOS, la mida de la imatge i la velocitat. Per enviar-la cal un compte de GitHub i l’entrada és pública.
+424	Dona suport al desenvolupament
+425	Actualitzacions
+426	Instal·la les actualitzacions automàticament
+427	La versió %@ s’instal·larà en sortir

@@ -376,3 +376,19 @@
 409	Geçici dosyalar için doğrudan Mac’e bağlı bir disk gerekir. Ağ diskleri çalışmaz.
 410	Geçici dosyalara ulaşılamıyor
 411	Çöp Sepeti olmayan diskler, çoğunlukla ağ diskleri: kaynak yerinde kalır.
+412	“%@” kodlandı ama henüz birleştirilmedi. Şimdi çıkarsanız uygulamanın onu yeniden kodlaması gerekir. Liste kayıtlı kalır.
+413	GitHub’da Paylaş…
+414	%@ için bilinen değer
+415	Mac’inizde yeni bir çip var
+416	Uygulama günde bir kez GitHub’da güncelleme arar ama kodlama sırasında asla aramaz. Yükleme, uygulamadan çıkarken yapılır.
+417	Bir film henüz bitmedi
+418	Ölçümü Paylaş…
+419	Güncellemeleri Denetle…
+420	Çıkma
+421	Paylaşma
+422	RefineOwl ücretsizdir. Geliştirilmesini desteklemek isterseniz bir kahve beni mutlu eder.
+423	RefineOwl %@ çipini henüz tanımıyor ve hızını ölçtü. Değeri paylaşırsanız bu çipe sahip diğer Mac’lerin ölçüm yapması gerekmez.\n\nGitHub’da çip, macOS sürümü, görüntü boyutu ve hız bilgileriyle doldurulmuş bir sayfa açılır. Göndermek için GitHub hesabı gerekir ve kayıt herkese açıktır.
+424	Geliştirmeyi Destekle
+425	Güncellemeler
+426	Güncellemeleri otomatik yükle
+427	%@ sürümü, uygulamadan çıkarken yüklenecek

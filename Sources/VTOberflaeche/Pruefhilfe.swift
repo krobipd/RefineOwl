@@ -4,6 +4,8 @@
 //   VT_TEST_FORTSETZEN=1     den ersten fortsetzbaren Film mit Problem fortsetzen (einmal, wie der Knopf)
 //   VT_TEST_BEENDEN=1        App beenden (wie Cmd-Q, Frage mit "Abbrechen und beenden" beantwortet), sobald ein Film kodiert
 //   VT_TEST_BEENDEN=fertig   App beenden, sobald die Liste fertig ist
+//   VT_TEST_BEENDEN=liste    App beenden, sobald die Liste geladen und analysiert ist (nichts laeuft: keine Frage)
+//   VT_TEST_BEENDEN=update   App beenden, sobald ein Update geladen ist (wird beim Beenden eingespielt)
 // Start z. B.: open -n --env VT_TEST_ZUSTAND=/tmp/z.txt --env VT_TEST_AUTOSTART=1 RefineOwl.app
 import Foundation
 import AppKit
@@ -32,6 +34,8 @@ public enum Pruefhilfe {
                     m.fortsetzen(e)
                 }
                 if beendenFertig && !beendet && m.zustand == .fertig { beendet = true; NSApp.terminate(nil) }
+                if Testschalter.wert("BEENDEN") == "liste" && !beendet && m.zustand == .auswahl && !m.liste.contains(where: { $0.stand == .analyse }) { beendet = true; NSApp.terminate(nil) }
+                if Testschalter.wert("BEENDEN") == "update" && !beendet && m.updates.geladen != nil { beendet = true; NSApp.terminate(nil) }
                 if beenden && !beendet && m.liste.contains(where: { $0.stand == .kodieren && $0.lauf.bilder > 0 }) {
                     beendet = true
                     NSApp.terminate(nil)
@@ -50,7 +54,7 @@ public enum Pruefhilfe {
                         t += "  menue \(top.title): " + eintraege.joined(separator: " | ") + "\n"
                     }
                 }
-                t += "  zwischendateien: \(AppModell.tempBasis)\n"
+                t += "  zwischendateien: \(AppModell.tempBasis)\n  updates: automatisch \(m.updates.automatisch), geladen \(m.updates.geladen ?? "-") | tempo \(Tempospeicher.geltend().map { "\($0.abschnitte) \($0.herkunft)" } ?? "-")\n"
                 for e in m.liste {
                     let st = e.stand.problem.map { "problem(\($0.art.rawValue), fortsetzbar \($0.fortsetzbar)): \($0.titel) | Knoepfe \(m.aktionen(e).map { "\($0)" })" } ?? "\(e.stand)"
                     t += "  \(e.name.prefix(30)): \(st) info \(e.info != nil) schritt \(e.lauf.schritt.map { "\($0)" } ?? "-") \(Int(e.lauf.schrittAnteil * 100))% fertig-haken \(e.lauf.fertig)\n"

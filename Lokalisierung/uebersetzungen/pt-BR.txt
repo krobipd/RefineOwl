@@ -376,3 +376,19 @@
 409	Os arquivos temporários precisam de um disco conectado diretamente ao Mac. Discos de rede não funcionam.
 410	Arquivos temporários inacessíveis
 411	Discos sem Lixo, geralmente discos de rede: a origem fica onde está.
+412	“%@” já foi codificado, mas ainda não foi montado. Se você encerrar agora, o app terá que codificá-lo de novo. A lista fica salva.
+413	Compartilhar no GitHub…
+414	valor conhecido para %@
+415	Seu Mac tem um chip novo
+416	O app busca atualizações no GitHub uma vez por dia, mas nunca enquanto codifica. A instalação acontece ao encerrar.
+417	Um filme ainda não está pronto
+418	Compartilhar Medição…
+419	Buscar Atualizações…
+420	Não Encerrar
+421	Não Compartilhar
+422	O RefineOwl é gratuito. Se quiser apoiar o desenvolvimento, um café será muito bem-vindo.
+423	O RefineOwl ainda não conhece o %@ e mediu a velocidade dele. Se você compartilhar o valor, outros Macs com este chip não precisarão mais medir.\n\nUma página do GitHub já preenchida será aberta com o chip, a versão do macOS, o tamanho da imagem e a velocidade. Para enviar, você precisa de uma conta do GitHub, e a entrada é pública.
+424	Apoiar o Desenvolvimento
+425	Atualizações
+426	Instalar atualizações automaticamente
+427	A versão %@ será instalada ao encerrar

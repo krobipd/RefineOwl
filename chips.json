@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "chips": {
+    "Apple M5 Pro": {
+      "sections": 2,
+      "fps": {
+        "1": 48.7,
+        "2": 57.9
+      },
+      "picture": "3840x1600"
+    }
+  }
+}

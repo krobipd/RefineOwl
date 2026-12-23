@@ -376,3 +376,19 @@
 409	Temporary files need a drive that is connected directly to the Mac. Network drives don’t work.
 410	Temporary files not reachable
 411	Drives without a Trash, often network drives: the source stays where it is.
+412	“%@” is already encoded but not assembled yet. If you quit now, the app has to encode it again. The list is saved.
+413	Share on GitHub…
+414	known value for %@
+415	Your Mac has a new chip
+416	The app checks GitHub once a day, but never while it is encoding. Updates are installed when you quit.
+417	One film isn’t finished yet
+418	Share Measurement…
+419	Check for Updates…
+420	Don’t Quit
+421	Don’t Share
+422	RefineOwl is free. If you’d like to support its development, I’d appreciate a coffee.
+423	RefineOwl doesn’t know the %@ yet and has measured its speed. If you share the result, other Macs with this chip no longer need to measure it.\n\nA filled-in page opens on GitHub with the chip, macOS version, picture size and speed. You need a GitHub account to submit it, and the entry is public.
+424	Support Development
+425	Updates
+426	Install updates automatically
+427	Version %@ will be installed when you quit

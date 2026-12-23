@@ -376,3 +376,19 @@
 409	Les fichiers temporaires nécessitent un disque connecté directement au Mac. Les disques réseau ne conviennent pas.
 410	Fichiers temporaires inaccessibles
 411	Disques sans corbeille, souvent des disques réseau : la source reste à sa place.
+412	« %@ » est déjà encodé, mais pas encore assemblé. Si vous quittez maintenant, l’app devra l’encoder à nouveau. La liste est enregistrée.
+413	Partager sur GitHub…
+414	valeur connue pour %@
+415	Votre Mac a une nouvelle puce
+416	L’app consulte GitHub une fois par jour, mais jamais pendant l’encodage. L’installation se fait quand vous quittez l’app.
+417	Un film n’est pas encore terminé
+418	Partager la mesure…
+419	Rechercher les mises à jour…
+420	Ne pas quitter
+421	Ne pas partager
+422	RefineOwl est gratuit. Si vous souhaitez soutenir son développement, un café me ferait plaisir.
+423	RefineOwl ne connaît pas encore la puce %@ et a mesuré sa vitesse. Si vous partagez la valeur, les autres Mac dotés de cette puce n’auront plus à la mesurer.\n\nUne page GitHub déjà remplie s’ouvre avec la puce, la version de macOS, la taille de l’image et la vitesse. Il faut un compte GitHub pour l’envoyer et l’entrée est publique.
+424	Soutenir le développement
+425	Mises à jour
+426	Installer automatiquement les mises à jour
+427	La version %@ sera installée quand vous quitterez l’app

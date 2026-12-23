@@ -376,3 +376,19 @@
 409	Pliki tymczasowe wymagają dysku podłączonego bezpośrednio do Maca. Dyski sieciowe się nie nadają.
 410	Pliki tymczasowe są niedostępne
 411	Dyski bez Kosza, często sieciowe: źródło pozostaje na swoim miejscu.
+412	Film „%@” jest już zakodowany, ale jeszcze niescalony. Jeśli zakończysz teraz, aplikacja będzie musiała zakodować go ponownie. Lista zostanie zachowana.
+413	Udostępnij na GitHubie…
+414	znana wartość dla %@
+415	Twój Mac ma nowy czip
+416	Aplikacja raz dziennie szuka uaktualnień na GitHubie, ale nigdy podczas kodowania. Instalacja następuje przy zakończeniu aplikacji.
+417	Jeden film nie jest jeszcze gotowy
+418	Udostępnij pomiar…
+419	Sprawdź uaktualnienia…
+420	Nie kończ
+421	Nie udostępniaj
+422	RefineOwl jest bezpłatny. Jeśli chcesz wesprzeć jego rozwój, ucieszy mnie kawa.
+423	RefineOwl nie zna jeszcze czipa %@ i zmierzył jego szybkość. Jeśli udostępnisz wynik, inne Maki z tym czipem nie będą już musiały wykonywać pomiaru.\n\nNa GitHubie otworzy się wypełniona strona z czipem, wersją macOS, rozmiarem obrazu i szybkością. Do wysłania potrzebne jest konto na GitHubie, a wpis jest publiczny.
+424	Wesprzyj rozwój
+425	Uaktualnienia
+426	Instaluj uaktualnienia automatycznie
+427	Wersja %@ zostanie zainstalowana przy zakończeniu aplikacji

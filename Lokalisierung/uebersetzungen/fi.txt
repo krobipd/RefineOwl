@@ -376,3 +376,19 @@
 409	Väliaikaiset tiedostot tarvitsevat levyn, joka on liitetty suoraan Maciin. Verkkolevyt eivät toimi.
 410	Väliaikaiset tiedostot eivät ole tavoitettavissa
 411	Levyt, joilla ei ole roskakoria, usein verkkolevyt: lähde jää paikalleen.
+412	”%@” on jo koodattu, mutta sitä ei ole vielä koottu. Jos lopetat nyt, apin on koodattava se uudelleen. Luettelo tallennetaan.
+413	Jaa GitHubissa…
+414	tunnettu arvo sirulle %@
+415	Macissasi on uusi siru
+416	Appi hakee päivityksiä GitHubista kerran päivässä, mutta ei koskaan koodauksen aikana. Asennus tehdään, kun lopetat apin.
+417	Yksi elokuva ei ole vielä valmis
+418	Jaa mittaustulos…
+419	Etsi päivityksiä…
+420	Älä lopeta
+421	Älä jaa
+422	RefineOwl on ilmainen. Jos haluat tukea kehitystyötä, ilahdun kahvikupillisesta.
+423	RefineOwl ei vielä tunne sirua %@ ja on mitannut sen nopeuden. Jos jaat arvon, muiden tällä sirulla varustettujen Macien ei enää tarvitse mitata sitä.\n\nGitHubissa avautuu valmiiksi täytetty sivu, jossa ovat siru, macOS-versio, kuvakoko ja nopeus. Lähettämiseen tarvitaan GitHub-tili, ja merkintä on julkinen.
+424	Tue kehitystyötä
+425	Päivitykset
+426	Asenna päivitykset automaattisesti
+427	Versio %@ asennetaan, kun lopetat apin

@@ -376,3 +376,19 @@
 409	I file temporanei richiedono un disco collegato direttamente al Mac. I dischi di rete non vanno bene.
 410	File temporanei non raggiungibili
 411	Dischi senza Cestino, spesso quelli di rete: l’origine resta al suo posto.
+412	“%@” è già codificato, ma non ancora assemblato. Se esci ora, l’app dovrà codificarlo di nuovo. L’elenco viene salvato.
+413	Condividi su GitHub…
+414	valore noto per %@
+415	Il tuo Mac ha un nuovo chip
+416	L’app controlla GitHub una volta al giorno, ma mai durante la codifica. L’installazione avviene all’uscita.
+417	Un film non è ancora completato
+418	Condividi misurazione…
+419	Verifica aggiornamenti…
+420	Non uscire
+421	Non condividere
+422	RefineOwl è gratuito. Se vuoi sostenerne lo sviluppo, un caffè mi farebbe piacere.
+423	RefineOwl non conosce ancora il chip %@ e ne ha misurato la velocità. Se condividi il valore, gli altri Mac con questo chip non dovranno più misurarla.\n\nSi apre una pagina GitHub già compilata con chip, versione di macOS, dimensioni dell’immagine e velocità. Per inviarla serve un account GitHub e la voce è pubblica.
+424	Sostieni lo sviluppo
+425	Aggiornamenti
+426	Installa automaticamente gli aggiornamenti
+427	La versione %@ verrà installata all’uscita

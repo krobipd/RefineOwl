@@ -37,8 +37,8 @@ while let a = it.next() {
     case "-h", "--help": print(hilfe); exit(0)
     case "--ablage":   // Pruefung P1 (1.4.0): Ablageorte, wie macOS sie liefert
         print("daten \(Ablage.daten.path)\nprotokolle \(Ablage.protokolle.path)\nnicht-verschoben \(Platz.nichtVerschoben)\nzwischen \(Platz.wurzel)")
-        let t = Tempospeicher.lesen(), e = Erfahrungsspeicher.lesen()
-        print("tempo \(t.map { "\($0.abschnitte) Abschnitte, \(Tempospeicher.datumText($0.datum))" } ?? "keins")")
+        let t = Tempospeicher.geltend(), e = Erfahrungsspeicher.lesen()
+        print("tempo \(t.map { "\($0.abschnitte) Abschnitte, \($0.herkunft)" } ?? "keins")")
         print("erfahrung durchsatz \(e.durchsatz.count), einlesen \(e.einlesen.count), schreiben \(e.schreiben.count), nacharbeit \(e.nacharbeit.map { String(format: "%.1f", $0) } ?? "-")"); exit(0)
     default:
         if a.hasPrefix("--") || quelle != nil { FileHandle.standardError.write((hilfe + "\n").data(using: .utf8)!); exit(2) }
@@ -46,8 +46,8 @@ while let a = it.next() {
     }
 }
 guard let q = quelle, stufen <= 1 else { FileHandle.standardError.write((hilfe + "\n").data(using: .utf8)!); exit(2) }
-// ohne --segmente: die von der App gemessene Abschnittszahl dieses Macs, sonst Standard
-if !CommandLine.arguments.contains("--segmente"), let m = Tempospeicher.lesen() { opt.segmente = m.abschnitte }
+// ohne --segmente: die Abschnittszahl dieses Macs (gemessen oder aus der Tempo-Liste), sonst Standard
+if !CommandLine.arguments.contains("--segmente"), let t = Tempospeicher.geltend() { opt.segmente = t.abschnitte }
 
 let fmt = DateFormatter(); fmt.locale = Locale(identifier: "en_US_POSIX"); fmt.dateFormat = "yyyyMMdd-HHmmss"
 let stamp = fmt.string(from: Date())

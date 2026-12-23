@@ -376,3 +376,19 @@
 409	Začasne datoteke potrebujejo disk, ki je priključen neposredno na Mac. Omrežnih diskov ni mogoče uporabiti.
 410	Začasne datoteke niso dosegljive
 411	Diski brez Koša, pogosto omrežni: vir ostane na svojem mestu.
+412	Film »%@« je že kodiran, vendar še ni sestavljen. Če zdaj zaprete aplikacijo, ga bo morala kodirati znova. Seznam ostane shranjen.
+413	Deli na GitHubu…
+414	znana vrednost za %@
+415	Vaš Mac ima nov čip
+416	Aplikacija enkrat na dan išče posodobitve na GitHubu, vendar nikoli med kodiranjem. Namestitev se izvede ob zaprtju aplikacije.
+417	En film še ni končan
+418	Deli meritev…
+419	Poišči posodobitve…
+420	Ne zapri
+421	Ne deli
+422	RefineOwl je brezplačen. Če želite podpreti razvoj, me bo razveselila kava.
+423	RefineOwl čipa %@ še ne pozna in je izmeril njegovo hitrost. Če vrednost delite, drugim Macom s tem čipom ne bo treba več meriti.\n\nOdpre se izpolnjena stran na GitHubu s čipom, različico macOS, velikostjo slike in hitrostjo. Za oddajo potrebujete račun GitHub, vnos pa je javen.
+424	Podprite razvoj
+425	Posodobitve
+426	Samodejno nameščaj posodobitve
+427	Različica %@ bo nameščena ob zaprtju aplikacije

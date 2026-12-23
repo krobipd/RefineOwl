@@ -12325,6 +12325,226 @@
         }
       }
     },
+    "Auf GitHub teilen …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة على GitHub…"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparteix a GitHub…"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sdílet na GitHubu…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Del på GitHub…"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κοινή χρήση στο GitHub…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share on GitHub…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir en GitHub…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaa GitHubissa…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager sur GitHub…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיתוף ב־GitHub…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub पर शेयर करें…"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podijeli na GitHubu…"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megosztás a GitHubon…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagikan di GitHub…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condividi su GitHub…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub で共有…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub에서 공유…"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kongsi di GitHub…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Del på GitHub…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deel op GitHub…"
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Del på GitHub…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udostępnij na GitHubie…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartilhar no GitHub…"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partilhar no GitHub…"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partajați pe GitHub…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поделиться на GitHub…"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdieľať na GitHube…"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deli na GitHubu…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dela på GitHub…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แชร์บน GitHub…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub’da Paylaş…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поділитися на GitHub…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia sẻ trên GitHub…"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 GitHub 上分享⋯"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 GitHub 上共享…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 GitHub 上分享⋯"
+          }
+        }
+      }
+    },
     "Auf dem Mac speichern": {
       "localizations": {
         "ar": {
@@ -19609,6 +19829,226 @@
         }
       }
     },
+    "Dein Mac hat einen neuen Chip": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتوي الـ Mac لديك على شريحة جديدة"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El teu Mac té un xip nou"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Váš Mac má nový čip"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din Mac har en ny chip"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Mac σας έχει νέο τσιπ"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Mac has a new chip"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu Mac tiene un chip nuevo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macissasi on uusi siru"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre Mac a une nouvelle puce"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ב־Mac שלך יש שבב חדש"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके Mac में नई चिप है"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaš Mac ima novi čip"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Mac új chippel rendelkezik"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac Anda memiliki chip baru"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo Mac ha un nuovo chip"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この Mac には新しいチップが搭載されています"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 Mac에는 새로운 칩이 있습니다"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac anda mempunyai cip baharu"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macen din har en ny chip"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je Mac heeft een nieuwe chip"
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macen din har en ny chip"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój Mac ma nowy czip"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu Mac tem um chip novo"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O seu Mac tem um chip novo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac-ul dvs. are un cip nou"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В вашем Mac новый чип"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Váš Mac má nový čip"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaš Mac ima nov čip"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din Mac har ett nytt chip"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac ของคุณมีชิปรุ่นใหม่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac’inizde yeni bir çip var"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш Mac має новий чип"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máy Mac của bạn có chip mới"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的 Mac 配備了新晶片"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的 Mac 配备了新芯片"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的 Mac 配備了新晶片"
+          }
+        }
+      }
+    },
     "Der App fehlt die Berechtigung für diese Datei oder ihren Ordner.": {
       "localizations": {
         "ar": {
@@ -23345,6 +23785,226 @@
           "stringUnit": {
             "state": "translated",
             "value": "App 會使用影片所含語言中排在最上方的語言的音訊。字幕也依相同的語言選擇。"
+          }
+        }
+      }
+    },
+    "Die App sucht einmal am Tag auf GitHub, aber nie, während sie kodiert. Installiert wird beim Beenden.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبحث التطبيق في GitHub مرة واحدة يوميًا، ولكن ليس أثناء الترميز أبدًا. يتم التثبيت عند الإنهاء."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app cerca actualitzacions a GitHub un cop al dia, però mai mentre codifica. La instal·lació es fa en sortir."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikace jednou denně hledá aktualizace na GitHubu, ale nikdy během kódování. Instalace proběhne při ukončení aplikace."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appen søger efter opdateringer på GitHub én gang om dagen, men aldrig mens den koder. Installationen sker, når du afslutter."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η εφαρμογή ελέγχει το GitHub μία φορά την ημέρα, αλλά ποτέ κατά την κωδικοποίηση. Η εγκατάσταση γίνεται κατά τον τερματισμό."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app checks GitHub once a day, but never while it is encoding. Updates are installed when you quit."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app busca actualizaciones en GitHub una vez al día, pero nunca mientras codifica. La instalación se hace al salir."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appi hakee päivityksiä GitHubista kerran päivässä, mutta ei koskaan koodauksen aikana. Asennus tehdään, kun lopetat apin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app consulte GitHub une fois par jour, mais jamais pendant l’encodage. L’installation se fait quand vous quittez l’app."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היישום מחפש ב־GitHub פעם ביום, אבל אף פעם לא בזמן קידוד. ההתקנה מתבצעת ביציאה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप दिन में एक बार GitHub पर देखता है, लेकिन एन्कोडिंग के दौरान कभी नहीं। ऐप बंद करने पर इंस्टॉलेशन होता है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikacija jednom dnevno traži ažuriranja na GitHubu, ali nikad tijekom kodiranja. Instalacija se izvodi pri zatvaranju."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az app naponta egyszer keres frissítéseket a GitHubon, de kódolás közben soha. A telepítés kilépéskor történik."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App memeriksa GitHub sekali sehari, tetapi tidak pernah saat mengenkode. Instalasi dilakukan saat Anda keluar."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app controlla GitHub una volta al giorno, ma mai durante la codifica. L’installazione avviene all’uscita."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 日 1 回 GitHub を確認しますが、エンコード中は確認しません。インストールは終了時に行われます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱은 하루에 한 번 GitHub를 확인하지만 인코딩 중에는 확인하지 않습니다. 설치는 종료할 때 진행됩니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App menyemak GitHub sekali sehari, tetapi tidak sekali-kali semasa mengekod. Pemasangan dilakukan apabila anda keluar."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appen ser etter oppdateringer på GitHub én gang om dagen, men aldri mens den koder. Installasjonen skjer når du avslutter."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De app zoekt één keer per dag op GitHub naar updates, maar nooit tijdens het coderen. Updates worden geïnstalleerd als je de app stopt."
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appen ser etter oppdateringer på GitHub én gang om dagen, men aldri mens den koder. Installasjonen skjer når du avslutter."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikacja raz dziennie szuka uaktualnień na GitHubie, ale nigdy podczas kodowania. Instalacja następuje przy zakończeniu aplikacji."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O app busca atualizações no GitHub uma vez por dia, mas nunca enquanto codifica. A instalação acontece ao encerrar."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A app procura atualizações no GitHub uma vez por dia, mas nunca enquanto codifica. A instalação é feita ao sair."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicația caută actualizări pe GitHub o dată pe zi, dar niciodată în timpul codării. Instalarea se face la ieșire."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приложение проверяет GitHub раз в день, но никогда не делает этого во время кодирования. Установка выполняется при выходе из приложения."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikácia raz denne hľadá aktualizácie na GitHube, ale nikdy počas kódovania. Inštalácia prebehne pri ukončení aplikácie."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikacija enkrat na dan išče posodobitve na GitHubu, vendar nikoli med kodiranjem. Namestitev se izvede ob zaprtju aplikacije."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appen söker efter uppdateringar på GitHub en gång om dagen, men aldrig medan den kodar. Installationen görs när du avslutar."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปจะตรวจสอบ GitHub วันละครั้ง แต่จะไม่ตรวจสอบระหว่างเข้ารหัส การติดตั้งจะทำเมื่อออกจากแอป"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama günde bir kez GitHub’da güncelleme arar ama kodlama sırasında asla aramaz. Yükleme, uygulamadan çıkarken yapılır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програма перевіряє GitHub раз на день, але ніколи не робить цього під час кодування. Інсталяція відбувається під час виходу."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng kiểm tra GitHub mỗi ngày một lần, nhưng không bao giờ trong khi mã hóa. Việc cài đặt diễn ra khi bạn thoát."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 每天在 GitHub 上檢查一次，但編碼時絕不檢查。更新項目會在結束時安裝。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 每天在 GitHub 上检查一次，但编码时绝不检查。更新会在退出时安装。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 每天在 GitHub 上檢查一次，但編碼時絕不檢查。更新項目會在結束時安裝。"
           }
         }
       }
@@ -27968,6 +28628,226 @@
           "stringUnit": {
             "state": "translated",
             "value": "自訂強度"
+          }
+        }
+      }
+    },
+    "Ein Film ist noch nicht fertig": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هناك فيلم لم يكتمل بعد"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una pel·lícula encara no està acabada"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden film ještě není hotový"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En film er ikke færdig endnu"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μια ταινία δεν έχει ολοκληρωθεί ακόμα"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One film isn’t finished yet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una película aún no está terminada"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yksi elokuva ei ole vielä valmis"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un film n’est pas encore terminé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סרט אחד עדיין לא הושלם"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक फ़िल्म अभी पूरी नहीं हुई है"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedan film još nije gotov"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egy film még nincs kész"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satu film belum selesai"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un film non è ancora completato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだ完成していないムービーがあります"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 완료되지 않은 영화가 있습니다"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satu filem belum selesai"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En film er ikke ferdig ennå"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eén film is nog niet klaar"
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En film er ikke ferdig ennå"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden film nie jest jeszcze gotowy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um filme ainda não está pronto"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um filme ainda não está concluído"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un film nu este încă gata"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Один фильм ещё не готов"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden film ešte nie je hotový"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En film še ni končan"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En film är inte klar än"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มีภาพยนตร์ที่ยังไม่เสร็จ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir film henüz bitmedi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Один фільм ще не готовий"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có một phim chưa hoàn tất"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有一部影片尚未完成"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有一部影片尚未完成"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有一部影片尚未完成"
           }
         }
       }
@@ -44090,6 +44970,226 @@
         }
       }
     },
+    "Messwert teilen …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة القياس…"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparteix la mesura…"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sdílet měření…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Del måling…"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κοινή χρήση μέτρησης…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share Measurement…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir medición…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaa mittaustulos…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager la mesure…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיתוף המדידה…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "माप शेयर करें…"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podijeli mjerenje…"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mérés megosztása…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagikan Pengukuran…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condividi misurazione…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測定値を共有…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "측정값 공유…"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kongsi Hasil Pengukuran…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Del måling…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deel meting…"
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Del måling…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udostępnij pomiar…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartilhar Medição…"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partilhar medição…"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partajați măsurătoarea…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поделиться замером…"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdieľať meranie…"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deli meritev…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dela mätvärde…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แชร์ผลการวัด…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölçümü Paylaş…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поділитися вимірюванням…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia sẻ kết quả đo…"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享測量值⋯"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共享测量值…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享測量值⋯"
+          }
+        }
+      }
+    },
     "Mittel": {
       "localizations": {
         "ar": {
@@ -44526,6 +45626,226 @@
           "stringUnit": {
             "state": "translated",
             "value": "單聲道"
+          }
+        }
+      }
+    },
+    "Nach Updates suchen …": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث عن تحديثات…"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca actualitzacions…"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyhledat aktualizace…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Søg efter opdateringer…"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έλεγχος για ενημερώσεις…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for Updates…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar actualizaciones…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etsi päivityksiä…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher les mises à jour…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיפוש עדכונים…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट की जाँच करें…"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potraži ažuriranja…"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frissítések keresése…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa Pembaruan…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica aggiornamenti…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートを確認…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트 확인…"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semak Kemas Kini…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se etter oppdateringer…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoek naar updates…"
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se etter oppdateringer…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź uaktualnienia…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar Atualizações…"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procurar atualizações…"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Căutați actualizări…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить обновления…"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyhľadať aktualizácie…"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poišči posodobitve…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sök efter uppdateringar…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจหารายการอัปเดต…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncellemeleri Denetle…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірити оновлення…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra bản cập nhật…"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢查更新項目⋯"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查更新…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢查更新項目⋯"
           }
         }
       }
@@ -45626,6 +46946,446 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新測量"
+          }
+        }
+      }
+    },
+    "Nicht beenden": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدم الإنهاء"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No surtis"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neukončovat"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afslut ikke"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Να μη γίνει τερματισμός"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don’t Quit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No salir"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Älä lopeta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne pas quitter"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא לצאת"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बंद न करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nemoj zatvoriti"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nem lépek ki"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jangan Keluar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non uscire"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "終了しない"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "종료 안 함"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jangan Keluar"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke avslutt"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop niet"
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke avslutt"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie kończ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não Encerrar"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não sair"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu ieșiți"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не завершать"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neukončiť"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne zapri"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avsluta inte"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่ออก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkma"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не виходити"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thoát"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不結束"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不退出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不結束"
+          }
+        }
+      }
+    },
+    "Nicht teilen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدم المشاركة"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No comparteixis"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nesdílet"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Del ikke"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Να μη γίνει κοινή χρήση"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don’t Share"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No compartir"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Älä jaa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne pas partager"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא לשתף"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शेयर न करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nemoj dijeliti"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nem osztom meg"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jangan Bagikan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non condividere"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有しない"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공유 안 함"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jangan Kongsi"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke del"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deel niet"
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke del"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udostępniaj"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não Compartilhar"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não partilhar"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu partajați"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не делиться"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nezdieľať"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne deli"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dela inte"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่แชร์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaşma"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не ділитися"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không chia sẻ"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不分享"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不共享"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不分享"
           }
         }
       }
@@ -52892,6 +54652,446 @@
           "stringUnit": {
             "state": "translated",
             "value": "RefineOwl 需要這些程式。只要缺少其中任何一個，就無法選擇來源。"
+          }
+        }
+      }
+    },
+    "RefineOwl ist kostenlos. Wenn du die Entwicklung unterstützen möchtest, freue ich mich über einen Kaffee.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏RefineOwl مجاني. إذا أردت دعم التطوير، فسيسعدني فنجان قهوة."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl és gratuïta. Si vols donar suport al desenvolupament, t’agrairé que em convidis a un cafè."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl je zdarma. Pokud chcete podpořit vývoj, potěší mě káva."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl er gratis. Hvis du vil støtte udviklingen, bliver jeg glad for en kop kaffe."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το RefineOwl είναι δωρεάν. Αν θέλετε να στηρίξετε την ανάπτυξη, θα χαρώ με έναν καφέ."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl is free. If you’d like to support its development, I’d appreciate a coffee."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl es gratis. Si quieres apoyar su desarrollo, te agradeceré que me invites a un café."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl on ilmainen. Jos haluat tukea kehitystyötä, ilahdun kahvikupillisesta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl est gratuit. Si vous souhaitez soutenir son développement, un café me ferait plaisir."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏RefineOwl הוא יישום חינמי. אם ברצונך לתמוך בפיתוח, אשמח לכוס קפה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl मुफ़्त है। अगर आप इसके विकास में मदद करना चाहते हैं, तो एक कॉफ़ी से मुझे ख़ुशी होगी।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl je besplatan. Ako želite podržati razvoj, razveselit će me kava."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A RefineOwl ingyenes. Ha szeretné támogatni a fejlesztést, örülök egy kávénak."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl gratis. Jika Anda ingin mendukung pengembangannya, saya senang ditraktir kopi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl è gratuito. Se vuoi sostenerne lo sviluppo, un caffè mi farebbe piacere."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl は無料です。開発を応援していただける場合は、コーヒー 1 杯分のご支援をいただけるとうれしいです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl은 무료입니다. 개발을 후원하고 싶으시다면 커피 한 잔을 사 주시면 감사하겠습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl adalah percuma. Jika anda ingin menyokong pembangunannya, saya gembira dibelanja secawan kopi."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl er gratis. Hvis du vil støtte utviklingen, blir jeg glad for en kaffe."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl is gratis. Als je de ontwikkeling wilt steunen, ben ik blij met een kop koffie."
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl er gratis. Hvis du vil støtte utviklingen, blir jeg glad for en kaffe."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl jest bezpłatny. Jeśli chcesz wesprzeć jego rozwój, ucieszy mnie kawa."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O RefineOwl é gratuito. Se quiser apoiar o desenvolvimento, um café será muito bem-vindo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O RefineOwl é gratuito. Se quiser apoiar o desenvolvimento, um café é muito bem-vindo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl este gratuit. Dacă doriți să susțineți dezvoltarea, m-aș bucura de o cafea."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приложение RefineOwl бесплатное. Если хотите поддержать разработку, меня порадует чашка кофе."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl je zadarmo. Ak chcete podporiť vývoj, poteší ma káva."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl je brezplačen. Če želite podpreti razvoj, me bo razveselila kava."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl är gratis. Om du vill stödja utvecklingen blir jag glad för en kopp kaffe."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl ใช้ได้ฟรี ถ้าคุณต้องการสนับสนุนการพัฒนา กาแฟสักแก้วจะทำให้ฉันดีใจมาก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl ücretsizdir. Geliştirilmesini desteklemek isterseniz bir kahve beni mutlu eder."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl безплатний. Якщо хочете підтримати розробку, мене порадує кава."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl miễn phí. Nếu bạn muốn ủng hộ việc phát triển, một ly cà phê sẽ làm tôi rất vui."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl 是免費的。如果你願意支持開發，歡迎請我喝杯咖啡。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl 是免费的。如果你愿意支持开发，欢迎请我喝杯咖啡。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl 是免費的。如果你願意支持開發，歡迎請我喝杯咖啡。"
+          }
+        }
+      }
+    },
+    "RefineOwl kennt den %@ noch nicht und hat sein Tempo gemessen. Teilst du den Wert, müssen andere Macs mit diesem Chip nicht mehr messen.\n\nEs öffnet sich eine ausgefüllte Seite auf GitHub mit Chip, macOS-Version, Bildgröße und Tempo. Zum Abschicken brauchst du ein GitHub-Konto, der Eintrag ist öffentlich.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يعرف RefineOwl شريحة %@ بعد، وقد قاس سرعتها. إذا شاركت القيمة، فلن تحتاج أجهزة Mac الأخرى المزودة بهذه الشريحة إلى القياس.\n\nتُفتح صفحة معبأة على GitHub تتضمن الشريحة وإصدار macOS وحجم الصورة والسرعة. تحتاج إلى حساب GitHub لإرسالها، ويكون الإدخال متاحًا للعامة."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl encara no coneix el xip %@ i n’ha mesurat la velocitat. Si comparteixes el valor, els altres Mac amb aquest xip ja no l’hauran de mesurar.\n\nS’obre una pàgina de GitHub ja emplenada amb el xip, la versió del macOS, la mida de la imatge i la velocitat. Per enviar-la cal un compte de GitHub i l’entrada és pública."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl čip %@ ještě nezná a změřil jeho rychlost. Když hodnotu nasdílíte, ostatní Macy s tímto čipem už ji nebudou muset měřit.\n\nOtevře se vyplněná stránka na GitHubu s čipem, verzí macOS, velikostí obrazu a rychlostí. K odeslání potřebujete účet GitHub a záznam je veřejný."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl kender ikke %@ endnu og har målt hastigheden. Hvis du deler værdien, behøver andre Mac-computere med denne chip ikke at måle den.\n\nDer åbnes en udfyldt side på GitHub med chip, macOS-version, billedstørrelse og hastighed. Du skal bruge en GitHub-konto for at sende den, og posten er offentlig."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το RefineOwl δεν γνωρίζει ακόμα το %@ και μέτρησε την ταχύτητά του. Αν μοιραστείτε την τιμή, άλλα Mac με αυτό το τσιπ δεν θα χρειάζεται πια να τη μετρήσουν.\n\nΑνοίγει μια συμπληρωμένη σελίδα στο GitHub με το τσιπ, την έκδοση macOS, το μέγεθος εικόνας και την ταχύτητα. Για την υποβολή χρειάζεστε λογαριασμό GitHub και η καταχώριση είναι δημόσια."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl doesn’t know the %@ yet and has measured its speed. If you share the result, other Macs with this chip no longer need to measure it.\n\nA filled-in page opens on GitHub with the chip, macOS version, picture size and speed. You need a GitHub account to submit it, and the entry is public."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl aún no conoce el %@ y ha medido su velocidad. Si compartes el valor, otros Mac con este chip ya no tendrán que medirla.\n\nSe abrirá una página de GitHub ya rellenada con el chip, la versión de macOS, el tamaño de imagen y la velocidad. Para enviarla necesitas una cuenta de GitHub y la entrada es pública."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl ei vielä tunne sirua %@ ja on mitannut sen nopeuden. Jos jaat arvon, muiden tällä sirulla varustettujen Macien ei enää tarvitse mitata sitä.\n\nGitHubissa avautuu valmiiksi täytetty sivu, jossa ovat siru, macOS-versio, kuvakoko ja nopeus. Lähettämiseen tarvitaan GitHub-tili, ja merkintä on julkinen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl ne connaît pas encore la puce %@ et a mesuré sa vitesse. Si vous partagez la valeur, les autres Mac dotés de cette puce n’auront plus à la mesurer.\n\nUne page GitHub déjà remplie s’ouvre avec la puce, la version de macOS, la taille de l’image et la vitesse. Il faut un compte GitHub pour l’envoyer et l’entrée est publique."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏RefineOwl עדיין לא מכיר את השבב %@ ומדד את המהירות שלו. אם תשתף את הערך, מחשבי Mac אחרים עם השבב הזה לא יצטרכו למדוד.\n\nייפתח דף מלא מראש ב־GitHub עם השבב, גרסת macOS, גודל התמונה והמהירות. כדי לשלוח צריך חשבון GitHub, והרשומה תהיה גלויה לכולם."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl अभी %@ को नहीं जानता और उसने इसकी गति मापी है। अगर आप यह मान शेयर करते हैं, तो इस चिप वाले दूसरे Mac को मापना नहीं पड़ेगा।\n\nGitHub पर एक भरा हुआ पेज खुलता है, जिसमें चिप, macOS संस्करण, चित्र का आकार और गति होती है। भेजने के लिए GitHub खाता चाहिए और प्रविष्टि सार्वजनिक होती है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl još ne poznaje čip %@ i izmjerio je njegovu brzinu. Ako podijelite vrijednost, drugi Macovi s ovim čipom više je neće morati mjeriti.\n\nOtvara se ispunjena stranica na GitHubu s čipom, verzijom macOS-a, veličinom slike i brzinom. Za slanje vam treba GitHub račun, a unos je javan."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A RefineOwl még nem ismeri ezt a chipet: %@, ezért megmérte a sebességét. Ha megosztja az értéket, a többi ilyen chippel rendelkező Macnek már nem kell mérnie.\n\nMegnyílik egy kitöltött GitHub-oldal a chippel, a macOS verziójával, a képmérettel és a sebességgel. A beküldéshez GitHub-fiók kell, és a bejegyzés nyilvános."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl belum mengenal %@ dan telah mengukur kecepatannya. Jika Anda membagikan nilainya, Mac lain dengan chip ini tidak perlu mengukurnya lagi.\n\nHalaman GitHub yang sudah terisi akan terbuka dengan chip, versi macOS, ukuran gambar, dan kecepatan. Anda memerlukan akun GitHub untuk mengirimkannya, dan entri ini bersifat publik."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl non conosce ancora il chip %@ e ne ha misurato la velocità. Se condividi il valore, gli altri Mac con questo chip non dovranno più misurarla.\n\nSi apre una pagina GitHub già compilata con chip, versione di macOS, dimensioni dell’immagine e velocità. Per inviarla serve un account GitHub e la voce è pubblica."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl は %@ をまだ認識していないため、速度を測定しました。測定値を共有すると、同じチップを搭載したほかの Mac では測定が不要になります。\n\nチップ、macOS のバージョン、画像サイズ、速度が入力された GitHub のページが開きます。送信には GitHub アカウントが必要で、内容は公開されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl이 아직 %@ 칩을 알지 못해 속도를 측정했습니다. 값을 공유하면 이 칩을 사용하는 다른 Mac에서는 측정할 필요가 없습니다.\n\n칩, macOS 버전, 영상 크기, 속도가 입력된 GitHub 페이지가 열립니다. 제출하려면 GitHub 계정이 필요하며 내용은 공개됩니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl belum mengenali %@ dan telah mengukur kelajuannya. Jika anda berkongsi nilai ini, Mac lain dengan cip ini tidak perlu mengukurnya lagi.\n\nHalaman GitHub yang telah diisi akan dibuka dengan cip, versi macOS, saiz imej dan kelajuan. Anda memerlukan akaun GitHub untuk menghantarnya, dan entri ini boleh dilihat oleh umum."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl kjenner ikke %@ ennå og har målt hastigheten. Hvis du deler verdien, slipper andre Macer med denne chipen å måle den.\n\nDet åpnes en ferdig utfylt side på GitHub med chip, macOS-versjon, bildestørrelse og hastighet. Du trenger en GitHub-konto for å sende den inn, og oppføringen er offentlig."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl kent de %@ nog niet en heeft de snelheid gemeten. Als je de waarde deelt, hoeven andere Macs met deze chip niet meer te meten.\n\nEr wordt een ingevulde pagina op GitHub geopend met chip, macOS-versie, beeldgrootte en snelheid. Je hebt een GitHub-account nodig om die te versturen en de vermelding is openbaar."
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl kjenner ikke %@ ennå og har målt hastigheten. Hvis du deler verdien, slipper andre Macer med denne chipen å måle den.\n\nDet åpnes en ferdig utfylt side på GitHub med chip, macOS-versjon, bildestørrelse og hastighet. Du trenger en GitHub-konto for å sende den inn, og oppføringen er offentlig."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl nie zna jeszcze czipa %@ i zmierzył jego szybkość. Jeśli udostępnisz wynik, inne Maki z tym czipem nie będą już musiały wykonywać pomiaru.\n\nNa GitHubie otworzy się wypełniona strona z czipem, wersją macOS, rozmiarem obrazu i szybkością. Do wysłania potrzebne jest konto na GitHubie, a wpis jest publiczny."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O RefineOwl ainda não conhece o %@ e mediu a velocidade dele. Se você compartilhar o valor, outros Macs com este chip não precisarão mais medir.\n\nUma página do GitHub já preenchida será aberta com o chip, a versão do macOS, o tamanho da imagem e a velocidade. Para enviar, você precisa de uma conta do GitHub, e a entrada é pública."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O RefineOwl ainda não conhece o %@ e mediu a sua velocidade. Se partilhar o valor, outros Mac com este chip deixam de ter de o medir.\n\nAbre-se uma página do GitHub já preenchida com o chip, a versão do macOS, o tamanho da imagem e a velocidade. Para a enviar, precisa de uma conta GitHub e a entrada é pública."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl nu cunoaște încă %@ și i-a măsurat viteza. Dacă partajați valoarea, alte Mac-uri cu acest cip nu mai trebuie să o măsoare.\n\nSe deschide o pagină GitHub deja completată, cu cipul, versiunea macOS, dimensiunea imaginii și viteza. Pentru trimitere aveți nevoie de un cont GitHub, iar intrarea este publică."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl ещё не знает чип %@ и измерил его скорость. Если поделиться значением, другим Mac с этим чипом не придётся его измерять.\n\nОткроется заполненная страница на GitHub с чипом, версией macOS, размером изображения и скоростью. Для отправки нужна учётная запись GitHub. Отправленные данные будут общедоступны."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl čip %@ ešte nepozná a zmeral jeho rýchlosť. Ak hodnotu zdieľate, ostatné Macy s týmto čipom ju už nebudú musieť merať.\n\nOtvorí sa vyplnená stránka na GitHube s čipom, verziou macOS, veľkosťou obrazu a rýchlosťou. Na odoslanie potrebujete účet GitHub a záznam je verejný."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl čipa %@ še ne pozna in je izmeril njegovo hitrost. Če vrednost delite, drugim Macom s tem čipom ne bo treba več meriti.\n\nOdpre se izpolnjena stran na GitHubu s čipom, različico macOS, velikostjo slike in hitrostjo. Za oddajo potrebujete račun GitHub, vnos pa je javen."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl känner inte till %@ än och har mätt hastigheten. Om du delar värdet behöver andra Mac-datorer med det här chippet inte mäta det.\n\nEn ifylld sida öppnas på GitHub med chip, macOS-version, bildstorlek och hastighet. Du behöver ett GitHub-konto för att skicka in den och posten är offentlig."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl ยังไม่รู้จัก %@ จึงได้วัดความเร็วไว้ ถ้าคุณแชร์ค่านี้ Mac เครื่องอื่นที่ใช้ชิปนี้จะไม่ต้องวัดอีก\n\nหน้า GitHub ที่กรอกไว้แล้วจะเปิดขึ้นพร้อมชิป เวอร์ชั่น macOS ขนาดภาพ และความเร็ว คุณต้องมีบัญชี GitHub เพื่อส่ง และข้อมูลนี้จะเป็นสาธารณะ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl %@ çipini henüz tanımıyor ve hızını ölçtü. Değeri paylaşırsanız bu çipe sahip diğer Mac’lerin ölçüm yapması gerekmez.\n\nGitHub’da çip, macOS sürümü, görüntü boyutu ve hız bilgileriyle doldurulmuş bir sayfa açılır. Göndermek için GitHub hesabı gerekir ve kayıt herkese açıktır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl ще не знає чип %@ і виміряв його швидкість. Якщо поділитися значенням, іншим Mac із цим чипом не доведеться його вимірювати.\n\nВідкриється заповнена сторінка на GitHub із чипом, версією macOS, розміром зображення та швидкістю. Для надсилання потрібен обліковий запис GitHub. Надіслані дані будуть загальнодоступними."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl chưa biết %@ và đã đo tốc độ của chip này. Nếu bạn chia sẻ giá trị, các máy Mac khác có chip này sẽ không cần đo nữa.\n\nMột trang GitHub điền sẵn sẽ mở ra với chip, phiên bản macOS, kích thước hình ảnh và tốc độ. Bạn cần có tài khoản GitHub để gửi và mục này là công khai."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl 還不認識 %@，因此測量了它的速度。如果你分享此數值，配備此晶片的其他 Mac 就不需要再測量。\n\n系統會打開已填妥的 GitHub 頁面，其中包含晶片、macOS 版本、畫面尺寸和速度。提交需要 GitHub 帳號，且此項目是公開的。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl 还不认识 %@，因此测量了它的速度。如果你共享该数值，配备此芯片的其他 Mac 就无需再测量。\n\n系统会打开一个已填好的 GitHub 页面，其中包含芯片、macOS 版本、画面尺寸和速度。提交需要 GitHub 账户，且该条目是公开的。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RefineOwl 還不認識 %@，因此測量了它的速度。如果你分享此數值，配備此晶片的其他 Mac 就不需要再測量。\n\n系統會打開已填妥的 GitHub 頁面，其中包含晶片、macOS 版本、畫面尺寸和速度。提交需要 GitHub 帳號，且此項目是公開的。"
           }
         }
       }
@@ -61106,6 +63306,226 @@
         }
       }
     },
+    "Unterstützen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دعم التطوير"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dona suport al desenvolupament"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podpořit vývoj"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Støt udviklingen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Στήριξη της ανάπτυξης"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support Development"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoyar el desarrollo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tue kehitystyötä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soutenir le développement"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תמיכה בפיתוח"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "विकास में मदद करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podržite razvoj"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fejlesztés támogatása"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dukung Pengembangan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sostieni lo sviluppo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発を支援"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개발 후원"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sokong Pembangunan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Støtt utviklingen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steun de ontwikkeling"
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Støtt utviklingen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wesprzyj rozwój"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoiar o Desenvolvimento"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoiar o desenvolvimento"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Susțineți dezvoltarea"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поддержать разработку"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podporiť vývoj"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podprite razvoj"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stöd utvecklingen"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สนับสนุนการพัฒนา"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geliştirmeyi Destekle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підтримати розробку"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ủng hộ phát triển"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持開發"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持开发"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持開發"
+          }
+        }
+      }
+    },
     "Untertitel": {
       "localizations": {
         "ar": {
@@ -61322,6 +63742,666 @@
           "stringUnit": {
             "state": "translated",
             "value": "字幕"
+          }
+        }
+      }
+    },
+    "Updates": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التحديثات"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualitzacions"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualizace"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opdateringer"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ενημερώσεις"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizaciones"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Päivitykset"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mises à jour"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדכונים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ažuriranja"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frissítések"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pembaruan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiornamenti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデート"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kemas Kini"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oppdateringer"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates"
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oppdateringer"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uaktualnienia"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizações"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizações"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizări"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обновления"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualizácie"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posodobitve"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uppdateringar"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รายการอัปเดต"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncellemeler"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оновлення"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản cập nhật"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新項目"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新項目"
+          }
+        }
+      }
+    },
+    "Updates automatisch installieren": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تثبيت التحديثات تلقائيًا"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instal·la les actualitzacions automàticament"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalovat aktualizace automaticky"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer opdateringer automatisk"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτόματη εγκατάσταση ενημερώσεων"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install updates automatically"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalar actualizaciones automáticamente"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asenna päivitykset automaattisesti"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer automatiquement les mises à jour"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התקנת עדכונים אוטומטית"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट अपने आप इंस्टॉल करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatski instaliraj ažuriranja"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frissítések automatikus telepítése"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instal pembaruan secara otomatis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installa automaticamente gli aggiornamenti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートを自動的にインストール"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동으로 업데이트 설치"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasang kemas kini secara automatik"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer oppdateringer automatisk"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installeer updates automatisch"
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer oppdateringer automatisk"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instaluj uaktualnienia automatycznie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalar atualizações automaticamente"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalar atualizações automaticamente"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalați automat actualizările"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Устанавливать обновления автоматически"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inštalovať aktualizácie automaticky"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samodejno nameščaj posodobitve"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installera uppdateringar automatiskt"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ติดตั้งรายการอัปเดตโดยอัตโนมัติ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncellemeleri otomatik yükle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інсталювати оновлення автоматично"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tự động cài đặt bản cập nhật"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動安裝更新項目"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动安装更新"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動安裝更新項目"
+          }
+        }
+      }
+    },
+    "Version %@ wird beim Beenden installiert": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيتم تثبيت الإصدار %@ عند الإنهاء"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La versió %@ s’instal·larà en sortir"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verze %@ se nainstaluje při ukončení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ installeres, når du afslutter"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η έκδοση %@ θα εγκατασταθεί κατά τον τερματισμό"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ will be installed when you quit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La versión %@ se instalará al salir"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versio %@ asennetaan, kun lopetat apin"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La version %@ sera installée quand vous quitterez l’app"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרסה %@ תותקן ביציאה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप बंद करने पर संस्करण %@ इंस्टॉल होगा"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verzija %@ instalirat će se pri zatvaranju"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A(z) %@ verzió kilépéskor települ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versi %@ akan diinstal saat Anda keluar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La versione %@ verrà installata all’uscita"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン %@ は終了時にインストールされます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "버전 %@은(는) 종료할 때 설치됩니다"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versi %@ akan dipasang apabila anda keluar"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versjon %@ installeres når du avslutter"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versie %@ wordt geïnstalleerd als je de app stopt"
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versjon %@ installeres når du avslutter"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wersja %@ zostanie zainstalowana przy zakończeniu aplikacji"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A versão %@ será instalada ao encerrar"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A versão %@ será instalada ao sair"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versiunea %@ se instalează la ieșire"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Версия %@ будет установлена при выходе из приложения"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verzia %@ sa nainštaluje pri ukončení"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Različica %@ bo nameščena ob zaprtju aplikacije"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ installeras när du avslutar"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เวอร์ชั่น %@ จะติดตั้งเมื่อออกจากแอป"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sürümü, uygulamadan çıkarken yüklenecek"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Версію %@ буде інстальовано під час виходу"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên bản %@ sẽ được cài đặt khi bạn thoát"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %@ 將在結束時安裝"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %@ 将在退出时安装"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %@ 將在結束時安裝"
           }
         }
       }
@@ -72133,6 +75213,226 @@
           "stringUnit": {
             "state": "translated",
             "value": "來自自行測量"
+          }
+        }
+      }
+    },
+    "bekannter Wert für %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قيمة معروفة لـ %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "valor conegut per a %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "známá hodnota pro %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kendt værdi for %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "γνωστή τιμή για %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "known value for %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "valor conocido para %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tunnettu arvo sirulle %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "valeur connue pour %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ערך ידוע עבור %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ के लिए ज्ञात मान"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "poznata vrijednost za %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ismert érték ehhez: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nilai yang diketahui untuk %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "valore noto per %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ の既知の値"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@의 알려진 값"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nilai yang diketahui untuk %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kjent verdi for %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bekende waarde voor %@"
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kjent verdi for %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "znana wartość dla %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "valor conhecido para %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "valor conhecido para %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "valoare cunoscută pentru %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "известное значение для %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "známa hodnota pre %@"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "znana vrednost za %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "känt värde för %@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ค่าที่ทราบสำหรับ %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ için bilinen değer"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "відоме значення для %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "giá trị đã biết cho %@"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的已知數值"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的已知值"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的已知數值"
           }
         }
       }
@@ -88906,6 +92206,226 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "„%@“ ist schon kodiert, aber noch nicht zusammengesetzt. Wenn du jetzt beendest, muss die App ihn noch einmal kodieren. Die Liste bleibt gespeichert.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم ترميز \"%@\" لكن لم يتم تجميعه بعد. إذا أنهيت الآن، فسيتعين على التطبيق ترميزه من جديد. تبقى القائمة محفوظة."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” ja està codificada, però encara no assemblada. Si surts ara, l’app l’haurà de tornar a codificar. La llista queda desada."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Film „%@“ je už zakódovaný, ale ještě není sestavený. Když teď aplikaci ukončíte, bude ho muset zakódovat znovu. Seznam zůstane uložen."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” er allerede kodet, men endnu ikke samlet. Hvis du afslutter nu, skal appen kode den igen. Listen gemmes."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η ταινία «%@» έχει ήδη κωδικοποιηθεί, αλλά δεν έχει συναρμολογηθεί ακόμα. Αν τερματίσετε τώρα, η εφαρμογή θα πρέπει να την κωδικοποιήσει ξανά. Η λίστα αποθηκεύεται."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is already encoded but not assembled yet. If you quit now, the app has to encode it again. The list is saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” ya está codificada, pero aún no ensamblada. Si sales ahora, la app tendrá que volver a codificarla. La lista se guarda."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "”%@” on jo koodattu, mutta sitä ei ole vielä koottu. Jos lopetat nyt, apin on koodattava se uudelleen. Luettelo tallennetaan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » est déjà encodé, mais pas encore assemblé. Si vous quittez maintenant, l’app devra l’encoder à nouveau. La liste est enregistrée."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסרט ״%@״ כבר מקודד, אבל עדיין לא הורכב. אם תצא עכשיו, היישום יצטרך לקודד אותו שוב. הרשימה נשמרת."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” एन्कोड हो चुकी है, लेकिन अभी जोड़ी नहीं गई है। अगर आप अभी बंद करते हैं, तो ऐप को इसे फिर से एन्कोड करना होगा। सूची सहेजी रहती है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Film “%@” već je kodiran, ali još nije sastavljen. Ako sada zatvorite, aplikacija će ga morati ponovno kodirati. Popis ostaje spremljen."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A(z) „%@” már kódolva van, de még nincs összeállítva. Ha most kilép, az appnak újra kell kódolnia. A lista mentve marad."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” sudah dienkode, tetapi belum digabungkan. Jika Anda keluar sekarang, app harus mengenkodenya lagi. Daftar tetap tersimpan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” è già codificato, ma non ancora assemblato. Se esci ora, l’app dovrà codificarlo di nuovo. L’elenco viene salvato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」はエンコード済みですが、まだ結合されていません。今終了すると、もう一度エンコードする必要があります。リストは保存されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”은(는) 인코딩되었지만 아직 합쳐지지 않았습니다. 지금 종료하면 앱이 다시 인코딩해야 합니다. 목록은 저장됩니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” sudah dikodkan, tetapi belum digabungkan. Jika anda keluar sekarang, app perlu mengekodkannya semula. Senarai kekal disimpan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» er allerede kodet, men ikke satt sammen ennå. Hvis du avslutter nå, må appen kode den på nytt. Listen lagres."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘%@’ is al gecodeerd, maar nog niet samengevoegd. Als je nu stopt, moet de app de film opnieuw coderen. De lijst blijft bewaard."
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» er allerede kodet, men ikke satt sammen ennå. Hvis du avslutter nå, må appen kode den på nytt. Listen lagres."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Film „%@” jest już zakodowany, ale jeszcze niescalony. Jeśli zakończysz teraz, aplikacja będzie musiała zakodować go ponownie. Lista zostanie zachowana."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” já foi codificado, mas ainda não foi montado. Se você encerrar agora, o app terá que codificá-lo de novo. A lista fica salva."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” já está codificado, mas ainda não foi montado. Se sair agora, a app terá de o codificar novamente. A lista fica guardada."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@” este deja codat, dar încă neasamblat. Dacă ieșiți acum, aplicația trebuie să îl codeze din nou. Lista rămâne salvată."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фильм «%@» уже закодирован, но ещё не собран. Если выйти сейчас, приложению придётся кодировать его заново. Список сохранится."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Film „%@“ je už zakódovaný, ale ešte nie je zostavený. Ak teraz aplikáciu ukončíte, bude ho musieť zakódovať znova. Zoznam zostane uložený."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Film »%@« je že kodiran, vendar še ni sestavljen. Če zdaj zaprete aplikacijo, ga bo morala kodirati znova. Seznam ostane shranjen."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "”%@” är redan kodad men inte sammanfogad än. Om du avslutar nu måste appen koda om den. Listan sparas."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” เข้ารหัสแล้วแต่ยังไม่ได้รวม ถ้าออกตอนนี้ แอปจะต้องเข้ารหัสใหม่อีกครั้ง รายการจะถูกบันทึกไว้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” kodlandı ama henüz birleştirilmedi. Şimdi çıkarsanız uygulamanın onu yeniden kodlaması gerekir. Liste kayıtlı kalır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фільм «%@» уже закодовано, але ще не складено. Якщо вийти зараз, програмі доведеться кодувати його знову. Список збережеться."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” đã được mã hóa nhưng chưa được ghép. Nếu thoát bây giờ, ứng dụng sẽ phải mã hóa lại. Danh sách vẫn được lưu."
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」已編碼，但尚未合併。如果現在結束，App 必須重新編碼。列表會被儲存。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”已编码，但尚未合并。如果现在退出，App 必须重新编码。列表会被保存。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」已編碼，但尚未合併。如果現在結束，App 必須重新編碼。列表會被儲存。"
           }
         }
       }

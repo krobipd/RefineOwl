@@ -376,3 +376,19 @@
 409	Fișierele temporare au nevoie de un disc conectat direct la Mac. Discurile din rețea nu funcționează.
 410	Fișierele temporare sunt inaccesibile
 411	Discuri fără Coș, adesea cele din rețea: sursa rămâne la locul ei.
+412	„%@” este deja codat, dar încă neasamblat. Dacă ieșiți acum, aplicația trebuie să îl codeze din nou. Lista rămâne salvată.
+413	Partajați pe GitHub…
+414	valoare cunoscută pentru %@
+415	Mac-ul dvs. are un cip nou
+416	Aplicația caută actualizări pe GitHub o dată pe zi, dar niciodată în timpul codării. Instalarea se face la ieșire.
+417	Un film nu este încă gata
+418	Partajați măsurătoarea…
+419	Căutați actualizări…
+420	Nu ieșiți
+421	Nu partajați
+422	RefineOwl este gratuit. Dacă doriți să susțineți dezvoltarea, m-aș bucura de o cafea.
+423	RefineOwl nu cunoaște încă %@ și i-a măsurat viteza. Dacă partajați valoarea, alte Mac-uri cu acest cip nu mai trebuie să o măsoare.\n\nSe deschide o pagină GitHub deja completată, cu cipul, versiunea macOS, dimensiunea imaginii și viteza. Pentru trimitere aveți nevoie de un cont GitHub, iar intrarea este publică.
+424	Susțineți dezvoltarea
+425	Actualizări
+426	Instalați automat actualizările
+427	Versiunea %@ se instalează la ieșire

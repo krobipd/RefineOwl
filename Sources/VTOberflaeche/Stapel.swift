@@ -68,8 +68,7 @@ extension AppModell {
         pausenzeit = 0; pauseSeit = nil
         listeAnteil = 0
         zustand = .kodiere
-        aktivitaet = ProcessInfo.processInfo.beginActivity(options: [.idleSystemSleepDisabled, .userInitiated],
-                                                           reason: "RefineOwl kodiert")
+        wachPruefen()
         // Takt auch, solange ein Menue oder ein Oeffnen-Fenster offen ist (Standard-Modus aller Fenster, bis 1.3.2 nur default)
         let t = Timer(timeInterval: 1, repeats: true) { _ in Task { @MainActor [weak self] in self?.tick() } }
         RunLoop.main.add(t, forMode: .common)
@@ -80,6 +79,23 @@ extension AppModell {
         if let t = Testschalter.wert("HAENGEN_ABFRAGEN"), let n = Int(t), Testschalter.einmal("HAENGEN_ABFRAGEN") {
             for _ in 0..<n { Task { _ = try? await imEigenenFaden { warteAuf(Abbruch()) { () -> Bool in while true { sleep(3600) } } } } }
         }
+    }
+
+    /// Liste angehalten und kein Teil laeuft mehr: es passiert nichts, bis man fortsetzt
+    public var ruhtAngehalten: Bool { if case .angehalten = stapel { return !laeuftNoch }; return false }
+
+    /// Der Mac bleibt wach, solange die Liste arbeitet - nicht, waehrend sie angehalten ist (bis 1.5.0 auch dann). Im Takt geprueft.
+    func wachPruefen() {
+        if zustand == .kodiere && !ruhtAngehalten {
+            if aktivitaet == nil {
+                aktivitaet = ProcessInfo.processInfo.beginActivity(options: [.idleSystemSleepDisabled, .userInitiated], reason: "RefineOwl kodiert")
+            }
+        } else { schlafErlauben() }
+    }
+    func schlafErlauben() {
+        guard let a = aktivitaet else { return }
+        ProcessInfo.processInfo.endActivity(a); aktivitaet = nil
+        updates.nachholen?()   // waehrend des Kodierens sucht die App nicht nach Updates
     }
 
     /// Zielordner neu fragen; bis die Antwort da ist, beginnt kein Film dieses Ordners
@@ -146,6 +162,16 @@ extension AppModell {
     }
 
     public var laeuftNoch: Bool { liste.contains { $0.stand.laeuft } }
+
+    /// Was beim Beenden verloren ginge - nur dann fragt die App. Fertige Filme sind fertig, wartende bleiben in der Liste, vorab
+    /// Eingelesenes ist in Minuten neu eingelesen (bis 1.5.0 fragte sie auch bei angehaltener Liste "Kodieren laeuft").
+    public enum Verlust: Equatable { case installation, laeuft, kodiert(String) }
+    public var verlustBeimBeenden: Verlust? {
+        if zustand == .installiere { return .installation }
+        if laeuftNoch { return .laeuft }
+        // kodiert, aber noch nicht zusammengesetzt (wartet oder haengt an einem Problem): das Kodieren waere umsonst gewesen
+        return liste.first { $0.stand == .kodiert || ($0.stand.istProblem && $0.arbeit?.kodiert == true) }.map { .kodiert($0.name) }
+    }
     /// Beenden muss noch warten: ein Teil laeuft oder die Homebrew-Installation
     public var stopptNoch: Bool { laeuftNoch || zustand == .installiere }
 
@@ -183,6 +209,7 @@ extension AppModell {
         jetzt = Date()
         for e in liste where e.stand.laeuft || e.stand == .vorbereitet || e.stand == .kodiert || e.stand.istProblem { e.lauf.jetzt = jetzt }
         zeitenAktualisieren()
+        wachPruefen()
         takt += 1
         if takt % 5 == 0 { planeWeiter() }
         if AppModell.istApp && liste.count > 1 {
@@ -389,6 +416,7 @@ extension AppModell {
         }
         // nur einzelne Filme liefen (Fortsetzen/Von vorn), andere warten noch: zurueck zur Auswahl statt "fertig"
         zustand = liste.contains(where: { $0.stand == .bereit || $0.stand == .analyse }) ? .auswahl : .fertig
+        chipFrageStellen()
         if liste.count == 1, let e = liste.first {
             mitteilung(titel: String(localized: "Film fertig"),
                        text: String(localized: "\(e.ergebnisZiel?.lastPathComponent ?? e.name) – \(dauerText(e.ergebnisSekunden)), alle Prüfungen bestanden"))
@@ -463,11 +491,11 @@ extension AppModell {
 
     /// Teil 2 (Hardware-Strang): Abschnittszahl/Tempo-Messung + Kodieren
     /// misst dieser Film beim Kodieren das Tempo (noch nichts gemerkt, mit Entrauschen)?
-    func messungKommt(_ e: Eintrag) -> Bool { e.staerke > 0 && Tempospeicher.lesen() == nil }
+    func messungKommt(_ e: Eintrag) -> Bool { e.staerke > 0 && Tempospeicher.geltend() == nil }
 
     /// Tempo-Messung steht an oder laeuft: dann keine neue Analyse (sie wuerde den Messwert verfaelschen - er wird gemerkt)
     var messungBlockiert: Bool {
-        guard stapel == .laeuft || stapel == .haeltAn, Tempospeicher.lesen() == nil else { return false }
+        guard stapel == .laeuft || stapel == .haeltAn, Tempospeicher.geltend() == nil else { return false }
         return liste.contains { ($0.stand == .vorbereitet && $0.staerke > 0) || ($0.stand == .kodieren && $0.lauf.tempoSekunden > 0 && $0.lauf.schritt != .kodieren) }
     }
 
@@ -613,7 +641,7 @@ extension AppModell {
     func neuerLauf(_ e: Eintrag, _ f: Fakten, _ p: Plan) -> Laufstatus {
         var l = Laufstatus()
         l.schaetzFps = messFps[f.klasse] ?? (f.klasse == .hd ? 130 : p.staerke == 0 ? 60 : 40)   // 4K nur kodieren: M4 ~64
-        let gemerkt = Tempospeicher.lesen()
+        let gemerkt = Tempospeicher.geltend()
         l.schritte = schrittListe(f, p, speicher: e.quelleSpeicher, tempoMessen: gemerkt == nil && p.staerke > 0)
         // Messung: 8 Laeufe (1-4 Abschnitte, zwei Durchgaenge) ueber bis 20 s Film + Anlauf je Lauf
         l.tempoSekunden = gemerkt == nil && p.staerke > 0 ? 8 * min(20, f.dauer * 0.6) * (Bruch.wert(f.fps) ?? 24) / l.schaetzFps + 16 : 0
@@ -788,7 +816,7 @@ extension AppModell {
         } else {
             r += offen.filter { $0.stand == .kodiert || $0.stand == .abschluss }.reduce(0.0) { $0 + abschlussRest($1) }
         }
-        if Tempospeicher.lesen() == nil, !offen.contains(where: { $0.lauf.tempoSekunden > 0 }),
+        if Tempospeicher.geltend() == nil, !offen.contains(where: { $0.lauf.tempoSekunden > 0 }),
            let e = offen.first(where: { $0.stand == .bereit && $0.staerke > 0 }), let f = e.analyse?.fakten {
             r += 8 * min(20, f.dauer * 0.6) * (Bruch.wert(f.fps) ?? 24) / (f.klasse == .hd ? 130 : 40) + 16
         }

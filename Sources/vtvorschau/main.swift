@@ -184,6 +184,36 @@ if args.count > 1 && args[1] == "--presettest" {
         let e = weg(true, pk, q); p("Papierkorb an: Quelle weg", "\(fm.fileExists(atPath: pk.path)) \(e.quelleBlieb)", "false false")
         let trash = fm.urls(for: .trashDirectory, in: .userDomainMask)[0].appendingPathComponent("refineowl-papierkorbtest.mkv"); try? fm.removeItem(at: trash)
         let e5 = weg(true, URL(fileURLWithPath: "/dev/null"), q); p("Papierkorb unmoeglich: Zeile sagt es", "\(e5.quelleBlieb)", "true")
+        // Beenden (1.6.0): fragen nur, wenn etwas verloren ginge
+        let q1 = film("q1", 1920, 1080), q2 = film("q2", 1920, 1080)
+        m4.liste = [q1, q2]; m4.zustand = .kodiere; m4.stapel = .laeuft; q1.stand = .kodieren
+        p("Beenden beim Kodieren: Frage", "\(m4.verlustBeimBeenden.map { "\($0)" } ?? "keine")", "laeuft")
+        q1.stand = .fertig; m4.stapel = .angehalten("Test")
+        p("Beenden angehalten: keine Frage", "\(m4.verlustBeimBeenden.map { "\($0)" } ?? "keine") \(m4.ruhtAngehalten)", "keine true")
+        q2.stand = .vorbereitet; p("angehalten, naechster vorab eingelesen: keine Frage", "\(m4.verlustBeimBeenden.map { "\($0)" } ?? "keine")", "keine")
+        q2.stand = .kodiert; p("kodiert, nicht zusammengesetzt: Frage", "\(m4.verlustBeimBeenden.map { "\($0)" } ?? "keine")", "kodiert(\"q2.mkv\")")
+        q2.stand = .einlesen; p("angehalten, ein Teil laeuft noch", "\(m4.ruhtAngehalten) \(m4.verlustBeimBeenden.map { "\($0)" } ?? "keine")", "false laeuft")
+        q2.stand = .bereit; m4.abbrechen(); p("Beenden angehalten: Liste bleibt", "\(m4.zustand) \(q1.stand) \(q2.stand)", "auswahl fertig bereit")
+        m4.liste = []; m4.zustand = .installiere; p("Beenden bei Installation: Frage", "\(m4.verlustBeimBeenden.map { "\($0)" } ?? "keine")", "installation"); m4.zustand = .bereit
+        // Tempo-Liste (1.6.0): eigene Messung vor Liste, "Neu messen" vor Liste, kaputte Fassung aendert nichts
+        let chip = Tempospeicher.chip
+        @MainActor func gilt() -> String { Tempospeicher.geltend().map { t in if case .gemessenAm = t.herkunft { return "\(t.abschnitte) gemessen" }; return "\(t.abschnitte) \(t.herkunft)" } ?? "messen" }
+        p("ohne Liste und Messung", gilt(), "messen")
+        p("Liste lesbar", "\(TempoListe.merken(Data("{\"format\":1,\"chips\":{\"\(chip)\":{\"sections\":3,\"fps\":{\"1\":1.5},\"neu\":true}}}".utf8))) \(gilt())", "true 3 tempoListe")
+        for (was, t) in [("kaputt", "{"), ("anderes Format", "{\"format\":2,\"chips\":{}}"), ("Unsinn", "{\"format\":1,\"chips\":{\"x\":{\"sections\":99}}}"), ("HTML", "<html>")] {
+            p("Liste \(was): alte gilt weiter", "\(TempoListe.merken(Data(t.utf8))) \(gilt())", "false 3 tempoListe")
+        }
+        p("Liste gemerkt", "\(FileManager.default.fileExists(atPath: Ablage.daten.appendingPathComponent("chips.json").path))", "true")
+        try? Tempospeicher.vergessen(); p("Neu messen: Liste gilt nicht", gilt(), "messen")
+        try? Tempospeicher.schreiben(TempoMessung(chip: chip, macos: macOSHauptversion(), abschnitte: 2, fps: ["1": 40.3, "2": 48.9, "3": 49.5, "4": 51.1], datum: Date(), bild: "3840x1600"))
+        p("eigene Messung vor Liste", gilt(), "2 gemessen")
+        var neuerChip = TempoMessung(chip: "Apple M9 Max", macos: 27, abschnitte: 2, fps: ["1": 40.26, "2": 48.94, "3": 49.5, "4": 51.1], datum: Date(), bild: "3840x1600")
+        p("neuer Chip meldbar", "\(TempoListe.meldbar(neuerChip) != nil)", "true")
+        let adresse = TempoListe.meldeAdresse(neuerChip).absoluteString
+        p("Adresse", "\(adresse.hasPrefix("https://github.com/krobipd/RefineOwl/issues/new?title=Chip:%20Apple%20M9%20Max&body=")) \(adresse.removingPercentEncoding!.contains("\"1\" : 40.3")) \(adresse.count < 2000)", "true true true")
+        print("ISSUE \(URLComponents(string: adresse)!.queryItems![1].value!.replacingOccurrences(of: "\n", with: "\\n"))")
+        neuerChip.chip = "Apple M1 (Virtual)"; p("virtuelle Maschine nicht meldbar", "\(TempoListe.meldbar(neuerChip) != nil)", "false")
+        neuerChip.chip = chip; p("bekannter Chip nicht meldbar", "\(TempoListe.meldbar(neuerChip) != nil)", "false")
         leeren()
         print("== \(gut) ok, \(schlecht) fehlen"); exit(schlecht == 0 ? 0 : 1)
     }
@@ -420,7 +450,9 @@ if args.count > 3 && args[1] == "--stapel" {
             if case .angehalten(let g) = m.stapel, schalter.contains("--anhalten-bei-2") {
                 print("\(zeit()) angehalten (\(g)): " + m.liste.map { "\(kurz($0))=\(standText($0.stand))" }.joined(separator: " | "))
                 print("   Zwischenordner: \((try? FileManager.default.contentsOfDirectory(atPath: AppModell.tempBasis)) ?? [])")
-                m.weiter(); print("\(zeit()) weiter")
+                func wach() -> String { warte({ false }, 2.5); return sperre().contains("PreventUserIdle") ? "bleibt wach" : "darf schlafen" }
+                let a = wach(); m.weiter(); let b = wach()
+                print("\(zeit()) weiter | Mac angehalten: \(a), danach: \(b)")
             }
             if Date().timeIntervalSince(letzteZeile) >= 10 {
                 letzteZeile = Date()
@@ -784,6 +816,19 @@ MainActor.assumeIsolated {
     m.zustand = .auswahl; m.stapel = .ruht
     viele[24].stand = .problem(pProgramm); m.auswahlID = viele[24].id
     speichern("13-auswahl-liste-problem", m)
+    // 1.6.0: fertiger Film nach einem Neustart angeklickt (kein FilmInfo, keine Schritte), Auswahl und angehaltene Liste
+    let alt = Eintrag(quelle: URL(fileURLWithPath: "/Volumes/Serien/Beispielserie/Beispielserie.S01E00.mkv", isDirectory: false))
+    alt.stand = .fertig; alt.ergebnisZiel = URL(fileURLWithPath: "/Volumes/Serien fertig/Beispielserie.S01E00_vt.mkv", isDirectory: false)
+    alt.ergebnisBytes = 1_830_000_000; alt.ergebnisSekunden = 1260; alt.protokollPfad = "/tmp/x.log"
+    m.liste = [alt] + viele; m.auswahlID = alt.id
+    speichern("17-auswahl-fertiger-film", m)
+    m.zustand = .kodiere; m.stapel = .angehalten(String(localized: "nach diesem Film angehalten"))
+    let standVorher = viele.map { $0.stand }
+    for e in viele where e.stand.laeuft || e.stand == .kodiert { e.stand = .bereit }
+    fensterBild(ListenStatus(m: m, gewaehltID: alt.id), "18-status-angehalten-fertiger-film", dunkel: false)
+    for (e, st) in zip(viele, standVorher) { e.stand = st }
+    m.zustand = .auswahl; m.stapel = .ruht; m.liste = viele
+    fensterBild(ChipFrageText(chip: "Apple M9 Max").padding(20).frame(width: 300), "19-chip-frage", dunkel: false)
     e1.stand = .bereit; e1.zielWarnung = String(localized: "„\("STICK")“ ist FAT32: Dateien über 4 GB passen dort nicht")
     m.liste = [e1]; m.auswahlID = e1.id; m.zielOrdner = URL(fileURLWithPath: "/Volumes/STICK/Filme", isDirectory: true)
     speichern("14-auswahl-einzelfilm-fat32", m)

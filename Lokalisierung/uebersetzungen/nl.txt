@@ -376,3 +376,19 @@
 409	Tijdelijke bestanden hebben een schijf nodig die rechtstreeks op de Mac is aangesloten. Netwerkschijven werken niet.
 410	Tijdelijke bestanden niet bereikbaar
 411	Schijven zonder prullenmand, vaak netwerkschijven: de bron blijft staan.
+412	‘%@’ is al gecodeerd, maar nog niet samengevoegd. Als je nu stopt, moet de app de film opnieuw coderen. De lijst blijft bewaard.
+413	Deel op GitHub…
+414	bekende waarde voor %@
+415	Je Mac heeft een nieuwe chip
+416	De app zoekt één keer per dag op GitHub naar updates, maar nooit tijdens het coderen. Updates worden geïnstalleerd als je de app stopt.
+417	Eén film is nog niet klaar
+418	Deel meting…
+419	Zoek naar updates…
+420	Stop niet
+421	Deel niet
+422	RefineOwl is gratis. Als je de ontwikkeling wilt steunen, ben ik blij met een kop koffie.
+423	RefineOwl kent de %@ nog niet en heeft de snelheid gemeten. Als je de waarde deelt, hoeven andere Macs met deze chip niet meer te meten.\n\nEr wordt een ingevulde pagina op GitHub geopend met chip, macOS-versie, beeldgrootte en snelheid. Je hebt een GitHub-account nodig om die te versturen en de vermelding is openbaar.
+424	Steun de ontwikkeling
+425	Updates
+426	Installeer updates automatisch
+427	Versie %@ wordt geïnstalleerd als je de app stopt

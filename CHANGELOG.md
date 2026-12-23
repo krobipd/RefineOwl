@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.0
+
+- Updates install themselves: the app looks for a new version once a day, loads it in the background and installs it when you quit, never while it is encoding. Can be switched off in the settings
+- Known chips no longer need the one-time speed measurement, their values come from a shared list. New chips can be added with one click
+- Quitting with a paused list no longer claims that films are still being encoded, and the Mac may sleep while the list is paused
+- Clicking a finished film shows its result instead of a progress bar
+- Links to support the development in the settings
+
 ## 1.5.0
 
 First public release.

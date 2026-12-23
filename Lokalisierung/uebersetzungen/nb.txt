@@ -376,3 +376,19 @@
 409	Midlertidige filer trenger en disk som er koblet direkte til Macen. Nettverksdisker fungerer ikke.
 410	Midlertidige filer kan ikke nås
 411	Disker uten papirkurv, ofte nettverksdisker: Kilden blir liggende.
+412	«%@» er allerede kodet, men ikke satt sammen ennå. Hvis du avslutter nå, må appen kode den på nytt. Listen lagres.
+413	Del på GitHub…
+414	kjent verdi for %@
+415	Macen din har en ny chip
+416	Appen ser etter oppdateringer på GitHub én gang om dagen, men aldri mens den koder. Installasjonen skjer når du avslutter.
+417	En film er ikke ferdig ennå
+418	Del måling…
+419	Se etter oppdateringer…
+420	Ikke avslutt
+421	Ikke del
+422	RefineOwl er gratis. Hvis du vil støtte utviklingen, blir jeg glad for en kaffe.
+423	RefineOwl kjenner ikke %@ ennå og har målt hastigheten. Hvis du deler verdien, slipper andre Macer med denne chipen å måle den.\n\nDet åpnes en ferdig utfylt side på GitHub med chip, macOS-versjon, bildestørrelse og hastighet. Du trenger en GitHub-konto for å sende den inn, og oppføringen er offentlig.
+424	Støtt utviklingen
+425	Oppdateringer
+426	Installer oppdateringer automatisk
+427	Versjon %@ installeres når du avslutter

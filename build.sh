@@ -3,7 +3,7 @@
 # Usage: ./build.sh [--install] [--zip]     --install: copy to /Applications     --zip: dist/RefineOwl-<version>.zip + checksum
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION=1.5.0; BUILD=17
+VERSION=1.6.0; BUILD=18
 APP=dist/RefineOwl.app; INSTALL=0; ZIP=0
 for a in "$@"; do case "$a" in --install) INSTALL=1;; --zip) ZIP=1;; *) echo "unknown option $a"; exit 2;; esac; done
 
@@ -11,6 +11,9 @@ swift build -c release -j "${JOBS:-$(sysctl -n hw.ncpu)}"
 B=.build/release
 rm -rf dist && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" dist/AppIcon.iconset
 cp $B/RefineOwl $B/vtenc "$APP/Contents/MacOS/"
+# Sparkle (updates): framework from the Swift package
+mkdir -p "$APP/Contents/Frameworks"
+ditto .build/artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework "$APP/Contents/Frameworks/Sparkle.framework"
 # strip debug information: it contains the paths of the build machine. Then make sure none is left.
 strip -S "$APP/Contents/MacOS/RefineOwl" "$APP/Contents/MacOS/vtenc"
 if strings -a - "$APP"/Contents/MacOS/* | grep -F "$HOME/"; then echo "error: path of the build machine in the binary"; exit 1; fi
@@ -51,6 +54,11 @@ cat > "$APP/Contents/Info.plist" <<PL
 <key>LSMinimumSystemVersion</key><string>26.0</string>
 <key>LSApplicationCategoryType</key><string>public.app-category.video</string>
 <key>NSHighResolutionCapable</key><true/>
+<key>SUFeedURL</key><string>https://github.com/krobipd/RefineOwl/releases/latest/download/appcast.xml</string>
+<key>SUPublicEDKey</key><string>$(cat release/public-key.txt)</string>
+<key>SUEnableAutomaticChecks</key><true/>
+<key>SUAutomaticallyUpdate</key><true/>
+<key>SUVerifyUpdateBeforeExtraction</key><true/>
 <key>NSHumanReadableCopyright</key><string>© 2026 krobi – MIT License</string>
 </dict></plist>
 PL

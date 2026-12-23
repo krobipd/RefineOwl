@@ -376,3 +376,19 @@
 409	Dočasné súbory potrebujú disk pripojený priamo k Macu. Sieťové disky sa použiť nedajú.
 410	Dočasné súbory nie sú dostupné
 411	Disky bez koša, často sieťové: zdroj zostane na mieste.
+412	Film „%@“ je už zakódovaný, ale ešte nie je zostavený. Ak teraz aplikáciu ukončíte, bude ho musieť zakódovať znova. Zoznam zostane uložený.
+413	Zdieľať na GitHube…
+414	známa hodnota pre %@
+415	Váš Mac má nový čip
+416	Aplikácia raz denne hľadá aktualizácie na GitHube, ale nikdy počas kódovania. Inštalácia prebehne pri ukončení aplikácie.
+417	Jeden film ešte nie je hotový
+418	Zdieľať meranie…
+419	Vyhľadať aktualizácie…
+420	Neukončiť
+421	Nezdieľať
+422	RefineOwl je zadarmo. Ak chcete podporiť vývoj, poteší ma káva.
+423	RefineOwl čip %@ ešte nepozná a zmeral jeho rýchlosť. Ak hodnotu zdieľate, ostatné Macy s týmto čipom ju už nebudú musieť merať.\n\nOtvorí sa vyplnená stránka na GitHube s čipom, verziou macOS, veľkosťou obrazu a rýchlosťou. Na odoslanie potrebujete účet GitHub a záznam je verejný.
+424	Podporiť vývoj
+425	Aktualizácie
+426	Inštalovať aktualizácie automaticky
+427	Verzia %@ sa nainštaluje pri ukončení

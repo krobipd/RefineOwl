@@ -17,7 +17,10 @@ public enum Platz {
     }
     /// Zwischendateien im macOS-Temp-Ordner des Benutzers ($TMPDIR, /var/folders/.../T).
     /// Gleiche SSD wie der Benutzerordner. macOS raeumt dort selbst auf (dirhelper taeglich 3:35, Dateien aelter als 3 Tage).
-    public static var wurzel: String { (NSTemporaryDirectory() as NSString).appendingPathComponent("RefineOwl") }
+    public static var wurzel: String {
+        if Testschalter.wert("DATEN") != nil { return Ablage.daten.appendingPathComponent("zwischen", isDirectory: true).path }   // Tests
+        return (NSTemporaryDirectory() as NSString).appendingPathComponent("RefineOwl")
+    }
 
     static var filmeOrdner: String {
         FileManager.default.urls(for: .moviesDirectory, in: .userDomainMask).first?.path ?? NSHomeDirectory() + "/Movies"

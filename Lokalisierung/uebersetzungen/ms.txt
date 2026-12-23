@@ -376,3 +376,19 @@
 409	Fail sementara memerlukan cakera yang disambungkan terus ke Mac. Cakera rangkaian tidak boleh digunakan.
 410	Fail sementara tidak dapat dicapai
 411	Cakera tanpa Sampah, selalunya cakera rangkaian: sumber kekal di tempatnya.
+412	“%@” sudah dikodkan, tetapi belum digabungkan. Jika anda keluar sekarang, app perlu mengekodkannya semula. Senarai kekal disimpan.
+413	Kongsi di GitHub…
+414	nilai yang diketahui untuk %@
+415	Mac anda mempunyai cip baharu
+416	App menyemak GitHub sekali sehari, tetapi tidak sekali-kali semasa mengekod. Pemasangan dilakukan apabila anda keluar.
+417	Satu filem belum selesai
+418	Kongsi Hasil Pengukuran…
+419	Semak Kemas Kini…
+420	Jangan Keluar
+421	Jangan Kongsi
+422	RefineOwl adalah percuma. Jika anda ingin menyokong pembangunannya, saya gembira dibelanja secawan kopi.
+423	RefineOwl belum mengenali %@ dan telah mengukur kelajuannya. Jika anda berkongsi nilai ini, Mac lain dengan cip ini tidak perlu mengukurnya lagi.\n\nHalaman GitHub yang telah diisi akan dibuka dengan cip, versi macOS, saiz imej dan kelajuan. Anda memerlukan akaun GitHub untuk menghantarnya, dan entri ini boleh dilihat oleh umum.
+424	Sokong Pembangunan
+425	Kemas Kini
+426	Pasang kemas kini secara automatik
+427	Versi %@ akan dipasang apabila anda keluar

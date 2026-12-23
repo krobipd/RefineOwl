@@ -17,12 +17,26 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check translations
         run: python3 Lokalisierung/pruefe-sprache.py $(ls Lokalisierung/uebersetzungen | sed 's/\.txt$//')
+      - name: Check chip list
+        run: python3 tests/chips.py
       - name: Build app
         run: ./build.sh --zip
+      - name: Test presets, quitting, speed list
+        run: tests/model.sh
+      # The key exists only here and is not available to pull requests: sign the update list and run a real update with it
+      - name: Update list
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+        env:
+          SPARKLE_KEY: ${{ secrets.SPARKLE_KEY }}
+        run: |
+          tests/update.sh
+          release/appcast.sh
       - uses: actions/upload-artifact@v4
         with:
           name: RefineOwl
-          path: dist/RefineOwl-*.zip
+          path: |
+            dist/RefineOwl-*.zip
+            dist/appcast.xml
 
   # A tag v<version> publishes the app built above, with the matching section of the changelog as release notes
   release:
@@ -43,6 +57,7 @@ jobs:
         run: |
           v="${GITHUB_REF_NAME#v}"
           test -f "dist/RefineOwl-$v.zip"
+          grep -q "releases/download/v$v/RefineOwl-$v.zip" dist/appcast.xml
           awk -v v="## $v" '$0==v{a=1;next} /^## /{a=0} a' CHANGELOG.md > notes.md
           (cd dist && sha256sum "RefineOwl-$v.zip" > "RefineOwl-$v.zip.sha256")
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "RefineOwl $v" --notes-file notes.md "dist/RefineOwl-$v.zip" "dist/RefineOwl-$v.zip.sha256"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "RefineOwl $v" --notes-file notes.md "dist/RefineOwl-$v.zip" "dist/RefineOwl-$v.zip.sha256" dist/appcast.xml

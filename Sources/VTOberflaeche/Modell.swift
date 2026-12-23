@@ -292,6 +292,10 @@ public final class AppModell {
     public var meldung: String?
     /// dasselbe im Einstellungsfenster
     public var einstellungsMeldung: String?
+    /// Messwert eines Chips, den die Tempo-Liste noch nicht kennt: Frage "teilen?" (einmal je Chip, nach dem Ende der Liste)
+    public var chipFrage: TempoMessung?
+    /// Updates: die App haengt hier Sparkle ein (vtvorschau und Tests kommen ohne aus)
+    public let updates = Updates()
     /// gewaehlter Reiter im Einstellungsfenster ("Presets bearbeiten …" springt dorthin)
     public var reiter = EinstellungsReiter.allgemein
     public var bearbeitetesPreset: String?
@@ -360,7 +364,10 @@ public final class AppModell {
     public static var tempBasis: String { zwischenWurzel + "/" + ProcessInfo.processInfo.processName }
     /// eigener Unterordner auf dem gewaehlten Laufwerk, sonst im Temp-Ordner von macOS
     static var zwischenWurzel: String {
-        UserDefaults.standard.string(forKey: "zwischenordner").map { ($0 as NSString).appendingPathComponent("RefineOwl Temp") } ?? Platz.wurzel
+        // Test der App selbst: ihre Einstellungen sind die des Benutzers. Ohne diese Zeile leerte ein Teststart den gewaehlten
+        // Zwischenordner - auch den einer gerade kodierenden App
+        if istApp && Testschalter.wert("DATEN") != nil { return Platz.wurzel }
+        return UserDefaults.standard.string(forKey: "zwischenordner").map { ($0 as NSString).appendingPathComponent("RefineOwl Temp") } ?? Platz.wurzel
     }
 
     public init(vtenc: String) {
@@ -745,6 +752,16 @@ public final class AppModell {
     /// vorhandene Zieldatei braucht vorher eine Antwort)
     public var startbar: [Eintrag] { liste.filter { $0.stand == .bereit && ($0.zielHinweis == nil || $0.zielHinweisArt != .zielVorhanden) } }
 
+    // --- Tempo-Liste: neuer Chip ----------------------------------------------------------------------------------
+
+    func chipFrageStellen() {
+        guard let m = TempoListe.meldbar(), UserDefaults.standard.string(forKey: "chipGefragt") != m.chip else { return }
+        UserDefaults.standard.set(m.chip, forKey: "chipGefragt")
+        chipFrage = m
+    }
+    /// Browser mit dem ausgefuellten GitHub-Issue oeffnen; abgeschickt wird erst dort
+    public func chipMelden(_ m: TempoMessung) { NSWorkspace.shared.open(TempoListe.meldeAdresse(m)) }
+
     // --- Ende eines Laufs ------------------------------------------------------------------------------------
 
     func ende() {
@@ -753,7 +770,7 @@ public final class AppModell {
             let b = AppModell.tempBasis
             DispatchQueue.global().async { if rmdir(b) == 0 { rmdir((b as NSString).deletingLastPathComponent) } }
         }
-        if let a = aktivitaet { ProcessInfo.processInfo.endActivity(a); aktivitaet = nil }
+        schlafErlauben()
         uhr?.invalidate(); uhr = nil
         if AppModell.istApp { NSApp?.dockTile.badgeLabel = nil }
     }
@@ -838,6 +855,19 @@ public func stufeName(_ s: Stufe) -> String {
     case .stark: return String(localized: "Stark")
     case .eigene: return String(localized: "Eigene Stärke")
     }
+}
+
+/// Updates der App (Sparkle, in der App eingehaengt). Gesucht wird einmal am Tag, geladen im Hintergrund, eingespielt beim Beenden.
+@MainActor @Observable
+public final class Updates {
+    /// Schalter in den Einstellungen; die Wahl speichert Sparkle
+    public var automatisch = true { didSet { if automatisch != oldValue { schalten?(automatisch) } } }
+    /// geladene Fassung, die beim Beenden eingespielt wird
+    public var geladen: String?
+    @ObservationIgnored public var schalten: ((Bool) -> Void)?
+    @ObservationIgnored public var suchen: (() -> Void)?
+    /// eine waehrend des Kodierens abgelehnte Suche nachholen
+    @ObservationIgnored public var nachholen: (() -> Void)?
 }
 
 /// Mitteilungen (UserNotifications). Laut Apple zeigt macOS die Mitteilungen einer App im Vordergrund nur, wenn sie auf

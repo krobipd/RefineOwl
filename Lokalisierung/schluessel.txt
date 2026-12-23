@@ -378,3 +378,19 @@
 409	Zwischendateien brauchen ein Laufwerk, das direkt am Mac hängt. Netzlaufwerke gehen nicht.
 410	Zwischendateien nicht erreichbar
 411	Laufwerke ohne Papierkorb, oft Netzlaufwerke: Die Quelle bleibt liegen.
+412	„%@“ ist schon kodiert, aber noch nicht zusammengesetzt. Wenn du jetzt beendest, muss die App ihn noch einmal kodieren. Die Liste bleibt gespeichert.
+413	Auf GitHub teilen …
+414	bekannter Wert für %@
+415	Dein Mac hat einen neuen Chip
+416	Die App sucht einmal am Tag auf GitHub, aber nie, während sie kodiert. Installiert wird beim Beenden.
+417	Ein Film ist noch nicht fertig
+418	Messwert teilen …
+419	Nach Updates suchen …
+420	Nicht beenden
+421	Nicht teilen
+422	RefineOwl ist kostenlos. Wenn du die Entwicklung unterstützen möchtest, freue ich mich über einen Kaffee.
+423	RefineOwl kennt den %@ noch nicht und hat sein Tempo gemessen. Teilst du den Wert, müssen andere Macs mit diesem Chip nicht mehr messen.\n\nEs öffnet sich eine ausgefüllte Seite auf GitHub mit Chip, macOS-Version, Bildgröße und Tempo. Zum Abschicken brauchst du ein GitHub-Konto, der Eintrag ist öffentlich.
+424	Unterstützen
+425	Updates
+426	Updates automatisch installieren
+427	Version %@ wird beim Beenden installiert

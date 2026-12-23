@@ -776,10 +776,11 @@ public final class Kodierer {
         // App: Abschnittszahl dieses Macs (einmal gemessen, je Chip + macOS gemerkt); Messfehler -> Standard
         var segmente = max(1, a.segmente)
         if a.segmenteAuto {
-            if let m = Tempospeicher.lesen() {
-                segmente = m.abschnitte
-                log("    Abschnitte: \(m.abschnitte) (gemessen am \(Tempospeicher.datumText(m.datum)))")
-                protokoll.melde(.abschnitte(m.abschnitte, .gemessenAm(m.datum)))
+            if let t = Tempospeicher.geltend() {
+                segmente = t.abschnitte
+                if case .gemessenAm(let d) = t.herkunft { log("    Abschnitte: \(segmente) (gemessen am \(Tempospeicher.datumText(d)))") }
+                else { log("    Abschnitte: \(segmente) (Tempo-Liste fuer \(Tempospeicher.chip))") }
+                protokoll.melde(.abschnitte(segmente, t.herkunft))
             } else if p.staerke == 0 {
                 segmente = SEGMENTE   // ohne Filter nicht messen: die Probe wuerde das reine Encoder-Tempo merken
                 log("    Abschnitte: \(SEGMENTE) (ohne Entrauschen nicht gemessen)")

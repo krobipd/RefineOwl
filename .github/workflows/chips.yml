@@ -1,0 +1,44 @@
+# Adds the speed of a new chip to chips.json. RefineOwl opens the issue with the measured values already filled in.
+# The text of the issue is only passed as an environment variable and only parsed as data (.github/scripts/add-chip.py).
+name: chips
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+
+jobs:
+  add:
+    if: "startsWith(github.event.issue.title, 'Chip: ')"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check values and update the list
+        env:
+          BODY: ${{ github.event.issue.body }}
+          NUMBER: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3 4 5; do   # another report may have been added in the meantime
+            git fetch -q origin main && git reset -q --hard origin/main
+            read -r result chip < <(python3 -I .github/scripts/add-chip.py chips.json)
+            [ "$result" = added ] || break
+            git commit -q -m "Add $chip to the speed list (#$NUMBER)" chips.json
+            git push -q origin HEAD:main && break
+            [ "$try" = 5 ] && exit 1
+            sleep $((try * 3))
+          done
+          case "$result" in
+            added) gh issue close "$NUMBER" --comment "Thanks! $chip is now in the list." ;;
+            known) gh issue close "$NUMBER" --comment "Thanks! $chip is already in the list." ;;
+            *) gh issue comment "$NUMBER" --body "This report could not be read automatically. Please send it again from RefineOwl." ;;
+          esac

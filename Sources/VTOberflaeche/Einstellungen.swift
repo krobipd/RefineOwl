@@ -29,6 +29,7 @@ public struct AllgemeinReiter: View {
     @FocusState var zusatzAktiv: Bool
     public init(m: AppModell) { self.m = m; _zusatz = State(initialValue: m.werte.zusatz) }
     static func name(_ code: String) -> String { sprachName(code) }
+    static let kofi = URL(string: "https://ko-fi.com/krobipd")!, paypal = URL(string: "https://paypal.me/krobipd")!
     public var body: some View {
         Form {
             Section {
@@ -74,6 +75,25 @@ public struct AllgemeinReiter: View {
             } header: { Text("Quelle") } footer: {
                 Text("Laufwerke ohne Papierkorb, oft Netzlaufwerke: Die Quelle bleibt liegen.")
             }
+            Section {
+                Toggle("Updates automatisch installieren", isOn: Bindable(m.updates).automatisch)
+                HStack {
+                    if let g = m.updates.geladen { Text("Version \(g) wird beim Beenden installiert").font(.callout).foregroundStyle(.secondary) }
+                    Spacer()
+                    Button("Nach Updates suchen …") { m.updates.suchen?() }
+                }
+            } header: { Text("Updates") } footer: {
+                Text("Die App sucht einmal am Tag auf GitHub, aber nie, während sie kodiert. Installiert wird beim Beenden.")
+            }
+            Section {
+                HStack {
+                    Text("RefineOwl ist kostenlos. Wenn du die Entwicklung unterstützen möchtest, freue ich mich über einen Kaffee.")
+                        .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    Spacer()
+                    Button { NSWorkspace.shared.open(Self.kofi) } label: { Text(verbatim: "Ko-fi") }
+                    Button { NSWorkspace.shared.open(Self.paypal) } label: { Text(verbatim: "PayPal") }
+                }
+            } header: { Text("Unterstützen") }
         }
         .formStyle(.grouped)
         .fixedSize(horizontal: false, vertical: true)
@@ -186,7 +206,7 @@ public struct SpeicherReiter: View {
     @Bindable var m: AppModell
     @State var protokolle = Protokollstand()
     @State var nichtVerschoben = 0
-    @State var tempo: TempoMessung?
+    @State var tempo: TempoWert?
     @State var loeschenFrage = false
     @State var fehler: String?        // Loeschen/Neu messen gescheitert
     public init(m: AppModell) { self.m = m }
@@ -223,11 +243,11 @@ public struct SpeicherReiter: View {
                 }
             }
             Section("Tempo dieses Macs") {
-                LabeledContent("Gleichzeitige Abschnitte", value: tempo.map { punktZeile(["\($0.abschnitte)", String(localized: "gemessen am \($0.datum.formatted(date: .numeric, time: .omitted))")]) }
-                               ?? String(localized: "noch nicht gemessen"))
+                LabeledContent("Gleichzeitige Abschnitte", value: tempoText)
                 HStack {
                     Text("Der nächste Film misst es einmal neu, etwa 2 Minuten").font(.callout).foregroundStyle(.secondary)
                     Spacer()
+                    if let c = TempoListe.meldbar() { Button("Messwert teilen …") { m.chipMelden(c) } }
                     Button("Neu messen") {
                         do { try Tempospeicher.vergessen() }
                         catch { fehler = String(localized: "Die gemerkte Messung ließ sich nicht löschen: \(error.localizedDescription)") }
@@ -257,10 +277,18 @@ public struct SpeicherReiter: View {
         } message: { Text(fehler ?? "") }
     }
 
+    var tempoText: String {
+        guard let t = tempo else { return String(localized: "noch nicht gemessen") }
+        if case .gemessenAm(let d) = t.herkunft {
+            return punktZeile(["\(t.abschnitte)", String(localized: "gemessen am \(d.formatted(date: .numeric, time: .omitted))")])
+        }
+        return punktZeile(["\(t.abschnitte)", String(localized: "bekannter Wert für \(Tempospeicher.chip)")])
+    }
+
     func aktualisieren() {
         protokolle = Protokollstand.lesen(laufend: m.laufendeProtokolle)
         nichtVerschoben = ((try? FileManager.default.contentsOfDirectory(atPath: Platz.nichtVerschoben)) ?? []).filter { $0.hasSuffix(".mkv") }.count
-        tempo = Tempospeicher.lesen()
+        tempo = Tempospeicher.geltend()
     }
 
     func oeffnen(_ ordner: String) {

@@ -376,3 +376,19 @@
 409	Tệp tạm cần một ổ đĩa kết nối trực tiếp với máy Mac. Ổ đĩa mạng không dùng được.
 410	Không truy cập được tệp tạm
 411	Ổ đĩa không có Thùng rác, thường là ổ đĩa mạng: nguồn vẫn nằm ở chỗ cũ.
+412	“%@” đã được mã hóa nhưng chưa được ghép. Nếu thoát bây giờ, ứng dụng sẽ phải mã hóa lại. Danh sách vẫn được lưu.
+413	Chia sẻ trên GitHub…
+414	giá trị đã biết cho %@
+415	Máy Mac của bạn có chip mới
+416	Ứng dụng kiểm tra GitHub mỗi ngày một lần, nhưng không bao giờ trong khi mã hóa. Việc cài đặt diễn ra khi bạn thoát.
+417	Có một phim chưa hoàn tất
+418	Chia sẻ kết quả đo…
+419	Kiểm tra bản cập nhật…
+420	Không thoát
+421	Không chia sẻ
+422	RefineOwl miễn phí. Nếu bạn muốn ủng hộ việc phát triển, một ly cà phê sẽ làm tôi rất vui.
+423	RefineOwl chưa biết %@ và đã đo tốc độ của chip này. Nếu bạn chia sẻ giá trị, các máy Mac khác có chip này sẽ không cần đo nữa.\n\nMột trang GitHub điền sẵn sẽ mở ra với chip, phiên bản macOS, kích thước hình ảnh và tốc độ. Bạn cần có tài khoản GitHub để gửi và mục này là công khai.
+424	Ủng hộ phát triển
+425	Bản cập nhật
+426	Tự động cài đặt bản cập nhật
+427	Phiên bản %@ sẽ được cài đặt khi bạn thoát

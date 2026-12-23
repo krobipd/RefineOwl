@@ -376,3 +376,19 @@
 409	Az ideiglenes fájlokhoz közvetlenül a Machez csatlakoztatott meghajtó kell. Hálózati meghajtó nem használható.
 410	Az ideiglenes fájlok nem érhetők el
 411	Kuka nélküli meghajtók, gyakran hálózati meghajtók: a forrás a helyén marad.
+412	A(z) „%@” már kódolva van, de még nincs összeállítva. Ha most kilép, az appnak újra kell kódolnia. A lista mentve marad.
+413	Megosztás a GitHubon…
+414	ismert érték ehhez: %@
+415	A Mac új chippel rendelkezik
+416	Az app naponta egyszer keres frissítéseket a GitHubon, de kódolás közben soha. A telepítés kilépéskor történik.
+417	Egy film még nincs kész
+418	Mérés megosztása…
+419	Frissítések keresése…
+420	Nem lépek ki
+421	Nem osztom meg
+422	A RefineOwl ingyenes. Ha szeretné támogatni a fejlesztést, örülök egy kávénak.
+423	A RefineOwl még nem ismeri ezt a chipet: %@, ezért megmérte a sebességét. Ha megosztja az értéket, a többi ilyen chippel rendelkező Macnek már nem kell mérnie.\n\nMegnyílik egy kitöltött GitHub-oldal a chippel, a macOS verziójával, a képmérettel és a sebességgel. A beküldéshez GitHub-fiók kell, és a bejegyzés nyilvános.
+424	Fejlesztés támogatása
+425	Frissítések
+426	Frissítések automatikus telepítése
+427	A(z) %@ verzió kilépéskor települ

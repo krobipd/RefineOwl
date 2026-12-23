@@ -3,6 +3,7 @@
 // Hintergrund (gemessen 08.12., M4): Filter und Encoder teilen sich die video encode engine -> M4/M5 Pro sind bei 2
 // Abschnitten am Ende; M5 Max (2 encode engines) / Ultra (4) sollten von mehr Abschnitten profitieren.
 // Speicher: abschnitte.json in der Ablage (Application Support), Schluessel "<Chip>|<macOS>" (MacWerte).
+// Seit 1.6.0 erspart die Tempo-Liste (TempoListe.swift) bekannten Chips die Messung; eine eigene Messung hat Vorrang.
 import Foundation
 
 public struct TempoMessung: Codable {
@@ -11,10 +12,23 @@ public struct TempoMessung: Codable {
     public var abschnitte: Int
     public var fps: [String: Double]
     public var datum: Date
+    /// Bildgroesse der Probe ("3840x1600", seit 1.6.0): die fps gelten nur dafuer, die Abschnittszahl haengt am Verhaeltnis der Werte
+    public var bild: String?
+    public init(chip: String, macos: Int, abschnitte: Int, fps: [String: Double], datum: Date, bild: String?) {
+        self.chip = chip; self.macos = macos; self.abschnitte = abschnitte; self.fps = fps; self.datum = datum; self.bild = bild
+    }
+}
+
+/// Abschnittszahl, die auf diesem Mac gilt, und woher sie kommt
+public struct TempoWert: Equatable, Sendable {
+    public var abschnitte: Int
+    public var herkunft: AbschnittHerkunft
 }
 
 public enum Tempospeicher {
     static let werte = MacWerte<TempoMessung>("abschnitte.json")
+    /// "Neu messen" gewuenscht: bis zur naechsten eigenen Messung gilt auch die Tempo-Liste nicht
+    static let selbst = MacWerte<Bool>("selbst-messen.json")
     /// einmal ermittelt (die Oberflaeche fragt lesen() bei jedem Neuzeichnen)
     public static let chip: String = {
         var n = 0
@@ -25,10 +39,17 @@ public enum Tempospeicher {
     /// Messung fuer diesen Mac (Chip + macOS-Hauptversion) oder nil
     public static func lesen() -> TempoMessung? { werte.lesen() }
 
-    static func schreiben(_ m: TempoMessung) throws { try werte.aendern { $0 = m } }
+    /// Was gilt: die eigene Messung, sonst der Eintrag der Tempo-Liste. nil = der naechste Film mit Entrauschen misst
+    public static func geltend() -> TempoWert? {
+        if let m = lesen() { return TempoWert(abschnitte: m.abschnitte, herkunft: .gemessenAm(m.datum)) }
+        if selbst.lesen() == true { return nil }
+        return TempoListe.eintrag(chip).map { TempoWert(abschnitte: $0.sections, herkunft: .tempoListe) }
+    }
+
+    public static func schreiben(_ m: TempoMessung) throws { try werte.aendern { $0 = m }; try selbst.aendern { $0 = nil } }
 
     /// Einstellungen "Neu messen": Messung dieses Macs vergessen, der naechste Film misst wieder
-    public static func vergessen() throws { try werte.aendern { $0 = nil } }
+    public static func vergessen() throws { try selbst.aendern { $0 = true }; try werte.aendern { $0 = nil } }
 
     public static func datumText(_ d: Date) -> String { let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "dd.MM.yyyy"; return f.string(from: d) }
 }
@@ -76,7 +97,8 @@ extension Kodierer {
         let best = fps.values.max()!
         let wahl = fps.keys.sorted().first { fps[$0]! >= 0.9 * best }!
         let m = TempoMessung(chip: Tempospeicher.chip, macos: macOSHauptversion(), abschnitte: wahl,
-                             fps: Dictionary(uniqueKeysWithValues: fps.map { (String($0.key), $0.value) }), datum: Date())
+                             fps: Dictionary(uniqueKeysWithValues: fps.map { (String($0.key), $0.value) }), datum: Date(),
+                             bild: "\(p.zielW)x\(p.zielH)")
         try Tempospeicher.schreiben(m)
         log("    " + fps.keys.sorted().map { "\($0): \(String(format: "%.1f", fps[$0]!))" }.joined(separator: " | ") +
             " fps -> \(wahl) Abschnitte (gespeichert fuer \(m.chip), macOS \(m.macos))")
