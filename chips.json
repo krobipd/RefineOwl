@@ -1,6 +1,16 @@
 {
   "format": 1,
   "chips": {
+    "Apple M4": {
+      "sections": 2,
+      "fps": {
+        "1": 40.3,
+        "2": 48.9,
+        "3": 49.5,
+        "4": 51.1
+      },
+      "macos": 27
+    },
     "Apple M5 Pro": {
       "sections": 2,
       "fps": {
