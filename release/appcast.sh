@@ -1,12 +1,12 @@
 #!/bin/bash
-# Writes dist/appcast.xml for dist/RefineOwl-<version>.zip: the file the app looks at for updates (attached to every release).
+# Writes dist/appcast.xml for dist/RefineOwl.zip: the file the app looks at for updates (attached to every release).
 # Signs the zip with the EdDSA key from the environment variable SPARKLE_KEY. Run ./build.sh --zip first.
 # Usage: SPARKLE_KEY=... release/appcast.sh [download folder, default: the release of this version on GitHub]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 P=dist/RefineOwl.app/Contents/Info.plist
 V=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" $P); B=$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" $P)
-ZIP=dist/RefineOwl-$V.zip; URL=${1:-https://github.com/krobipd/RefineOwl/releases/download/v$V}
+ZIP=dist/RefineOwl.zip; URL=${1:-https://github.com/krobipd/RefineOwl/releases/download/v$V}
 SIG=$(printf %s "$SPARKLE_KEY" | .build/artifacts/sparkle/Sparkle/bin/sign_update --ed-key-file - "$ZIP")   # edSignature="..." length="..."
 NOTES=$(awk -v v="## $V" '$0==v{a=1;next} /^## /{a=0} a' CHANGELOG.md)
 [ -n "$NOTES" ] || { echo "error: no section $V in CHANGELOG.md"; exit 1; }
@@ -24,7 +24,7 @@ cat > dist/appcast.xml <<XML
 <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
 <sparkle:fullReleaseNotesLink>https://github.com/krobipd/RefineOwl/releases</sparkle:fullReleaseNotesLink>
 <description sparkle:format="markdown"><![CDATA[$NOTES]]></description>
-<enclosure url="$URL/RefineOwl-$V.zip" $SIG type="application/octet-stream"/>
+<enclosure url="$URL/RefineOwl.zip" $SIG type="application/octet-stream"/>
 </item>
 </channel>
 </rss>

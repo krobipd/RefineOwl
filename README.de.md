@@ -6,10 +6,13 @@
 
 **Macht Filme auf Apple-Chips kleiner und sauberer: entrauschen, Balken entfernen, Dolby Vision behalten oder erzeugen, als HEVC kodieren**
 
-[English description](README.md)
+**Release:** [![Release](https://img.shields.io/github/v/release/krobipd/RefineOwl?sort=semver&label=Release&color=2ea44f)](https://github.com/krobipd/RefineOwl/releases/latest) [![Downloads](https://img.shields.io/github/downloads/krobipd/RefineOwl/RefineOwl.zip?label=Downloads&displayAssetName=false&color=2ea44f)](https://github.com/krobipd/RefineOwl/releases)
 
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?logo=ko-fi)](https://ko-fi.com/krobipd)
-[![PayPal](https://img.shields.io/badge/Donate-PayPal-blue.svg)](https://paypal.me/krobipd)
+**Build:** [![Build](https://github.com/krobipd/RefineOwl/actions/workflows/build.yml/badge.svg)](https://github.com/krobipd/RefineOwl/actions/workflows/build.yml) ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-000000?logo=apple&logoColor=white) ![Apple silicon](https://img.shields.io/badge/Apple%20silicon-only-555555) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+**Support:** [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?logo=ko-fi)](https://ko-fi.com/krobipd) [![PayPal](https://img.shields.io/badge/Donate-PayPal-blue.svg)](https://paypal.me/krobipd)
+
+[English description](README.md)
 
 </div>
 
@@ -55,7 +58,7 @@ Auf einem M4 läuft ein 4K-Film mit Entrauschen mit etwa 43 Bildern pro Sekunde,
 
 ## Installation
 
-1. `RefineOwl-*.zip` aus dem [aktuellen Release](https://github.com/krobipd/RefineOwl/releases/latest) laden, öffnen
+1. [RefineOwl.zip](https://github.com/krobipd/RefineOwl/releases/latest/download/RefineOwl.zip) ([aktuelles Release](https://github.com/krobipd/RefineOwl/releases/latest)) laden, öffnen
    und **RefineOwl** in den Ordner „Programme“ ziehen.
 2. App öffnen. macOS blockiert sie beim ersten Mal, weil sie nicht mit einem kostenpflichtigen
    Apple-Entwicklerkonto signiert ist. Auf **Fertig** klicken.

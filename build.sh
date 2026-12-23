@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds dist/RefineOwl.app on an Apple silicon Mac (macOS 26 or later, Xcode with the macOS 26 SDK or later).
-# Usage: ./build.sh [--install] [--zip]     --install: copy to /Applications     --zip: dist/RefineOwl-<version>.zip + checksum
+# Usage: ./build.sh [--install] [--zip]     --install: copy to /Applications     --zip: dist/RefineOwl.zip + checksum
 set -euo pipefail
 cd "$(dirname "$0")"
 VERSION=1.6.0; BUILD=18
@@ -67,7 +67,7 @@ codesign --verify --deep --strict "$APP"
 echo "built: $APP $VERSION ($BUILD), $(ls -d "$APP"/Contents/Resources/*.lproj | wc -l | tr -d ' ') languages"
 
 if [ $ZIP = 1 ]; then
-  (cd dist && ditto -c -k --keepParent RefineOwl.app RefineOwl-$VERSION.zip && shasum -a 256 RefineOwl-$VERSION.zip | tee RefineOwl-$VERSION.zip.sha256)
+  (cd dist && ditto -c -k --keepParent RefineOwl.app RefineOwl.zip && shasum -a 256 RefineOwl.zip | tee RefineOwl.zip.sha256)
 fi
 if [ $INSTALL = 1 ]; then
   if pgrep -f "/Applications/RefineOwl.app/Contents/MacOS/" >/dev/null; then echo "error: RefineOwl is running"; exit 1; fi

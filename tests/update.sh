@@ -19,9 +19,9 @@ start() {   # quits by itself once the update is loaded; otherwise stopped after
   open -n --env VT_TEST_DATEN="$D/daten" --env VT_TEST_ZUSTAND="$D/zustand.txt" --env VT_TEST_BEENDEN=update --env VT_TEST_FEED=http://127.0.0.1:$PORT/appcast.xml "$D/RefineOwl.app"
   sleep 3; for _ in $(seq "$1"); do pgrep -x RefineOwl >/dev/null || return 0; sleep 1; done; grep -E 'zustand|updates' "$D/zustand.txt" || true; pkill -x RefineOwl || true; sleep 1
 }
-release/appcast.sh http://127.0.0.1:$PORT; cp "dist/RefineOwl-$V.zip" "$D/srv/"
+release/appcast.sh http://127.0.0.1:$PORT; cp "dist/RefineOwl.zip" "$D/srv/"
 sed -E 's/edSignature="..../edSignature="AAAA/' dist/appcast.xml > "$D/srv/appcast.xml"
-old; start 20; echo "wrong signature: $(ver)"; [ "$(ver)" = 0.0.1 ]; grep -q "GET /RefineOwl-$V.zip" "$D/http.log"
+old; start 20; echo "wrong signature: $(ver)"; [ "$(ver)" = 0.0.1 ]; grep -q "GET /RefineOwl.zip" "$D/http.log"
 cp dist/appcast.xml "$D/srv/"
 old; start 40; for _ in 1 2 3 4 5 6 7 8 9 10; do [ "$(ver)" = "$V" ] && break; sleep 1; done
 echo "right signature: $(ver)"; [ "$(ver)" = "$V" ]; codesign --verify --deep --strict "$D/RefineOwl.app"; cmp "$D/RefineOwl.app/Contents/MacOS/RefineOwl" dist/RefineOwl.app/Contents/MacOS/RefineOwl

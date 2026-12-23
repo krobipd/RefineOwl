@@ -35,7 +35,7 @@ jobs:
         with:
           name: RefineOwl
           path: |
-            dist/RefineOwl-*.zip
+            dist/RefineOwl.zip
             dist/appcast.xml
 
   # A tag v<version> publishes the app built above, with the matching section of the changelog as release notes
@@ -56,8 +56,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           v="${GITHUB_REF_NAME#v}"
-          test -f "dist/RefineOwl-$v.zip"
-          grep -q "releases/download/v$v/RefineOwl-$v.zip" dist/appcast.xml
+          test -f "dist/RefineOwl.zip"
+          grep -q "releases/download/v$v/RefineOwl.zip" dist/appcast.xml
           awk -v v="## $v" '$0==v{a=1;next} /^## /{a=0} a' CHANGELOG.md > notes.md
-          (cd dist && sha256sum "RefineOwl-$v.zip" > "RefineOwl-$v.zip.sha256")
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "RefineOwl $v" --notes-file notes.md "dist/RefineOwl-$v.zip" "dist/RefineOwl-$v.zip.sha256" dist/appcast.xml
+          (cd dist && sha256sum "RefineOwl.zip" > "RefineOwl.zip.sha256")
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "RefineOwl $v" --notes-file notes.md "dist/RefineOwl.zip" "dist/RefineOwl.zip.sha256" dist/appcast.xml
