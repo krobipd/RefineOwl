@@ -72,6 +72,11 @@ Das ist nur beim ersten Mal nötig, Updates installiert die App danach selbst. W
 ändern will, dupliziert eines davon. Änderungen im Hauptfenster gelten nur bis zum Beenden der App, das Preset selbst
 bleibt, wie es ist.
 
+<p>
+<img src="docs/img/preset.png" width="330" alt="Ein Preset bearbeiten">
+<img src="docs/img/settings.png" width="475" alt="Allgemeine Einstellungen">
+</p>
+
 In den Einstellungen stehen außerdem die eigenen Sprachen, der Zusatz im Dateinamen, was danach mit der Quelle
 passiert (nichts oder Papierkorb) und der Ordner für Zwischendateien.
 
@@ -97,6 +102,19 @@ Nötig ist Xcode mit dem SDK von macOS 26.
 tests/model.sh             # Presets, Sprachen, Dateinamen (Sekunden)
 tests/edge-cases.sh        # ungewöhnliche Quellen, mit ffmpeg erzeugt (einige Minuten)
 ```
+
+| Pfad | Inhalt |
+|---|---|
+| `Sources/VTCore` | der ganze Ablauf: Analyse, Plan, Kodieren, Dolby Vision, Prüfungen |
+| `Sources/VTOberflaeche` | Oberfläche (SwiftUI), Warteliste, Presets, Einstellungen |
+| `Sources/vtenc` | Hilfsprogramm mit Dekoder, Rauschfilter und Encoder |
+| `Sources/vtk` | Version für die Kommandozeile |
+| `Lokalisierung` | Übersetzungen |
+
+## Übersetzungen
+
+Klingt eine Formulierung in deiner Sprache falsch? Jede Sprache ist eine einfache Textdatei in
+`Lokalisierung/uebersetzungen`, eine nummerierte Zeile je Text. Korrekturen sind als Issue oder Pull Request willkommen.
 
 ## Änderungen
 
