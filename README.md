@@ -117,6 +117,10 @@ Code comments and log files are in German.
 Found a wording that sounds wrong in your language? Every language is a plain text file in
 `Lokalisierung/uebersetzungen`, one numbered line per text. Corrections are welcome as an issue or pull request.
 
+## Changelog
+
+All changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
 ## Support Development
 
 RefineOwl is free and open source. If you find it useful, consider buying me a coffee:

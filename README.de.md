@@ -98,6 +98,10 @@ tests/model.sh             # Presets, Sprachen, Dateinamen (Sekunden)
 tests/edge-cases.sh        # ungewöhnliche Quellen, mit ffmpeg erzeugt (einige Minuten)
 ```
 
+## Änderungen
+
+Alle Änderungen stehen in [CHANGELOG.md](CHANGELOG.md) (englisch).
+
 ## Entwicklung unterstützen
 
 RefineOwl ist kostenlos und quelloffen. Wenn dir die App hilft, freue ich mich über einen Kaffee:
