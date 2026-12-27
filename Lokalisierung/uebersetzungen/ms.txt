@@ -51,7 +51,6 @@
 056	Butiran · %@
 057	Fail sementara akan dipadam dan anda kembali ke pilihan.
 058	Teruskan Juga
-060	Dolby Vision profil 5 (tanpa asas HDR10) tidak disokong
 061	Cipta Dolby Vision daripada HDR10+
 062	Cipta Dolby Vision daripada pengukuran
 063	Sisipkan Dolby Vision

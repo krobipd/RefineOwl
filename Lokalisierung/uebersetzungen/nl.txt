@@ -51,7 +51,6 @@
 056	Details · %@
 057	De tijdelijke bestanden worden verwijderd en je gaat terug naar de selectie.
 058	Toch doorgaan
-060	Dolby Vision profiel 5 (zonder HDR10-basis) wordt niet ondersteund
 061	Maak Dolby Vision uit HDR10+
 062	Maak Dolby Vision uit de meting
 063	Voeg Dolby Vision in

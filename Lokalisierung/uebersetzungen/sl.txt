@@ -51,7 +51,6 @@
 056	Podrobnosti · %@
 057	Začasne datoteke bodo izbrisane in vrnili se boste na izbiro.
 058	Vseeno nadaljuj
-060	Dolby Vision profil 5 (brez osnove HDR10) ni podprt
 061	Ustvari Dolby Vision iz HDR10+
 062	Ustvari Dolby Vision iz meritve
 063	Vstavi Dolby Vision

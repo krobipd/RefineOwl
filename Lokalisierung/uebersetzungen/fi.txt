@@ -51,7 +51,6 @@
 056	Tiedot · %@
 057	Väliaikaiset tiedostot poistetaan, ja palaat valintaan.
 058	Jatka silti
-060	Dolby Vision -profiilia 5 (ilman HDR10-pohjaa) ei tueta
 061	Luo Dolby Vision HDR10+:sta
 062	Luo Dolby Vision mittauksesta
 063	Lisää Dolby Vision

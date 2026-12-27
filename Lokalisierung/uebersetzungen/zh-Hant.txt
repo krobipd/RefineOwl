@@ -51,7 +51,6 @@
 056	詳細資訊 · %@
 057	暫存檔案會被刪除，並返回選擇畫面。
 058	仍然繼續
-060	不支援 Dolby Vision 描述檔 5（無 HDR10 基礎層）
 061	從 HDR10+ 產生 Dolby Vision
 062	從測量結果產生 Dolby Vision
 063	插入 Dolby Vision

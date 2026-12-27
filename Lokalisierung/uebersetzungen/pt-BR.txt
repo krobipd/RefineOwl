@@ -51,7 +51,6 @@
 056	Detalhes · %@
 057	Os arquivos temporários serão apagados e você volta à seleção.
 058	Continuar Mesmo Assim
-060	O perfil 5 do Dolby Vision (sem base HDR10) não é compatível
 061	Criar Dolby Vision a partir do HDR10+
 062	Criar Dolby Vision a partir da medição
 063	Inserir Dolby Vision

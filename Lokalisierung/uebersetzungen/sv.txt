@@ -51,7 +51,6 @@
 056	Detaljer · %@
 057	De tillfälliga filerna raderas och du kommer tillbaka till urvalet.
 058	Fortsätt ändå
-060	Dolby Vision profil 5 (utan HDR10-bas) stöds inte
 061	Skapa Dolby Vision från HDR10+
 062	Skapa Dolby Vision från mätningen
 063	Infoga Dolby Vision

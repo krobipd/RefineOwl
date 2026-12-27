@@ -51,7 +51,6 @@
 056	Podrobnosti · %@
 057	Dočasné soubory budou smazány a vrátíte se k výběru.
 058	Přesto pokračovat
-060	Dolby Vision profil 5 (bez základu HDR10) není podporován
 061	Vytvořit Dolby Vision z HDR10+
 062	Vytvořit Dolby Vision z měření
 063	Vložit Dolby Vision

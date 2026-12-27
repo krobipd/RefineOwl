@@ -51,8 +51,9 @@ hineinziehen, **Alle starten** drücken, fertige Dateien abholen.
 |---|---|
 | **Eingabe** | MKV, MP4, M4V mit HEVC oder H.264, 8 oder 10 Bit |
 | **Ausgabe** | MKV mit HEVC Main 10 |
+| **Dolby Vision** | Profil 8 und 5. Profil 5 hat kein HDR10-Bild: Die Farben werden umgerechnet, heraus kommt Profil 8.1 mit HDR10 |
 | **Wenig getestet** | Dolby Vision Profil 7 (wird nach 8.1 umgewandelt) |
-| **Geht nicht** | Dolby Vision Profil 5, Zeilensprung-Video, Intel-Macs |
+| **Geht nicht** | Zeilensprung-Video, Intel-Macs |
 
 Auf einem M4 läuft ein 4K-Film mit Entrauschen mit etwa 43 Bildern pro Sekunde, Full HD mit etwa 130.
 

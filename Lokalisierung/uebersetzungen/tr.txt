@@ -51,7 +51,6 @@
 056	Ayrıntılar · %@
 057	Geçici dosyalar silinir ve seçime geri dönersiniz.
 058	Yine de Devam Et
-060	Dolby Vision profil 5 (HDR10 tabanı olmadan) desteklenmiyor
 061	HDR10+’dan Dolby Vision oluştur
 062	Ölçümden Dolby Vision oluştur
 063	Dolby Vision ekle

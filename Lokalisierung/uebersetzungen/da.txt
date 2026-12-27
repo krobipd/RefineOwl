@@ -51,7 +51,6 @@
 056	Detaljer · %@
 057	De midlertidige filer slettes, og du vender tilbage til valget.
 058	Fortsæt alligevel
-060	Dolby Vision profil 5 (uden HDR10-basis) understøttes ikke
 061	Opret Dolby Vision fra HDR10+
 062	Opret Dolby Vision fra målingen
 063	Indsæt Dolby Vision

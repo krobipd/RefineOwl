@@ -51,7 +51,6 @@
 056	詳細 · %@
 057	一時ファイルは削除され、選択画面に戻ります。
 058	それでも続ける
-060	Dolby Vision プロファイル 5（HDR10 ベースなし）には対応していません
 061	HDR10+ から Dolby Vision を作成
 062	測定から Dolby Vision を作成
 063	Dolby Vision を挿入

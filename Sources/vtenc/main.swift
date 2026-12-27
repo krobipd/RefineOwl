@@ -119,10 +119,15 @@ if let f = opts["fps"], !f.isEmpty {   // genaue Bildrate der Quelle, z. B. 2400
 }
 let canCursor = (try? await track.load(.canProvideSampleCursors)) ?? false
 
+// --dv5 <datei>: Quelle in Dolby Vision Profil 5 (Farbraum von Dolby, voller Bereich) - jedes Bild wird vor dem Filter auf der Grafikeinheit nach
+//   HDR10 umgerechnet. Der Dekoder liefert dann den vollen Bereich unkomprimiert (keine Rundung auf den begrenzten Bereich, von Metal lesbar).
+let dv5 = opts["dv5"].flatMap { $0.isEmpty ? nil : DV5Datei($0) }
+let leseFmt: OSType = dv5 == nil ? fmt : kCVPixelFormatType_420YpCbCr10BiPlanarFullRange
+
 func readerOutput(_ r: AVAssetReader) -> AVAssetReaderTrackOutput {
-    let o = AVAssetReaderTrackOutput(track: track, outputSettings: [
-        kCVPixelBufferPixelFormatTypeKey as String: fmt,
-        kCVPixelBufferIOSurfacePropertiesKey as String: [String: Any]()])
+    var form: [String: Any] = [kCVPixelBufferPixelFormatTypeKey as String: leseFmt, kCVPixelBufferIOSurfacePropertiesKey as String: [String: Any]()]
+    if dv5 != nil { form[kCVPixelBufferMetalCompatibilityKey as String] = true }
+    let o = AVAssetReaderTrackOutput(track: track, outputSettings: form)
     o.alwaysCopiesSampleData = false
     r.add(o)
     return o
@@ -137,7 +142,7 @@ do {
     guard r.startReading() else { fail("Reader: \(String(describing: r.error))") }
     while let sb = o.copyNextSampleBuffer() {
         if let ib = CMSampleBufferGetImageBuffer(sb) {
-            if CVPixelBufferGetPixelFormatType(ib) != fmt { fail("Dekoder liefert nicht &xv0") }
+            if CVPixelBufferGetPixelFormatType(ib) != leseFmt { fail("Dekoder liefert nicht das verlangte Bildformat") }
             w = CVPixelBufferGetWidth(ib); h = CVPixelBufferGetHeight(ib)
             firstDecodedPTS = CMSampleBufferGetPresentationTimeStamp(sb); break
         }
@@ -163,7 +168,7 @@ let cleanAperture: CFDictionary = [
 
 // Bild-Zeitstempel in Anzeigereihenfolge (nur fuer Abschnitte noetig; Sample-Cursor liest nur die Tabelle)
 var ptsList: [CMTime] = []
-if segCount > 1 || fortschritt || bereich != nil {
+if segCount > 1 || fortschritt || bereich != nil || dv5 != nil {
     if canCursor, let c = track.makeSampleCursor(presentationTimeStamp: .zero) {
         ptsList.append(c.presentationTimeStamp)
         while c.stepInPresentationOrder(byCount: 1) == 1 { ptsList.append(c.presentationTimeStamp) }
@@ -183,6 +188,16 @@ if segCount > 1 || fortschritt || bereich != nil {
     }
 }
 let total = segCount > 1 ? ptsList.count : 0
+if let d = dv5, d.bilder != ptsList.count { fail("--dv5: Kurven fuer \(d.bilder) Bilder, der Film hat \(ptsList.count)") }
+if dv5 != nil && farbe != "pq" { fail("--dv5 nur mit --farbe pq") }
+/// Nummer des Bilds (Anzeigereihenfolge) zu einem Zeitpunkt; hoechstens ein Viertel Bild daneben, sonst Abbruch statt falscher Kurve
+func bildNummer(_ pts: CMTime) -> Int {
+    var a = 0, b = ptsList.count
+    while a < b { let m = (a + b) / 2; if CMTimeCompare(ptsList[m], pts) < 0 { a = m + 1 } else { b = m } }
+    let i = [a - 1, a].filter { ptsList.indices.contains($0) }.min { abs(ptsList[$0].seconds - pts.seconds) < abs(ptsList[$1].seconds - pts.seconds) }
+    guard let n = i, abs(ptsList[n].seconds - pts.seconds) < 0.25 / fps else { fail("--dv5: kein Bild zum Zeitpunkt \(pts.seconds)") }
+    return n
+}
 var gesamtBilder = ptsList.count
 var bereichIdx: (Int, Int)? = nil
 if let (bs, bd) = bereich {
@@ -425,6 +440,7 @@ final class Segment {
     private var dstPool: CVPixelBufferPool?
     private var cropPool: CVPixelBufferPool?
     private var transfer: VTPixelTransferSession?
+    private var umrechner: DV5Umrechner?
 
     init(index: Int, encStart: CMTime?, encEnd: CMTime?, readRange: CMTimeRange?, expectedCount: Int?, firstIndex: Int, outFile: String) {
         self.index = index; self.encStart = encStart; self.encEnd = encEnd; self.readRange = readRange
@@ -433,7 +449,7 @@ final class Segment {
 
     func prepare() {
         if messPfad != nil { messer = Messer() }
-        if useCrop {
+        if let d = dv5 { umrechner = DV5Umrechner(d) } else if useCrop {   // --dv5 schneidet selbst zu
             var t: VTPixelTransferSession?
             guard VTPixelTransferSessionCreate(allocator: nil, pixelTransferSessionOut: &t) == noErr, let ts = t else {
                 fail("Pixel-Umrechner nicht verfuegbar")
@@ -503,10 +519,10 @@ final class Segment {
             while !eof && nIn <= n {
                 guard let sb = rOut.copyNextSampleBuffer() else { eof = true; break }
                 guard let ibSrc = CMSampleBufferGetImageBuffer(sb) else { continue }
-                if CVPixelBufferGetPixelFormatType(ibSrc) != fmt { fail("Dekoder liefert nicht &xv0") }
+                if CVPixelBufferGetPixelFormatType(ibSrc) != leseFmt { fail("Dekoder liefert nicht das verlangte Bildformat") }
                 if CVPixelBufferGetWidth(ibSrc) != srcW || CVPixelBufferGetHeight(ibSrc) != srcH { fail("Bildgroesse wechselt bei Bild \(nIn)") }
                 var ib = ibSrc
-                if useCrop {
+                if let u = umrechner { ib = u.umrechnen(ibSrc, bildNummer(CMSampleBufferGetPresentationTimeStamp(sb))) } else if useCrop {
                     CVBufferSetAttachment(ibSrc, kCVImageBufferCleanApertureKey, cleanAperture, .shouldPropagate)
                     var cb: CVPixelBuffer?
                     CVPixelBufferPoolCreatePixelBuffer(nil, cropPool!, &cb)
@@ -583,6 +599,7 @@ final class Segment {
                        index + 1, nIn, lastReadPTS.seconds, encStart?.seconds ?? -1, firstPTS.seconds, lastPTS.seconds,
                        nSubmitted, expectedCount ?? -1))
         }
+        if let u = umrechner { log(String(format: "  Farbumrechnung Abschnitt %d: %d Bilder, %.1f ms/Bild", index + 1, u.anzahl, u.sekunden / Double(max(u.anzahl, 1)) * 1000)) }
         reader.cancelReading()
         VTCompressionSessionCompleteFrames(session, untilPresentationTimeStamp: .invalid)
         if let e = encodeError { fail(e) }

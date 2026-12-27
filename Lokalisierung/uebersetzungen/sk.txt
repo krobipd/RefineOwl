@@ -51,7 +51,6 @@
 056	Podrobnosti · %@
 057	Dočasné súbory sa vymažú a vrátite sa k výberu.
 058	Napriek tomu pokračovať
-060	Dolby Vision profil 5 (bez základu HDR10) nie je podporovaný
 061	Vytvoriť Dolby Vision z HDR10+
 062	Vytvoriť Dolby Vision z merania
 063	Vložiť Dolby Vision

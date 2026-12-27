@@ -248,7 +248,8 @@ public final class Kodierer {
         melde(.quelle, 0, 0, 0)
         let q = try leseQuelle(src, zwischen: a.tempBasis) { n in melde(.quelle, 0, 0, n) }
         if let g = q.ersatzweg { log("HINWEIS: ffprobe scheitert an der Datei (\(g)) - Angaben aus einem 2-s-Ausschnitt ohne Untertitel") }
-        let v = q.v, sd = q.sd
+        let v = q.v
+        var sd = q.sd
         let w = v.i("width"), h = v.i("height")
         let fps = bildrate(v)
         let codec = v.s("codec_name") ?? "", pix = v.s("pix_fmt") ?? ""
@@ -264,34 +265,43 @@ public final class Kodierer {
         let klasse: Klasse = (w <= 1920 && h <= 1080) ? .hd : .uhd
         let trc = v.s("color_transfer").flatMap { $0.isEmpty ? nil : $0 } ?? "unknown"
         let prim = v.s("color_primaries").flatMap { $0.isEmpty ? nil : $0 } ?? "unknown"
-        let farbe: Farbe
-        if trc == "smpte2084" { farbe = .pq }
-        else if trc == "arib-std-b67" { farbe = .hlg }
-        else if ["unknown", "bt709", "smpte170m", "bt470bg", "gamma22", "gamma28", "iec61966-2-1"].contains(trc)
-                    && ["unknown", "bt709", "smpte170m", "bt470bg", "smpte240m"].contains(prim) { farbe = .sdr }
-        else { throw VTFehler("unbekannte Farbangabe der Quelle (\(prim)/\(trc))", anzeige: "Unbekannte Farbangabe der Quelle (\(prim)/\(trc))", art: .quelleUngeeignet) }
-        if farbe != .sdr && prim != "bt2020" {
-            throw VTFehler("HDR ohne BT.2020-Farbraum (\(prim)/\(trc)) wird nicht unterstuetzt", anzeige: "HDR ohne BT.2020-Farbraum wird nicht unterstützt", art: .quelleUngeeignet)
-        }
-        let ist601 = farbe == .sdr && SDRFarbe(prim: prim, matrix: v.s("color_space") ?? "", w: w, h: h).ist601
-        let farbeText = (ist601 ? "SDR (BT.601)" : farbe.name) + (bits == 8 ? ", 8 bit" : "")
         var (dvp, _, _) = dvInfo(sd)
         if dvp != 0 && Testschalter.wert("OHNE_QUELL_DV") == "1" {
             log("TEST: Dolby Vision der Quelle wird ignoriert (VT_TEST_OHNE_QUELL_DV)")
             dvp = 0
         }
-        if dvp == 5 { throw VTFehler("Dolby Vision Profil 5 (ohne HDR10-Basis) wird nicht unterstuetzt", anzeige: "Dolby Vision Profil 5 (ohne HDR10-Basis) wird nicht unterstützt", art: .quelleUngeeignet) }
+        // Profil 5: kein HDR10 im Bild, die Farbangaben fehlen. Kennung und HDR10-Werte stehen in den Dolby-Vision-Daten selbst (auch bei
+        // Dolby Vision ohne Angabe im Container). Das Bild wird beim Kodieren umgerechnet, siehe DolbyVision5.swift.
+        var probe: DV5Probe?
+        if (dvp == 5 || dvp == -1) && codec == "hevc" {
+            let p = try DV5Probe(src, zwischen: a.tempBasis)
+            if let s = try p.stueck("0", bilder: 1, was: "Dolby Vision") {
+                if s.rpu[0].i("dovi_profile") == 5 { dvp = 5; probe = p; sd += DV5Probe.hdr10Angaben(s.rpu[0]) }
+            }
+            if dvp == 5 && probe == nil { throw VTFehler("Dolby Vision Profil 5: Daten nicht lesbar", art: .programm, programm: "dovi_tool") }
+        }
+        let farbe: Farbe
+        if dvp == 5 || trc == "smpte2084" { farbe = .pq }
+        else if trc == "arib-std-b67" { farbe = .hlg }
+        else if ["unknown", "bt709", "smpte170m", "bt470bg", "gamma22", "gamma28", "iec61966-2-1"].contains(trc)
+                    && ["unknown", "bt709", "smpte170m", "bt470bg", "smpte240m"].contains(prim) { farbe = .sdr }
+        else { throw VTFehler("unbekannte Farbangabe der Quelle (\(prim)/\(trc))", anzeige: "Unbekannte Farbangabe der Quelle (\(prim)/\(trc))", art: .quelleUngeeignet) }
+        if farbe != .sdr && prim != "bt2020" && dvp != 5 {
+            throw VTFehler("HDR ohne BT.2020-Farbraum (\(prim)/\(trc)) wird nicht unterstuetzt", anzeige: "HDR ohne BT.2020-Farbraum wird nicht unterstützt", art: .quelleUngeeignet)
+        }
+        let ist601 = farbe == .sdr && SDRFarbe(prim: prim, matrix: v.s("color_space") ?? "", w: w, h: h).ist601
+        let farbeText = (ist601 ? "SDR (BT.601)" : farbe.name) + (bits == 8 ? ", 8 bit" : "")
         let st = Double(v.s("start_time") ?? "0") ?? 0
         // spaeter Beginn (Video nach dem Ton) geht seit 1.5.0 ueber die Zeitstempel der Bilder; vor 0 oder eine Datei, die selbst nicht
         // bei 0 beginnt (Fernsehmitschnitt), weiter nicht
         if st < -0.001 || abs(q.startZeit) > 0.001 && abs(st) > 0.001 { throw VTFehler("Video beginnt nicht bei 0 (\(v.s("start_time") ?? "") s) - Ton/Bild wuerde verschoben", anzeige: "Das Video beginnt nicht bei 0 – Ton und Bild würden verschoben", art: .quelleUngeeignet) }
         let (master, cll) = farbe != .sdr ? hdr10Werte(sd) : (nil, nil)
         let hdr10p = farbe == .pq && codec == "hevc" && sd.contains { ($0.s("side_data_type") ?? "").contains("2094-40") }
-        log("Video: \(w)x\(h), \(fps) fps, \(farbeText)\(hdr10p ? ", HDR10+" : "")\(dvp != 0 ? ", Dolby Vision Profil \(dvp)" : "")\(dvp == 7 ? " (wird nach 8.1 gewandelt - UNGETESTET)" : "")")
+        log("Video: \(w)x\(h), \(fps) fps, \(dvp == 5 ? "10 bit" : farbeText)\(hdr10p ? ", HDR10+" : "")\(dvp != 0 ? ", Dolby Vision Profil \(dvp)" : "")\(dvp == 7 ? " (wird nach 8.1 gewandelt - UNGETESTET)" : dvp == 5 ? " (Bild wird in HDR10 umgerechnet, Dolby Vision wird 8.1)" : "")")
         let dauer = q.dauer
         gesamt = analyseTeilschritte(dauer: dauer, rauschen: a.stufe == .auto, vorschau: analyseMitVorschau)
         let (balken, stellen) = dauer > 10
-            ? try erkenneBalken(src, dauer, w, h) { k in melde(.balken, k, MESSSTELLEN, 3 + k - 1) }
+            ? try erkenneBalken(src, dauer, w, h, probe) { k in melde(.balken, k, MESSSTELLEN, 3 + k - 1) }
             : (Raender(), 0)
         var f = Fakten(w: w, h: h, fps: fps, codec: codec, bits: bits, klasse: klasse,
                        farbe: farbe, farbeText: farbeText, dvProfil: dvp, hdr10plus: hdr10p, mastering: master, cll: cll, dauer: dauer,
@@ -310,7 +320,7 @@ public final class Kodierer {
         if a.stufe == .auto {
             log("Automatik: messe Rauschen an \(MESSSTELLEN) Stellen ...")
             let vorher = 3 + (dauer > 10 ? MESSSTELLEN : 0)
-            let (m, e) = try messeRauschen(src, dauer, w, h, balken) { k in melde(.rauschen, k, MESSSTELLEN, vorher + k - 1) }
+            let (m, e) = try messeRauschen(src, dauer, w, h, balken, probe) { k in melde(.rauschen, k, MESSSTELLEN, vorher + k - 1) }
             f.rauschMittel = m; f.rauschEinzeln = e
             if let m = m {
                 log("    Rausch-Index Quelle \(f2(m)) (Mittel aus \(e.count) Stellen: \(e.map { f2($0) }.joined(separator: " ")))")
@@ -409,7 +419,7 @@ public final class Kodierer {
         guard let f = k.fakten, let p = k.plan else { throw VTFehler("erst analysieren", art: .intern) }
         fakten = f; plan = p
         kopfZeile()
-        log("Video: \(f.w)x\(f.h), \(f.fps) fps, \(f.farbeText)\(f.hdr10plus ? ", HDR10+" : "")\(f.dvProfil != 0 ? ", Dolby Vision Profil \(f.dvProfil)" : "")")
+        log("Video: \(f.w)x\(f.h), \(f.fps) fps, \(f.dvProfil == 5 ? "10 bit" : f.farbeText)\(f.hdr10plus ? ", HDR10+" : "")\(f.dvProfil != 0 ? ", Dolby Vision Profil \(f.dvProfil)" : "")")
         if let d = p.dvErzeugen { log("Dolby Vision: wird erzeugt (\(d == .hdr10plus ? "aus HDR10+ und eigener Messung" : "aus eigener Messung"))") }
         if let m = f.rauschMittel { log("    Rausch-Index Quelle \(f2(m)) (Mittel aus \(f.rauschEinzeln.count) Stellen)") }
         log("Entrauschen: Apple-Filter \(f2(p.staerke)) (\(p.stufeText)\(optionen.stufe == .auto ? ", automatisch" : ""))")
@@ -621,14 +631,23 @@ public final class Kodierer {
                 // ein Profil-7-Film erst nach dem Kodieren an der Pruefung ("kein Profil 8").
                 if dvp == -1 {
                     log("    Dolby Vision ohne Angabe im Container - Profil laut Daten: \(info.profil)")
-                    if info.profil == 5 {
-                        throw VTFehler("Dolby Vision Profil 5 (ohne HDR10-Basis) wird nicht unterstuetzt",
-                                       anzeige: "Dolby Vision Profil 5 (ohne HDR10-Basis) wird nicht unterstützt", art: .quelleUngeeignet)
-                    }
+                    // Profil 5 erkennt schon die Analyse; hier hiesse es, dass der Film mittendrin wechselt
+                    if info.profil == 5 { throw VTFehler("Dolby Vision Profil 5 erst nach der Analyse erkannt", art: .programm, programm: "dovi_tool") }
                     if info.profil == 7 { try extrahiere(profil7: true); info = try rpuInfo(rpu!) }
                 }
                 rpuBilder = info.bilder
                 let l5 = info.l5
+                if dvp == 5 {
+                    // Kurven je Bild fuer die Umrechnung in vtenc; die Daten selbst nach Profil 8.1 (Modus 3, Werte je Szene bleiben)
+                    let (n, stuecke) = try schreibeDV5(rpu!, T("dv5.bin"), json: T("dv5.json"))
+                    if n != rpuBilder { throw VTFehler("Dolby Vision Profil 5: Kurven fuer \(n) statt \(rpuBilder) Bilder", art: .pruefung) }
+                    try JSONSerialization.data(withJSONObject: ["mode": 3]).write(to: URL(fileURLWithPath: T("rpu-81.json")))
+                    try lauf(["dovi_tool", "editor", "-i", rpu!, "-j", T("rpu-81.json"), "-o", T("rpu-81.bin")])
+                    rpu = T("rpu-81.bin")
+                    info = try rpuInfo(rpu!)
+                    if info.profil != 8 || info.bilder != rpuBilder { throw VTFehler("Dolby Vision: Umwandlung nach 8.1 ergab Profil \(info.profil), \(info.bilder) Bilder", art: .pruefung) }
+                    log("    Profil 5 -> 8.1, \(stuecke) verschiedene Farbkurven")
+                }
                 log("    RPU: \(rpuBilder) Bilder, aktiver Bereich (L5): \(l5)")
                 if let z = p.zuschnitt {
                     // Balken sind weg -> aktiven Bereich in der RPU auf 0 setzen (wie HandBrakes RPU-Umrechner beim Crop)
@@ -683,10 +702,11 @@ public final class Kodierer {
     }
 
     /// gemeinsame vtenc-Schalter fuer Kodieren und Tempo-Messung (eine Stelle statt zwei)
-    func vtencBasis(_ f: Fakten, _ p: Plan, ein: String, aus: String, segmente: Int) -> [String] {
-        var cmd = [vtenc, "--in", ein, "--out", aus, "--staerke", pyStr(p.staerke), "--qualitaet", pyStr(p.qualitaet), "--fps", f.fps,
+    func vtencBasis(_ f: Fakten, _ p: Plan, _ T: (String) -> String, aus: String, segmente: Int) -> [String] {
+        var cmd = [vtenc, "--in", T("video.mov"), "--out", aus, "--staerke", pyStr(p.staerke), "--qualitaet", pyStr(p.qualitaet), "--fps", f.fps,
                    "--chroma", f.v.s("chroma_location") == "left" ? "left" : "topleft", "--segmente", String(segmente), "--farbe", f.farbe.rawValue]
         if let c = f.sdr { cmd += ["--sdrfarbe", "\(c.primaries),\(c.matrix)"] }
+        if f.dvProfil == 5 { cmd += ["--dv5", T("dv5.bin")] }
         if let z = p.zuschnitt { cmd += ["--crop", z.vtencCrop] }
         if let (a, b) = f.bildpunkt { cmd += ["--bildpunkt", "\(a):\(b)"] }
         return cmd
@@ -799,7 +819,7 @@ public final class Kodierer {
         log("3/6 Entrauschen + Kodieren (Apple-Hardware) ...")
         try schritt(.kodieren)
         let t = Date()
-        var cmd = vtencBasis(f, p, ein: T("video.mov"), aus: T("enc.mov"), segmente: segmente) + ["--fortschritt", "1", "--zeiten", T("zeiten.txt")]
+        var cmd = vtencBasis(f, p, T, aus: T("enc.mov"), segmente: segmente) + ["--fortschritt", "1", "--zeiten", T("zeiten.txt")]
         if f.videoStart > 0 { cmd += ["--versatz", String(format: "%.6f", f.videoStart)] }
         if let m = f.mastering { cmd += ["--master", m.vt] }
         if let c = f.cll { cmd += ["--cll", "\(c.0),\(c.1)"] }

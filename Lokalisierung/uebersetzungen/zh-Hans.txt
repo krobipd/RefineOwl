@@ -51,7 +51,6 @@
 056	详细信息 · %@
 057	临时文件将被删除，并返回选择界面。
 058	仍然继续
-060	不支持 Dolby Vision 配置文件 5（无 HDR10 基础层）
 061	从 HDR10+ 生成 Dolby Vision
 062	从测量结果生成 Dolby Vision
 063	插入 Dolby Vision

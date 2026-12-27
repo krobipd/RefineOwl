@@ -51,8 +51,9 @@ folder, press **Start All**, and collect the finished files.
 |---|---|
 | **Input** | MKV, MP4, M4V with HEVC or H.264, 8 or 10 bit |
 | **Output** | MKV with HEVC Main 10 |
+| **Dolby Vision** | Profiles 8 and 5. Profile 5 has no HDR10 picture: the colors are converted, the result is profile 8.1 with HDR10 |
 | **Little tested** | Dolby Vision profile 7 (is converted to 8.1) |
-| **Not supported** | Dolby Vision profile 5, interlaced video, Intel Macs |
+| **Not supported** | Interlaced video, Intel Macs |
 
 On an M4, a 4K film runs at about 43 frames per second with denoising, Full HD at about 130.
 

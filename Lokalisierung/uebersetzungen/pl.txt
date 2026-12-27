@@ -51,7 +51,6 @@
 056	Szczegóły · %@
 057	Pliki tymczasowe zostaną usunięte, a Ty wrócisz do wyboru.
 058	Kontynuuj mimo to
-060	Dolby Vision w profilu 5 (bez bazy HDR10) nie jest obsługiwany
 061	Utwórz Dolby Vision z HDR10+
 062	Utwórz Dolby Vision z pomiaru
 063	Wstaw Dolby Vision

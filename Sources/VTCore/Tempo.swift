@@ -66,7 +66,7 @@ extension Kodierer {
         let fenster = min(20, f.dauer * 0.6), start = max(0, f.dauer / 2 - fenster / 2)
         var fps: [Int: Double] = [:]
         func probe(_ n: Int) throws -> Double {
-            let cmd = vtencBasis(f, p, ein: T("video.mov"), aus: T("tempo.mov"), segmente: n) + ["--bereich", String(format: "%.2f:%.2f", start, fenster)]
+            let cmd = vtencBasis(f, p, T, aus: T("tempo.mov"), segmente: n) + ["--bereich", String(format: "%.2f:%.2f", start, fenster)]
             let (rc, aus, meldungen) = try laufVtenc(["/usr/bin/nice", "-n", "10"] + cmd)
             for z in aus.split(separator: "\n") where z.hasPrefix("DATEI ") { try? FileManager.default.removeItem(atPath: String(z.dropFirst(6))) }
             try Abbruch.aktuell.pruefe()

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.0
+
+- Films in Dolby Vision profile 5 (common with streaming releases) are supported: the colors are converted while encoding and the result is Dolby Vision profile 8.1 with HDR10. The Dolby Vision scene data is kept
+
 ## 1.6.0
 
 - Updates install themselves: the app looks for a new version once a day, loads it in the background and installs it when you quit, never while it is encoding. Can be switched off in the settings

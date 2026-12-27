@@ -90,7 +90,7 @@ extension FilmInfo {
         var formate: [(String, Bool)] = []
         if f.dvProfil != 0 { formate.append(("Dolby Vision", true)) }
         if f.hdr10plus { formate.append(("HDR10+", true)) }
-        if f.farbe == .pq { formate.append(("HDR10", true)) }
+        if f.farbe == .pq && f.dvProfil != 5 { formate.append(("HDR10", true)) }   // Profil 5 hat kein HDR10 im Bild
         if f.farbe == .hlg { formate.append(("HLG", true)) }
         if f.farbe == .sdr { formate.append(("SDR", false)) }
         formate.append((String(localized: "\(f.bits) bit"), false))
@@ -554,7 +554,7 @@ public final class AppModell {
         }
         let k = Kodierer(quelle: e.quelle.path, optionen: o, protokoll: prot, vtenc: vtenc, version: AppModell.fassung, stamp: AppModell.stempel())
         k.analyseMitVorschau = true; k.nurMessen = true
-        let pfad = e.quelle.path, ab = Abbruch(), zielOrdnerPfad = zielDatei(e).deletingLastPathComponent().path, id = e.id
+        let pfad = e.quelle.path, zwischen = o.tempBasis, ab = Abbruch(), zielOrdnerPfad = zielDatei(e).deletingLastPathComponent().path, id = e.id
         analyseAbbruch = ab
         Task { @MainActor [weak self] in
             do {
@@ -563,7 +563,7 @@ public final class AppModell {
                     let (f, _) = try ab.fuer { try k.analysiere() }
                     let gesamt = analyseTeilschritte(dauer: f.dauer, rauschen: true, vorschau: true)
                     prot.melde(.analyse(.vorschau, stelle: 0, von: 0, erledigt: gesamt - 1, gesamt: gesamt))
-                    let bild = ab.fuer { Vorschau.bild(pfad, f) }
+                    let bild = ab.fuer { Vorschau.bild(pfad, f, zwischen: zwischen) }
                     guard let sp = warteAuf(ab, { Speicher.von(pfad) }), let zs = warteAuf(ab, { Speicher.von(zielOrdnerPfad) }) else {
                         throw VTFehler("abgebrochen", art: .abgebrochen)
                     }

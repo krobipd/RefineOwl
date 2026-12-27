@@ -51,7 +51,6 @@
 056	Detail · %@
 057	File sementara akan dihapus dan Anda kembali ke pilihan.
 058	Tetap Lanjutkan
-060	Dolby Vision profil 5 (tanpa dasar HDR10) tidak didukung
 061	Buat Dolby Vision dari HDR10+
 062	Buat Dolby Vision dari pengukuran
 063	Sisipkan Dolby Vision

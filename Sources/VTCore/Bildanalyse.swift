@@ -20,13 +20,19 @@ func pruefeMessstelle(_ r: Lauf, _ was: String) throws {
 /// ((oben, unten, links, rechts), gueltige Stellen) - vorsichtig: Minimum ueber alle Stellen, Schwarzbilder zaehlen
 /// nicht; genaue Raender aus cropdetect x1/x2/y1/y2, je Seite auf gerade Zahl abgerundet (4:2:0). `stelle` meldet jede
 /// beginnende Stelle (1...MESSSTELLEN) fuer die Fortschrittsanzeige.
-func erkenneBalken(_ src: String, _ dauer: Double, _ w: Int, _ h: Int, stelle: (Int) -> Void = { _ in }) throws -> (Raender, Int) {
+func erkenneBalken(_ src: String, _ dauer: Double, _ w: Int, _ h: Int, _ dv5: DV5Probe? = nil,
+                   stelle: (Int) -> Void = { _ in }) throws -> (Raender, Int) {
     var werte: [(Int, Int, Int, Int)] = []
     for k in 0..<MESSSTELLEN {
         stelle(k + 1)   // Stelle k+1 beginnt
+        var ein = ["-ss", zeitpunkt(dauer, k), "-i", src], grenze = "0.08"
+        if let p = dv5 {   // Profil 5: Schwelle derselben Helligkeit (81 von 1023 im ueblichen Bereich) in Rohwerten dieser Stelle
+            guard let s = try p.messstelle(zeitpunkt(dauer, k), "Balkensuche") else { continue }
+            ein = ["-i", s.datei]; grenze = String(format: "%.5f", Double(s.helligkeit.lastIndex { $0 <= 81 } ?? 0) / 1023)
+        }
         // -threads 4: Software-Dekoder sonst ~700 % CPU (gemessen); Ergebnis gleich
-        let r = try lauf(["ffmpeg", "-hide_banner", "-nostdin", "-threads", "4", "-ss", zeitpunkt(dauer, k), "-i", src, "-map", "0:v:0", "-frames:v", "24",
-                          "-vf", "cropdetect=limit=0.08:round=1:reset=0", "-f", "null", "-"], pruefen: false)
+        let r = try lauf(["ffmpeg", "-hide_banner", "-nostdin", "-threads", "4"] + ein + ["-map", "0:v:0", "-frames:v", "24",
+                          "-vf", "cropdetect=limit=\(grenze):round=1:reset=0", "-f", "null", "-"], pruefen: false)
         try pruefeMessstelle(r, "Balkensuche")
         let zeilen = r.fehlerText.split(separator: "\n").filter { $0.contains(" y2:") && $0.contains(" x1:") }
         guard let z = zeilen.last else { continue }
@@ -75,7 +81,7 @@ func rauschIndex(_ raw: Data, _ w: Int, _ h: Int) -> (Double, Double) {
 
 /// Rauschen an MESSSTELLEN Stellen, Mitte der Bildflaeche OHNE Balken (hoechstens 1920x1080); sehr dunkle Bilder zaehlen
 /// nicht. (Mittelwert oder nil, Einzelwerte gerundet auf 2 Stellen).
-func messeRauschen(_ src: String, _ dauer: Double, _ w: Int, _ h: Int, _ balken: Raender,
+func messeRauschen(_ src: String, _ dauer: Double, _ w: Int, _ h: Int, _ balken: Raender, _ dv5: DV5Probe? = nil,
                    stelle: (Int) -> Void = { _ in }) throws -> (Double?, [Double]) {
     let (oben, unten, links, rechts) = (balken.oben, balken.unten, balken.links, balken.rechts)
     let aw = w - links - rechts, ah = h - oben - unten
@@ -84,6 +90,13 @@ func messeRauschen(_ src: String, _ dauer: Double, _ w: Int, _ h: Int, _ balken:
     var werte: [Double] = []
     for k in 0..<MESSSTELLEN {
         stelle(k + 1)   // Stelle k+1 beginnt
+        if let p = dv5 {   // Profil 5: mittleres Bild des Stuecks, mit seiner Kurve in die uebliche Helligkeit umgerechnet
+            guard let s = try p.messstelle(zeitpunkt(dauer, k), "Rauschmessung"), let y = try dv5Helligkeit(s.datei, s.vomEnde, cw, ch, cx, cy) else { continue }
+            let (idx, hell) = rauschIndex(y.withUnsafeBytes { b in
+                Data(bytes: b.bindMemory(to: UInt16.self).map { s.helligkeit[min(Int($0), 1023)] }, count: cw * ch * 2) }, cw, ch)
+            if hell >= 100 { werte.append(pyRound2(idx)) }
+            continue
+        }
         let r = try lauf(["ffmpeg", "-v", "error", "-nostdin", "-threads", "4", "-ss", zeitpunkt(dauer, k), "-i", src, "-map", "0:v:0", "-frames:v", "1",
                           "-vf", "crop=\(cw):\(ch):\(cx):\(cy),format=gray10le", "-f", "rawvideo", "-"], pruefen: false)
         try pruefeMessstelle(r, "Rauschmessung")

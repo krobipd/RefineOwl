@@ -51,7 +51,6 @@
 056	Details · %@
 057	The temporary files will be deleted and you return to the selection.
 058	Continue Anyway
-060	Dolby Vision profile 5 (without HDR10 base) is not supported
 061	Create Dolby Vision from HDR10+
 062	Create Dolby Vision from the measurement
 063	Insert Dolby Vision

@@ -51,7 +51,6 @@
 056	Részletek · %@
 057	Az ideiglenes fájlok törlődnek, és visszatér a kiválasztáshoz.
 058	Folytatás mégis
-060	A Dolby Vision 5-ös profil (HDR10 alap nélkül) nem támogatott
 061	Dolby Vision létrehozása HDR10+-ból
 062	Dolby Vision létrehozása a mérésből
 063	Dolby Vision beillesztése

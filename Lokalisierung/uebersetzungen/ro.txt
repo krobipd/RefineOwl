@@ -51,7 +51,6 @@
 056	Detalii · %@
 057	Fișierele temporare vor fi șterse și reveniți la selecție.
 058	Continuați totuși
-060	Dolby Vision profil 5 (fără bază HDR10) nu este acceptat
 061	Creați Dolby Vision din HDR10+
 062	Creați Dolby Vision din măsurare
 063	Inserați Dolby Vision

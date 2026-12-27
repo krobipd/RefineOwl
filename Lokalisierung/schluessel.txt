@@ -52,7 +52,6 @@
 057	Die Zwischendateien werden gelöscht, du kommst zurück zur Auswahl.
 058	Doch weitermachen
 059	Dolby Vision
-060	Dolby Vision Profil 5 (ohne HDR10-Basis) wird nicht unterstützt
 061	Dolby Vision aus HDR10+ erzeugen
 062	Dolby Vision aus der Messung erzeugen
 063	Dolby Vision einsetzen

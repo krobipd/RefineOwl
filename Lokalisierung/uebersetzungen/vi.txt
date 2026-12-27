@@ -51,7 +51,6 @@
 056	Chi tiết · %@
 057	Các tệp tạm sẽ bị xóa và bạn quay lại phần chọn.
 058	Vẫn tiếp tục
-060	Không hỗ trợ Dolby Vision cấu hình 5 (không có nền HDR10)
 061	Tạo Dolby Vision từ HDR10+
 062	Tạo Dolby Vision từ kết quả đo
 063	Chèn Dolby Vision
