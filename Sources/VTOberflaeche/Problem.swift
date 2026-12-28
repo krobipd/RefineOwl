@@ -374,9 +374,7 @@ extension AppModell {
         let ab = e.abbruch
         let ordner = (ziel as NSString).deletingLastPathComponent
         let ersetzen = e.zielErsetzen, altePart = e.partDatei
-        let partMerken: (String?) -> Void = { [weak self, weak e] pfad in
-            DispatchQueue.main.async { MainActor.assumeIsolated { if let e = e { e.partDatei = pfad; self?.speichern() } } }
-        }
+        let partMerken = partMerker(e)
         Task { @MainActor [weak self] in
             do {
                 // dieselbe Funktion wie im normalen Ablauf (bis 1.3.0 eine zweite Kopie mit eigener 60-s-Grenze)

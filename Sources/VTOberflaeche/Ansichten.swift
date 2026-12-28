@@ -784,9 +784,6 @@ public struct ListenStatus: View {
 
 enum ListenModus { case auswahl, status, fertig }
 
-/// vtvorschau: ImageRenderer zeichnet keinen ScrollView-Inhalt -> dieselben Zeilen ohne ScrollView (nur zur Pruefung)
-public enum Pruefschalter { nonisolated(unsafe) public static var ohneScrollen = false }
-
 struct ListenAnsicht: View {
     @Bindable var m: AppModell
     let modus: ListenModus
@@ -813,10 +810,7 @@ struct ListenAnsicht: View {
             }
             ScrollViewReader { proxy in
                 let hoehe = min(maxH, max(ListenAnsicht.zeilenHoehe, CGFloat(eintraege.count) * ListenAnsicht.zeilenHoehe))
-                Group {
-                    if Pruefschalter.ohneScrollen { zeilen(eintraege).frame(height: hoehe, alignment: .top).clipped() }
-                    else { ScrollView { zeilen(eintraege) }.frame(height: hoehe) }
-                }
+                ScrollView { zeilen(eintraege) }.frame(height: hoehe)
                 // Pfeiltasten waehlen, Leertaste oeffnet wie ein Klick. Nicht die Eingabetaste: die gehoert dem Hauptknopf
                 .focusable().focusEffectDisabled().focused($tastatur)
                 .onKeyPress(.upArrow) { bewegen(-1, eintraege, proxy) }
@@ -884,10 +878,6 @@ struct ListenZeile: View {
     let istGewaehlt: Bool
     let hatTastatur: Bool
     let waehlen: () -> Void
-    var body: some View {
-        if Pruefschalter.ohneScrollen { inhalt } else { mitBedienung }   // ImageRenderer zeichnet Ziehen/Menue nicht
-    }
-
     var inhalt: some View {
         HStack(spacing: 10) {
             Image(systemName: symbol.0).foregroundStyle(symbol.1).frame(width: 18).accessibilityHidden(true)   // Stand steht rechts als Text
@@ -913,7 +903,7 @@ struct ListenZeile: View {
         .contentShape(Rectangle())
     }
 
-    var mitBedienung: some View {
+    var body: some View {
         inhalt
         .onTapGesture { waehlen() }
         // VoiceOver: eine Zeile = ein Schalter; Entfernen und Umsortieren als Aktionen

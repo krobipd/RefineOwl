@@ -1,7 +1,7 @@
 // Quelle einlesen (mkvmerge + ffprobe), Spurwahl, HDR10-Werte, Dolby-Vision-Kennung.
 import Foundation
 
-public struct Spur {
+public struct Spur: Sendable {
     public let id: Int
     public let typ: String          // video | audio | subtitles
     public let codec: String

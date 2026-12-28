@@ -156,8 +156,8 @@ public struct Laufstatus {
 }
 
 /// MacBook (mit eingebautem Akku)? - fuer den Hinweis in der Statusanzeige. vtvorschau kann es erzwingen.
-public enum Geraet {
-    nonisolated(unsafe) public static var laptopErzwingen: Bool?
+@MainActor public enum Geraet {
+    public static var laptopErzwingen: Bool?
     public static var istLaptop: Bool {
         if let e = laptopErzwingen { return e }
         guard let info = IOPSCopyPowerSourcesInfo()?.takeRetainedValue(),
@@ -552,16 +552,15 @@ public final class AppModell {
         var o = Optionen()
         o.stufe = .auto   // Rauschen immer messen, damit "Auto" sofort einen Wert zeigt
         o.tempBasis = AppModell.tempBasis
-        let prot = Protokoll(pfad: nil)
         // Fortschritt ueber den Meldeweg des Ablaufs (bis 1.3.0 las die App dafuer deutsche Protokollzeilen aus)
         // weak schon hier: erst im Task hielte Eintrag -> Kodierer -> Protokoll -> Eintrag den Film bis zum Beenden im Speicher
-        prot.aufEreignis = { [weak e] ev in
+        let prot = Protokoll(pfad: nil, aufEreignis: { [weak e] ev in
             guard case .analyse(let teil, let stelle, let von, let erledigt, let gesamt) = ev else { return }
             Task { @MainActor in
                 e?.analyseText = AppModell.analyseText(teil, stelle, von)
                 e?.analyseAnteil = gesamt > 0 ? min(1, Double(erledigt) / Double(gesamt)) : 0
             }
-        }
+        })
         let k = Kodierer(quelle: e.quelle.path, optionen: o, protokoll: prot, vtenc: vtenc, version: AppModell.fassung, stamp: AppModell.stempel())
         k.analyseMitVorschau = true; k.nurMessen = true
         let pfad = e.quelle.path, zwischen = o.tempBasis, ab = Abbruch(), zielOrdnerPfad = zielDatei(e).deletingLastPathComponent().path, id = e.id
@@ -877,7 +876,7 @@ public final class Updates {
 /// Mitteilungen (UserNotifications). Laut Apple zeigt macOS die Mitteilungen einer App im Vordergrund nur, wenn sie auf
 /// willPresent antwortet (bis 1.3.2 fehlte die Antwort). Der Vermittler muss vor dem
 /// Ende des App-Starts gesetzt sein (AppDelegate); die Erlaubnis wird wie bisher beim ersten Lauf erfragt.
-public final class Mitteilungen: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
+public final class Mitteilungen: NSObject, UNUserNotificationCenterDelegate, Sendable {
     public static let shared = Mitteilungen()
     static let log = Logger(subsystem: "app.refineowl", category: "Mitteilungen")
     public static func vermittlerSetzen() { UNUserNotificationCenter.current().delegate = shared }

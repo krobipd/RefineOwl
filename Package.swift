@@ -19,12 +19,12 @@ let package = Package(
     targets: [
         .target(name: "VTCore", path: "Sources/VTCore"),
         .target(name: "VTOberflaeche", dependencies: ["VTCore"], path: "Sources/VTOberflaeche"),
-        .executableTarget(name: "vtenc", path: "Sources/vtenc", swiftSettings: [.swiftLanguageMode(.v6)]),
+        .executableTarget(name: "vtenc", path: "Sources/vtenc"),
         .executableTarget(name: "vtk", dependencies: ["VTCore"], path: "Sources/vtk"),
         .executableTarget(name: "VTKodierenApp", dependencies: ["VTOberflaeche", .product(name: "Sparkle", package: "Sparkle")], path: "Sources/VTKodierenApp",
                           linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]),
         // Entwicklerwerkzeug: rendert die Ansichten mit Beispieldaten als PNG (Layout-Pruefung ohne Bildschirm)
         .executableTarget(name: "vtvorschau", dependencies: ["VTOberflaeche"], path: "Sources/vtvorschau"),
     ],
-    swiftLanguageModes: [.v5]
+    swiftLanguageModes: [.v6]
 )

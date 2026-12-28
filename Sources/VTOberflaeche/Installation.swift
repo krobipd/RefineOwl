@@ -54,30 +54,29 @@ enum Installation {
         let p = try brewInstall(brew!, fehlt)
         let rohr = Pipe()
         p.standardOutput = rohr; p.standardError = rohr
-        let puffer = Puffer()
+        let zeilen = Zeilenleser(), letzte = Geschuetzt<[String]>([])   // letzte: fuer "Technische Details"
         // bis zum Ende des Datenstroms lesen, damit die letzten Zeilen (der Grund eines Fehlers) nicht verloren gehen
-        let gelesen = DispatchGroup()
-        gelesen.enter()
+        let gelesen = DispatchSemaphore(value: 0)
         rohr.fileHandleForReading.readabilityHandler = { h in
             let d = h.availableData
-            if d.isEmpty { h.readabilityHandler = nil; gelesen.leave(); return }
-            for z in puffer.zeilen(d) where !z.trimmingCharacters(in: .whitespaces).isEmpty { zeile(z) }
+            if d.isEmpty { h.readabilityHandler = nil; gelesen.signal(); return }
+            for z in zeilen.dazu(d) where !z.trimmingCharacters(in: .whitespaces).isEmpty { letzte.aendern { $0 = Array(($0 + [z]).suffix(25)) }; zeile(z) }
         }
         try await imEigenenFaden {
             try abbruch.pruefe()
             try p.run(); abbruch.an(p); p.waitUntilExit(); abbruch.ab(p)
             // von brew gestartete Programme koennen das Rohr offen halten -> nach Abbrechen nicht darauf warten
-            while gelesen.wait(timeout: .now() + 0.2) == .timedOut { if abbruch.abgebrochen { break } }
+            _ = abbruch.warte(auf: gelesen)
         }
         try abbruch.pruefe()
         let noch = pruefeWerkzeuge().filter { !$0.vorhanden }.map { $0.name }
         if !noch.isEmpty {
             throw VTFehler("Installation unvollständig (fehlt noch: \(noch.joined(separator: ", ")))",
                            anzeige: "Installation unvollständig (es fehlt noch: \(noch.joined(separator: ", ")))", art: .werkzeug,
-                           programm: "brew", details: puffer.letzte())
+                           programm: "brew", details: letzte.wert.joined(separator: "\n"))
         }
         // brew meldet auch dann einen Fehler, wenn nur eine Nebensache scheitert. Entscheidend ist, ob die Werkzeuge starten.
-        try await startPruefen(abbruch, puffer.letzte())
+        try await startPruefen(abbruch, letzte.wert.joined(separator: "\n"))
         zeile(String(localized: "Alle Werkzeuge sind da."))
     }
 
@@ -94,24 +93,4 @@ enum Installation {
 /// macOS hat das Homebrew-Paket fertig installiert (Quittung; PackageKit schreibt sie nach den Skripten des Pakets)
 func homebrewQuittung() -> Bool {
     (try? lauf(["/usr/sbin/pkgutil", "--pkg-info", "sh.brew.homebrew"], pruefen: false))?.status == 0
-}
-
-/// Zeilen aus einem Datenstrom zusammensetzen
-final class Puffer: @unchecked Sendable {
-    private var d = Data()
-    private let lock = NSLock()
-    private var ende: [String] = []
-    /// die letzten Zeilen fuer "Technische Details"
-    func letzte() -> String { lock.lock(); defer { lock.unlock() }; return ende.joined(separator: "\n") }
-    func zeilen(_ neu: Data) -> [String] {
-        lock.lock(); defer { lock.unlock() }
-        d.append(neu)
-        var erg: [String] = []
-        while let nl = d.firstIndex(of: 0x0A) {
-            erg.append(String(decoding: d[d.startIndex..<nl], as: UTF8.self))
-            d.removeSubrange(d.startIndex...nl)
-        }
-        ende = Array((ende + erg.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }).suffix(25))
-        return erg
-    }
 }

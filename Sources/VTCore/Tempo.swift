@@ -6,7 +6,7 @@
 // Seit 1.6.0 erspart die Tempo-Liste (TempoListe.swift) bekannten Chips die Messung; eine eigene Messung hat Vorrang.
 import Foundation
 
-public struct TempoMessung: Codable {
+public struct TempoMessung: Codable, Sendable {
     public var chip: String
     public var macos: Int
     public var abschnitte: Int
@@ -35,8 +35,8 @@ public enum Tempospeicher {
     public static let chip: String = {
         var n = 0
         sysctlbyname("machdep.cpu.brand_string", nil, &n, nil, 0)
-        var b = [CChar](repeating: 0, count: max(n, 1))
-        return sysctlbyname("machdep.cpu.brand_string", &b, &n, nil, 0) == 0 ? String(cString: b) : "?"
+        var b = [UInt8](repeating: 0, count: max(n, 1))
+        return sysctlbyname("machdep.cpu.brand_string", &b, &n, nil, 0) == 0 ? String(decoding: b.prefix { $0 != 0 }, as: UTF8.self) : "?"
     }()
     /// Messung fuer diesen Mac (Chip + macOS-Hauptversion) oder nil
     public static func lesen() -> TempoMessung? { werte.lesen() }

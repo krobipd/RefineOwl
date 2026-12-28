@@ -1,92 +1,14 @@
-// Grundlagen fuer VTCore: Fehler, Protokoll, Programmaufrufe, JSON-Helfer, Rundung wie Python.
+// Grundlagen fuer VTCore: Ablageorte, Schritte und Ereignisse, Protokoll, JSON-Helfer, Rundung wie Python.
 import Foundation
-import CryptoKit
+import Synchronization
 import os
 
-/// Art eines Fehlers - danach richten sich Meldung und Knoepfe der App: in jedem Schritt eine klare
-/// Fehlermeldung und, wo es geht, Fortsetzen oder Neubeginn.
-public enum FehlerArt: String, Codable, Sendable {
-    case nichtErreichbar    // Speicher von Quelle oder Ziel weg (abgezogen, Freigabe getrennt)
-    case keinZugriff        // macOS erlaubt das Lesen der Quelle nicht (Dateirechte, Datenschutz-Freigabe)
-    case haengt             // Zugriff steht still (kein Fortschritt), z. B. Freigabe ohne Antwort
-    case platzMac           // zu wenig Platz fuer die Zwischendateien auf dem Mac
-    case zwischenWeg        // Laufwerk der Zwischendateien nicht mehr da
-    case zielUngeeignet     // Ziel schreibgeschuetzt oder Datei zu gross fuer das Dateisystem (FAT32)
-    case zielVoll           // auf dem Ziel ist zu wenig Platz
-    case zielVorhanden      // Zieldatei gibt es schon
-    case programm           // ein Werkzeug (ffmpeg, mkvmerge, dovi_tool, hdr10plus_tool, vtenc) bricht mit Fehlercode ab
-    case pruefung           // die Pruefung findet eine Abweichung - das Ergebnis waere fehlerhaft
-    case quelleUngeeignet   // Format, Zeilensprung, Dolby Vision Profil 5 ...
-    case tonSprache         // keine Tonspur in den gewaehlten Sprachen
-    case werkzeug           // ein Werkzeug fehlt
-    case intern             // unerwartete Daten
-    case abgebrochen        // vom Benutzer (oder beim Verwerfen) abgebrochen
-}
-
-/// Fehler: `text` (deutsch) geht ins Protokoll; `anzeige` ist der uebersetzbare Text fuer die App (Bundle der App,
-/// String-Katalog). `art` bestimmt Meldung und Knoepfe, `schritt` wo es passiert ist, `programm`/`details` die letzten
-/// Meldungen des Werkzeugs. `protokolliert`: die FEHLER-Zeile steht schon im Protokoll (nicht doppelt schreiben).
-public struct VTFehler: Error, CustomStringConvertible {
-    public let text: String
-    public let anzeige: String.LocalizationValue?
-    public var art: FehlerArt
-    public var schritt: Schritt?
-    public var programm: String?
-    public var details: String?
-    public var protokolliert = false
-    /// Ziel ist FAT32 und die Datei zu gross (eigenes Feld - bis 1.3.2 suchte die Meldung "FAT32" im Protokolltext)
-    public var fat32 = false
-    public init(_ text: String, anzeige: String.LocalizationValue? = nil, art: FehlerArt = .intern, programm: String? = nil,
-                details: String? = nil) {
-        self.text = text; self.anzeige = anzeige; self.art = art; self.programm = programm; self.details = details
-    }
-    public var description: String { text }
-    /// beliebiger Fehler als VTFehler (Foundation-Fehler z. B. beim Anlegen von Ordnern)
-    public static func aus(_ e: Error) -> VTFehler {
-        if let f = e as? VTFehler { return f }
-        return VTFehler("\(e.localizedDescription)", art: .intern, details: "\(e)")
-    }
-}
-
-/// Alle Testschalter an einem Ort (Umgebungsvariablen VT_TEST_<NAME>; bis 1.3.2 an jeder Stelle einzeln gelesen):
-///   FEHLER=schritt[:art][,...]  der Schritt scheitert EINMAL je Prozess (Schritt-Namen wie im Enum Schritt, Art wie FehlerArt)
-///   HAENGEN=einlesen|verschieben|zielpruefung  einmal einen festhaengenden Zugriff vortaeuschen (Abbrechen wartet nicht)
-///   ABBRUCH_VOR_VTENC=1  Abbrechen genau vor dem Start von vtenc
-///   HAENGEN_ABFRAGEN=n  n Dateiabfragen haengen bis Programmende (kein Stillstand der Liste)
-///   KNAPP=1  die erste Pruefung des Platzwaechters gilt einmal als "zu wenig Platz"
-///   PLATZ_GB=n / BODEN_GB=n  so tun, als gaebe es nur n GB fuer Zwischendateien / Platzwaechter-Grenze anheben
-///   VERWERFEN=1  einmal Vorab-Eingelesenes verwerfen, sobald der laufende Film zur Haelfte kodiert ist
-///   TONVERSATZ_MS=n  Ton im Zwischenstand verschieben (die Pruefung muss anschlagen)
-///   OHNE_QUELL_DV=1  Dolby Vision der Quelle ignorieren
-///   DATEN=<ordner>  alle Daten (Erfahrung, Tempo, Liste, Protokolle) dorthin statt in die echte Ablage
-///   ZUSTAND=<datei>, AUTOSTART=1, EINSTELLUNGEN=1, FORTSETZEN=..  Pruefhilfe der App (ohne Bildschirm)
-///   FEHLT=.., KEIN_BREW=1, NUR_PKG_PRUEFEN=1  Installationstest
-public enum Testschalter {
-    /// Wert eines Testschalters (nil = nicht gesetzt oder leer)
-    public static func wert(_ name: String) -> String? {
-        guard let w = ProcessInfo.processInfo.environment["VT_TEST_" + name], !w.isEmpty else { return nil }
-        return w
-    }
-    /// Schalter gesetzt und in diesem Prozess noch nicht ausgeloest (danach laeuft alles normal)
-    public static func einmal(_ name: String, teil: String = "") -> Bool {
-        guard wert(name) != nil else { return false }
-        lock.lock(); defer { lock.unlock() }
-        return ausgeloest.insert(name + teil).inserted
-    }
-    nonisolated(unsafe) static var ausgeloest = Set<String>()
-    static let lock = NSLock()
-    static func pruefe(_ s: Schritt) throws {
-        guard let spec = Testschalter.wert("FEHLER") else { return }
-        for teil in spec.split(separator: ",") {
-            let t = teil.split(separator: ":").map(String.init)
-            guard t.first == "\(s)" else { continue }
-            lock.lock(); let neu = ausgeloest.insert("\(s)").inserted; lock.unlock()
-            guard neu else { return }
-            let art = t.count > 1 ? (FehlerArt(rawValue: t[1]) ?? .programm) : .programm
-            throw VTFehler("TEST: \(s) scheitert absichtlich (VT_TEST_FEHLER, \(art.rawValue))", art: art,
-                           programm: art == .programm ? "testprogramm" : nil, details: art == .programm ? "Testprogramm: Fehlercode 1" : nil)
-        }
-    }
+/// Ein Wert, den mehrere Faeden lesen und aendern
+public final class Geschuetzt<T: Sendable>: Sendable {
+    private let m: Mutex<T>
+    public init(_ wert: T) { m = Mutex(wert) }
+    public var wert: T { m.withLock { $0 } }
+    @discardableResult public func aendern<R: Sendable>(_ f: (inout T) throws -> R) rethrows -> R { try m.withLock { try f(&$0) } }
 }
 
 /// Ablageorte der App - von macOS erfragt (FileManager), nicht von Hand gebaut (bis 1.3.2 sechsmal "Library/..."). Mit dem
@@ -136,7 +58,7 @@ public enum AnalyseTeil: Sendable { case quelle, balken, rauschen, vorschau }
 public enum AbschnittHerkunft: Equatable, Sendable { case gemessenAm(Date), ebenGemessen, tempoListe, standard }
 
 /// Ereignisse fuer die Oberflaeche. Die Kommandozeile nutzt nur die Protokollzeilen.
-public enum Ereignis {
+public enum Ereignis: Sendable {
     case schritt(Schritt)                             // neuer Schritt beginnt
     case fortschritt(Schritt, Double)                 // Fortschritt im laufenden Schritt (0...1)
     case kodieren(bilder: Int, gesamt: Int, fps: Double)
@@ -145,61 +67,18 @@ public enum Ereignis {
     case analyse(AnalyseTeil, stelle: Int, von: Int, erledigt: Int, gesamt: Int)
 }
 
-/// Speicherfehler, wie macOS sie meldet (Fehlerbehandlung wie macOS sie vorsieht, keine eigenen
-/// Zeitgrenzen). EINE Tabelle fuer beides: Fehlercodes eigener Dateizugriffe und den Text, den macOS zu diesen Codes liefert
-/// (strerror) - genau diesen Text geben ffmpeg und ffprobe aus. Die Texte kommen von macOS, keiner steht fest im Code.
-public enum Speicherfehler {
-    static let nichtErreichbar: [Int32] = [ENXIO, EIO, ENOENT, ENOTCONN, EHOSTDOWN, EHOSTUNREACH, ENETDOWN, ENETUNREACH, ESTALE]
-    static let antwortetNicht: [Int32] = [ETIMEDOUT]
-    /// Art zu einem Fehlercode von macOS (nil = kein Speicherfehler)
-    public static func art(code: Int32) -> FehlerArt? {
-        if antwortetNicht.contains(code) { return .haengt }
-        if nichtErreichbar.contains(code) { return .nichtErreichbar }
-        return nil
-    }
-    /// Art zu einer Programmausgabe: enthaelt sie den macOS-Text eines dieser Codes?
-    public static func art(text: String) -> FehlerArt? {
-        for c in antwortetNicht + nichtErreichbar where text.contains(String(cString: strerror(c))) { return art(code: c) }
-        return nil
-    }
-    /// Programmausgabe mit dem macOS-Text zu ENOSPC: die Platte der Zwischendateien ist voll (die Programme schreiben nur dorthin)
-    public static func platzVoll(text: String) -> Bool { text.contains(String(cString: strerror(ENOSPC))) }
-}
-
-/// Auf eine Dateiabfrage warten (fileExists, Groesse, Laufwerk ...), solange macOS wartet - ohne eigene Zeitgrenze. Die Abfrage
-/// laeuft in einem eigenen Faden: auf einem haengenden Speicher blockiert schon das Nachschauen (gemessen 11.12.). Abbrechen
-/// beendet das Warten sofort (nil); der Faden endet, wenn macOS ihn freigibt. Ersetzt die drei frueheren Faden-Helfer.
-public func warteAuf<T>(_ abbruch: Abbruch = Abbruch.aktuell, _ arbeit: @escaping () -> T) -> T? {
-    let fertig = DispatchSemaphore(value: 0), lock = NSLock()
-    var ergebnis: T?
-    Thread { let r = arbeit(); lock.lock(); ergebnis = r; lock.unlock(); fertig.signal() }.start()
-    while fertig.wait(timeout: .now() + 0.2) == .timedOut {   // 0,2 s: nur wie oft nach "Abbrechen" geschaut wird
-        if abbruch.abgebrochen { return nil }
-    }
-    lock.lock(); defer { lock.unlock() }
-    return ergebnis
-}
-
-/// Blockierende Arbeit (Programme, Dateizugriffe, Warten auf macOS) in einem eigenen Faden statt im gemeinsamen Faden-Vorrat
-/// von Swift Concurrency: der hat nur so viele Faeden wie Kerne, blockierte Faeden legten sonst alle weiteren Schritte still
-/// (Apple, WWDC21 "Swift concurrency: Behind the scenes"). Bis 1.3.2 lief diese Arbeit in Task.detached.
-public func imEigenenFaden<T>(_ arbeit: @escaping () throws -> T) async throws -> T {
-    try await withCheckedThrowingContinuation { (c: CheckedContinuation<T, Error>) in
-        Thread { c.resume(with: Result { try arbeit() }) }.start()
-    }
-}
-
-public final class Protokoll: @unchecked Sendable {
+/// Protokoll eines Films. Zeilen kommen aus mehreren Faeden (Sperre).
+public final class Protokoll: Sendable {
     private let lock = NSLock()
     public let pfad: String?
-    public var aufZeile: ((String) -> Void)?
-    public var aufEreignis: ((Ereignis) -> Void)?
+    private let aufZeile: (@Sendable (String) -> Void)?
+    private let aufEreignis: (@Sendable (Ereignis) -> Void)?
     private let fmt: DateFormatter = { let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "HH:mm:ss"; return f }()
     /// Protokoll ohne Datei (Analyse in der App): Zeilen ins macOS-Protokoll (Konsole), damit ein Analysefehler eine Spur hat
     static let system = Logger(subsystem: "app.refineowl", category: "Analyse")
 
-    public init(pfad: String?) {
-        self.pfad = pfad
+    public init(pfad: String?, aufZeile: (@Sendable (String) -> Void)? = nil, aufEreignis: (@Sendable (Ereignis) -> Void)? = nil) {
+        self.pfad = pfad; self.aufZeile = aufZeile; self.aufEreignis = aufEreignis
         if let p = pfad { FileManager.default.createFile(atPath: p, contents: nil) }
     }
 
@@ -218,130 +97,6 @@ public final class Protokoll: @unchecked Sendable {
     }
 
     public func melde(_ e: Ereignis) { aufEreignis?(e) }
-}
-
-// --- Programmaufrufe ----------------------------------------------------------------------------------------------
-
-public enum Werkzeuge {
-    /// Suchpfad: Homebrew zuerst, dann ~/.local/bin, dann der bestehende PATH.
-    public static var suchpfad: [String] = {
-        let alt = (ProcessInfo.processInfo.environment["PATH"] ?? "/usr/bin:/bin:/usr/sbin:/sbin").split(separator: ":").map(String.init)
-        return ["/opt/homebrew/bin", NSHomeDirectory() + "/.local/bin"] + alt
-    }()
-
-    /// Ordner von Homebrew in den Suchpfad aufnehmen (brew kann woanders liegen)
-    public static func suchpfadErgaenzen(_ brew: String) {
-        let dir = (brew as NSString).deletingLastPathComponent
-        if !suchpfad.contains(dir) { suchpfad.insert(dir, at: 0) }
-    }
-
-    public static func finde(_ name: String) -> String? {
-        if name.hasPrefix("/") { return FileManager.default.isExecutableFile(atPath: name) ? name : nil }
-        for d in suchpfad {
-            let p = (d as NSString).appendingPathComponent(name)
-            if FileManager.default.isExecutableFile(atPath: p) { return p }
-        }
-        return nil
-    }
-
-    static func url(_ name: String) throws -> URL {
-        guard let p = finde(name) else { throw VTFehler("Werkzeug fehlt: \(name)", anzeige: "Werkzeug fehlt: \(name)", art: .werkzeug, programm: name) }
-        return URL(fileURLWithPath: p)
-    }
-
-    static var umgebung: [String: String] {
-        var e = ProcessInfo.processInfo.environment
-        e["PATH"] = suchpfad.joined(separator: ":")
-        return e
-    }
-}
-
-extension Process {
-    /// Programm mit Argumenten, Suchpfad der App und ohne Eingabe - noch nicht gestartet. Ohne "/" im Namen aus dem Suchpfad.
-    static func programm(_ args: [String]) throws -> Process {
-        let p = Process()
-        p.executableURL = try Werkzeuge.url(args[0]); p.arguments = Array(args.dropFirst())
-        p.environment = Werkzeuge.umgebung; p.standardInput = FileHandle.nullDevice
-        return p
-    }
-}
-
-public struct Lauf {
-    public let status: Int32
-    public let daten: Data
-    public let fehlerDaten: Data
-    public var ausgabe: String { String(decoding: daten, as: UTF8.self) }
-    public var fehlerText: String { String(decoding: fehlerDaten, as: UTF8.self) }
-}
-
-func ende(_ s: String, _ n: Int) -> String { s.count > n ? String(s.suffix(n)) : s }
-
-/// Programm starten, Ausgaben mitlesen (beide Rohre gleichzeitig, sonst haengt es bei grossen Ausgaben). Gewartet wird, solange
-/// das Programm laeuft - ohne eigene Zeitgrenze (ein langsamer Speicher ist langsam, nicht kaputt). Abbrechen
-/// beendet das Warten sofort, auch wenn das Programm an einem haengenden Speicher festsitzt (es endet, wenn macOS es freigibt);
-/// nach Abbrechen startet kein Programm mehr. `speicher: true` bei Aufrufen auf Quelle oder Ziel: enthaelt die Fehlerausgabe einen
-/// Speicherfehler von macOS (Tabelle Speicherfehler), heisst der Fehler nichtErreichbar/haengt statt Programmfehler.
-@discardableResult
-public func lauf(_ args: [String], pruefen: Bool = true, speicher: Bool = false) throws -> Lauf {
-    let abbruch = Abbruch.aktuell
-    try abbruch.pruefe()
-    let p = try Process.programm(args)
-    let o = Pipe(), e = Pipe()
-    p.standardOutput = o; p.standardError = e
-    try p.run()
-    abbruch.an(p)   // "Abbrechen" beendet jedes laufende Programm, nicht nur vtenc
-    defer { abbruch.ab(p) }
-    let lock = NSLock()
-    var od = Data(), ed = Data()
-    let g = DispatchGroup()
-    g.enter(); DispatchQueue.global().async { let d = (try? o.fileHandleForReading.readToEnd()) ?? Data(); lock.lock(); od = d; lock.unlock(); g.leave() }
-    g.enter(); DispatchQueue.global().async { let d = (try? e.fileHandleForReading.readToEnd()) ?? Data(); lock.lock(); ed = d; lock.unlock(); g.leave() }
-    while g.wait(timeout: .now() + 0.2) == .timedOut {   // 0,2 s: nur wie oft nach "Abbrechen" geschaut wird
-        if abbruch.abgebrochen { throw VTFehler("abgebrochen", art: .abgebrochen) }
-    }
-    p.waitUntilExit()
-    lock.lock(); defer { lock.unlock() }
-    let r = Lauf(status: p.terminationStatus, daten: od, fehlerDaten: ed)
-    // Aufruf auf Quelle/Ziel: ein Speicherfehler von macOS zaehlt auch bei Fehlercode 0 (ffmpeg endet nach Lesefehlern mit 0)
-    if speicher, let art = Speicherfehler.art(text: r.fehlerText) {
-        let name = (args[0] as NSString).lastPathComponent
-        throw VTFehler("\(name): Quelle nicht vollstaendig lesbar", art: art, programm: name,
-                       details: ende(r.fehlerText.trimmingCharacters(in: .whitespacesAndNewlines), 1500))
-    }
-    if pruefen && r.status != 0 {
-        try abbruch.pruefe()   // beendet durch Abbrechen -> Abbruch, kein Programmfehler
-        let name = (args[0] as NSString).lastPathComponent
-        throw VTFehler("\(name) fehlgeschlagen (Fehlercode \(r.status))", art: (speicher ? Speicherfehler.art(text: r.fehlerText) : nil) ?? .programm,
-                       programm: name, details: ende((r.fehlerText + r.ausgabe).trimmingCharacters(in: .whitespacesAndNewlines), 1500))
-    }
-    return r
-}
-
-/// a | b; Fehlertexte in <logname>.a und <logname>.b. Liefert (Status a, Status b).
-public func rohr(_ a: [String], _ b: [String], _ logname: String) throws -> (Int32, Int32) {
-    FileManager.default.createFile(atPath: logname + ".a", contents: nil)
-    FileManager.default.createFile(atPath: logname + ".b", contents: nil)
-    guard let ea = FileHandle(forWritingAtPath: logname + ".a"), let eb = FileHandle(forWritingAtPath: logname + ".b") else {
-        throw VTFehler("Protokolldatei \(logname) nicht anlegbar", art: .intern)
-    }
-    defer { try? ea.close(); try? eb.close() }
-    let pa = try Process.programm(a), pb = try Process.programm(b)
-    let r = Pipe()
-    pa.standardOutput = r; pa.standardError = ea
-    pb.standardInput = r; pb.standardOutput = eb; pb.standardError = eb
-    try pa.run(); try pb.run()
-    Abbruch.aktuell.an(pa); Abbruch.aktuell.an(pb)
-    defer { Abbruch.aktuell.ab(pa); Abbruch.aktuell.ab(pb) }
-    pb.waitUntilExit(); pa.waitUntilExit()
-    return (pa.terminationStatus, pb.terminationStatus)
-}
-
-public func sha256(_ pfad: String) throws -> String {
-    guard let h = FileHandle(forReadingAtPath: pfad) else { throw VTFehler("nicht lesbar: \(pfad)", art: .intern) }
-    defer { try? h.close() }
-    var s = SHA256()
-    while let d = try h.read(upToCount: 1 << 22), !d.isEmpty { s.update(data: d) }
-    return s.finalize().map { String(format: "%02x", $0) }.joined()
 }
 
 // --- JSON wie Python-Woerterbuecher ---------------------------------------------------------------------------------
@@ -393,7 +148,7 @@ func f0(_ x: Double) -> String { String(format: "%.0f", x) }
 func pyStr(_ x: Double) -> String { "\(x)" }
 
 /// Bruch aus ffprobe ("35400/50000", "1000/1", "24000/1001", "24")
-public struct Bruch {
+public struct Bruch: Sendable {
     let z: Int64, n: Int64
     init?(_ s: String) {
         let t = s.split(separator: "/").map { $0.trimmingCharacters(in: .whitespaces) }

@@ -55,8 +55,7 @@ let tStart = Date()
 let logDir = Ablage.protokolle.path
 try? FileManager.default.createDirectory(atPath: logDir, withIntermediateDirectories: true)
 let base = ((q as NSString).lastPathComponent as NSString).deletingPathExtension
-let protokoll = Protokoll(pfad: "\(logDir)/\(stamp)-\(String(base.prefix(60))).log")
-protokoll.aufZeile = { print($0); fflush(stdout) }
+let protokoll = Protokoll(pfad: "\(logDir)/\(stamp)-\(String(base.prefix(60))).log", aufZeile: { print($0); fflush(stdout) })
 
 let hier = URL(fileURLWithPath: CommandLine.arguments[0]).resolvingSymlinksInPath().deletingLastPathComponent()
 let vtenc = hier.appendingPathComponent("vtenc").path

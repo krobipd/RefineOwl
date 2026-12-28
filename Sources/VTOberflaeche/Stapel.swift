@@ -162,7 +162,7 @@ extension AppModell {
 
     /// Was beim Beenden verloren ginge - nur dann fragt die App. Fertige Filme sind fertig, wartende bleiben in der Liste, vorab
     /// Eingelesenes ist in Minuten neu eingelesen (bis 1.5.0 fragte sie auch bei angehaltener Liste "Kodieren laeuft").
-    public enum Verlust: Equatable { case installation, laeuft, kodiert(String) }
+    public enum Verlust: Equatable, Sendable { case installation, laeuft, kodiert(String) }
     public var verlustBeimBeenden: Verlust? {
         if zustand == .installiere { return .installation }
         if laeuftNoch { return .laeuft }
@@ -444,8 +444,7 @@ extension AppModell {
             while FileManager.default.fileExists(atPath: "\(logDir)/\(stamp)-\(name).log") { stamp = AppModell.stempel() + "-\(n)"; n += 1 }
             let pfad = "\(logDir)/\(stamp)-\(name).log"
             e.protokollPfad = pfad
-            let prot = Protokoll(pfad: pfad)
-            prot.aufEreignis = { [weak self, weak e] ev in Task { @MainActor in if let e = e { self?.ereignis(e, ev) } } }   // weak aussen, siehe analyseWeiter
+            let prot = Protokoll(pfad: pfad, aufEreignis: { [weak self, weak e] ev in Task { @MainActor in if let e = e { self?.ereignis(e, ev) } } })   // weak aussen, siehe analyseWeiter
             e.kodierer = Kodierer(quelle: analyse.quelle, optionen: analyse.optionen, protokoll: prot, vtenc: vtenc, version: AppModell.fassung, stamp: stamp)
             e.lauf = neuerLauf(e, f, p)
             zeitenAktualisieren()   // Restzeit gleich aus der Erfahrung, nicht erst im naechsten Takt
@@ -483,7 +482,11 @@ extension AppModell {
             DispatchQueue.main.sync { MainActor.assumeIsolated { self?.vorabVerwerfen(grund: "unter \(Platz.gb(Platz.boden)) frei beim Kodieren") ?? false } }
         }
         k.altePart = e.partDatei
-        k.partMerken = { [weak self, weak e] pfad in
+        k.partMerken = partMerker(e)
+    }
+    /// merkt den Namen der .part-Datei im Listenstand (aus dem Faden des Kopierens gerufen)
+    func partMerker(_ e: Eintrag) -> @Sendable (String?) -> Void {
+        { [weak self, weak e] pfad in
             DispatchQueue.main.async { MainActor.assumeIsolated { if let e = e, pfad != nil || e.partDatei != nil { e.partDatei = pfad; self?.speichern() } } }
         }
     }

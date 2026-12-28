@@ -13,8 +13,7 @@ public struct TempoListe: Codable, Sendable {
     static let adresse = URL(string: "https://raw.githubusercontent.com/krobipd/RefineOwl/main/chips.json")!
     static var datei: URL { Ablage.daten.appendingPathComponent("chips.json", isDirectory: false) }
 
-    private static let lock = NSLock()
-    nonisolated(unsafe) private static var zwischen: TempoListe??   // die Oberflaeche fragt mehrmals je Sekunde
+    private static let zwischen = Geschuetzt<TempoListe??>(nil)   // die Oberflaeche fragt mehrmals je Sekunde
 
     /// lesbar, bekanntes Format und nur Abschnittszahlen, mit denen die App auch selbst misst
     static func pruefe(_ d: Data) -> TempoListe? {
@@ -24,11 +23,12 @@ public struct TempoListe: Codable, Sendable {
     }
 
     static var gemerkt: TempoListe? {
-        lock.lock(); defer { lock.unlock() }
-        if let z = zwischen { return z }
-        let l = (try? Data(contentsOf: datei)).flatMap(pruefe)
-        zwischen = .some(l)
-        return l
+        zwischen.aendern { z in
+            if let l = z { return l }
+            let l = (try? Data(contentsOf: datei)).flatMap(pruefe)
+            z = .some(l)
+            return l
+        }
     }
 
     public static func eintrag(_ chip: String) -> Eintrag? { gemerkt?.chips[chip] }
@@ -39,7 +39,7 @@ public struct TempoListe: Codable, Sendable {
         guard let l = pruefe(d) else { return false }
         try? FileManager.default.createDirectory(at: datei.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? d.write(to: datei, options: .atomic)
-        lock.lock(); zwischen = .some(l); lock.unlock()
+        zwischen.aendern { $0 = .some(l) }
         return true
     }
 

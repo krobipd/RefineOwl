@@ -151,25 +151,24 @@ public final class Arbeit: @unchecked Sendable {
 
 /// Waechter waehrend des Kodierens: alle 5 s freien Platz pruefen. Unter Platz.boden darf die App zuerst Vorab-Eingelesenes
 /// verwerfen (knapp() == true); reicht das nicht, wird das Kodieren abgebrochen (sauber, bevor die SSD voll laeuft).
-final class PlatzWaechter: @unchecked Sendable {
+final class PlatzWaechter: Sendable {
     let pfad: String
     let abbruch: Abbruch
-    let knapp: (() -> Bool)?
-    private var laeuft = true
-    private let lock = NSLock()
-    private(set) var ausgeloest = false
-    init(pfad: String, abbruch: Abbruch, knapp: (() -> Bool)?) { self.pfad = pfad; self.abbruch = abbruch; self.knapp = knapp }
+    let knapp: (@Sendable () -> Bool)?
+    private let laeuft = Geschuetzt(true), zuWenig = Geschuetzt(false)
+    var ausgeloest: Bool { zuWenig.wert }
+    init(pfad: String, abbruch: Abbruch, knapp: (@Sendable () -> Bool)?) { self.pfad = pfad; self.abbruch = abbruch; self.knapp = knapp }
     func start() {
         let t = Thread { [self] in
             while true {
-                for _ in 0..<10 { usleep(500_000); lock.lock(); let l = laeuft; lock.unlock(); if !l { return } }
+                for _ in 0..<10 { usleep(500_000); if !laeuft.wert { return } }
                 // Testschalter KNAPP=1: die erste Pruefung gilt einmal als "zu wenig Platz" (Reihenfolge Vorab-Einlesen
                 // vor Kodieren pruefen, ohne die SSD wirklich zu fuellen)
                 if Platz.frei(pfad) < Platz.boden || Testschalter.einmal("KNAPP") {
                     // zuerst Verzichtbares opfern (Vorab-Einlesen); ob das reicht, zeigt die naechste Runde - erst wenn nichts mehr
                     // zu opfern ist und der Platz weiter fehlt, wird das Kodieren abgebrochen
                     if let k = knapp, k() { continue }
-                    lock.lock(); ausgeloest = true; lock.unlock()
+                    zuWenig.aendern { $0 = true }
                     abbruch.abbrechen()
                     return
                 }
@@ -177,5 +176,5 @@ final class PlatzWaechter: @unchecked Sendable {
         }
         t.start()
     }
-    func stop() { lock.lock(); laeuft = false; lock.unlock() }
+    func stop() { laeuft.aendern { $0 = false } }
 }

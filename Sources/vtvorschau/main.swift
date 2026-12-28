@@ -47,7 +47,7 @@ if args.count > 3 && args[1] == "--lauf" {
             print("Zustand nach Abbruch: \(m.zustand), Eintrag \(e.stand)")
             exit(m.zustand == .auswahl && e.stand == .bereit ? 0 : 1)
         }
-        speichernIn("lauf-auswahl", m)
+        speichern("lauf-auswahl", m)
         m.alleStarten()
         warte({ m.lauf.schritt != nil || m.zustand != .kodiere }, 60)
         print("Schrittliste: " + m.lauf.schritte.map { $0.1 }.joined(separator: " | "))
@@ -59,7 +59,7 @@ if args.count > 3 && args[1] == "--lauf" {
                 letzte = Date(); let l = m.lauf
                 print(String(format: "Schritt %d %3.0f%% | Bild %d/%d %.1f fps | Abschnitte %d | gesamt %3.0f%% | rest %.0f s | fertig %@", l.schritt?.rawValue ?? 0, l.schrittAnteil * 100,
                              l.bilder, l.gesamt, l.fps, l.abschnitte, l.gesamtAnteil * 100, l.verbleibend, l.fertigUm.formatted(date: .omitted, time: .shortened)))
-                if !gerendert && l.schritt == .kodieren && l.bilder > 300 { gerendert = true; speichernIn("lauf-status", m) }
+                if !gerendert && l.schritt == .kodieren && l.bilder > 300 { gerendert = true; speichern("lauf-status", m) }
                 if !sperreGeprueft && l.schritt == .kodieren {
                     sperreGeprueft = true
                     print("Ruhezustands-Sperre: " + sperre())
@@ -69,7 +69,7 @@ if args.count > 3 && args[1] == "--lauf" {
         }, 7200)
         print("Schritte gemeldet: " + gesehen.joined(separator: " > "))
         print("Ende: \(m.zustand) \(e.ergebnisZiel?.path ?? "") \(e.ergebnisBytes) Bytes \(Int(e.ergebnisSekunden)) s \(m.fehlerText)")
-        speichernIn("lauf-ende", m)
+        speichern("lauf-ende", m)
         exit(m.zustand == .fertig ? 0 : 1)
     }
 }
@@ -517,7 +517,7 @@ if args.count > 3 && args[1] == "--stapel" {
         print("   Zwischenordner danach: \((try? FileManager.default.contentsOfDirectory(atPath: AppModell.tempBasis)) ?? [])")
         print("   Sperre danach: \(sperre().contains("PreventUserIdle") ? "ja" : "nein")")
         print("   Listendatei da: \(FileManager.default.fileExists(atPath: Ablage.daten.appendingPathComponent("liste-vtvorschau.json").path))")
-        speichernIn("stapel-ende", m)
+        speichern("stapel-ende", m)
         for k in ["zwischenordner", "quelleInPapierkorb", "sprachen", "sonstStandard", "zusatz", "fruehereZusaetze"] { UserDefaults.standard.removeObject(forKey: k) }
         exit(0)
     }
@@ -547,15 +547,8 @@ if args.count > 1 && args[1] == "--installtest" {
     exit(0)
 }
 
-let ordner = args.count > 1 ? args[1] : "vorschau"
-if ordner.hasPrefix("-") && ordner != "--tastentest" { print("unbekannter Schalter \(ordner)"); exit(2) }
-if ordner != "--tastentest" { try? FileManager.default.createDirectory(atPath: ordner, withIntermediateDirectories: true) }
-
-@MainActor func speichernIn(_ name: String, _ m: AppModell) {
-    let r = ImageRenderer(content: Hauptinhalt(modell: m).background(Color(nsColor: .windowBackgroundColor)).environment(\.colorScheme, .light))
-    if let img = r.nsImage, let t = img.tiffRepresentation, let rep = NSBitmapImageRep(data: t),
-       let png = rep.representation(using: .png, properties: [:]) { try? png.write(to: URL(fileURLWithPath: "\(name).png")) }
-}
+if args.count > 1, args[1].hasPrefix("-"), args[1] != "--tastentest" { print("unbekannter Schalter \(args[1])"); exit(2) }
+if args.count < 2 || !args[1].hasPrefix("-") { try? FileManager.default.createDirectory(atPath: Bildausgabe.ordner, withIntermediateDirectories: true) }
 
 func beispielBild(_ w: Int, _ h: Int, _ balken: Raender) -> NSImage {
     let img = NSImage(size: NSSize(width: w, height: h))
@@ -572,12 +565,16 @@ func beispielBild(_ w: Int, _ h: Int, _ balken: Raender) -> NSImage {
 }
 
 /// Ansicht in einem unsichtbaren Fenster aufbauen und von der AppKit-Ansicht ein Bild machen (zeichnet echte Bedienelemente)
-/// Auswahl (spart Rechenzeit):
+/// Wohin die Bilder kommen (bei den Laeufen mit Schalter: in den laufenden Ordner). Auswahl (spart Rechenzeit):
 /// VT_VORSCHAU_NUR=<praefix>,<praefix>,...  rendert nur Ansichten, deren Name so beginnt (z. B. "10-,11-,12-").
-let nurAnsichten: [String]? = ProcessInfo.processInfo.environment["VT_VORSCHAU_NUR"].flatMap { $0.isEmpty ? nil : $0.split(separator: ",").map(String.init) }
+/// Eigener Typ, weil die Laeufe Bilder schreiben, bevor der Hauptteil weiter unten an der Reihe ist.
+enum Bildausgabe {
+    static let ordner: String = { let a = CommandLine.arguments; return a.count < 2 ? "vorschau" : a[1].hasPrefix("-") ? "." : a[1] }()
+    static let nur: [String]? = ProcessInfo.processInfo.environment["VT_VORSCHAU_NUR"].flatMap { $0.isEmpty ? nil : $0.split(separator: ",").map(String.init) }
+}
 
 @MainActor func fensterBild<V: View>(_ inhalt: V, _ name: String, dunkel: Bool) {
-    if let nur = nurAnsichten, !nur.contains(where: { name.hasPrefix($0) }) { return }
+    if let nur = Bildausgabe.nur, !nur.contains(where: { name.hasPrefix($0) }) { return }
     _ = NSApplication.shared
     // Leserichtung wie in der App (AppKit spiegelt dort bei Arabisch/Hebraeisch; ein Kommandozeilen-Programm bekommt das nicht)
     let sprache = Locale.Language(identifier: Bundle.main.preferredLocalizations.first ?? "de")
@@ -603,7 +600,7 @@ let nurAnsichten: [String]? = ProcessInfo.processInfo.environment["VT_VORSCHAU_N
     host.cacheDisplay(in: host.bounds, to: rep)
     w.orderOut(nil)
     if let png = rep.representation(using: .png, properties: [:]) {
-        try? png.write(to: URL(fileURLWithPath: "\(ordner)/\(name).png"))
+        try? png.write(to: URL(fileURLWithPath: "\(Bildausgabe.ordner)/\(name).png"))
         print("\(name).png \(Int(groesse.width))x\(Int(groesse.height)) (AppKit)")
     }
 }
@@ -663,7 +660,7 @@ if args.count > 1 && args[1] == "--tastentest" {
         @MainActor func auf(_ w: NSWindow) { taste(w, 126, "\u{F700}") }
         // Bedienhilfen: SwiftUI baut sie erst auf, wenn ein Hilfsprogramm da ist (hier vorgegeben); seine Elemente tragen das Protokoll nicht im Typ,
         // antworten aber auf dieselben Namen -> ueber Schluessel abfragen
-        NSApplication.shared.perform(Selector(("accessibilitySetValue:forAttribute:")), with: true as NSNumber, with: "AXEnhancedUserInterface" as NSString)
+        NSApplication.shared.perform(NSSelectorFromString("accessibilitySetValue:forAttribute:"), with: true as NSNumber, with: "AXEnhancedUserInterface" as NSString)
         @MainActor func elemente(_ o: NSObject, _ tiefe: Int = 0) -> [NSObject] {
             tiefe > 40 ? [] : [o] + ((o.value(forKey: "accessibilityChildren") as? [NSObject]) ?? []).flatMap { elemente($0, tiefe + 1) }
         }
@@ -708,7 +705,6 @@ if args.count > 1 && args[1] == "--tastentest" {
 
 MainActor.assumeIsolated {
     UserDefaults.standard.removeObject(forKey: "standardOrdner")
-    Pruefschalter.ohneScrollen = false   // AppKit-Bild zeichnet die echte scrollende Liste
     let m = AppModell(vtenc: "/dev/null")
 
     m.zustand = .fehlt

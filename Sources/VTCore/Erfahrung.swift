@@ -19,30 +19,30 @@ public struct Erfahrung: Codable, Sendable {
 /// Werte je Mac (Schluessel "<Chip>|<macOS-Hauptversion>") in einer JSON-Datei der Ablage - EINE Umsetzung fuer Tempo und
 /// Erfahrung (bis 1.3.2 zweimal, das Tempo ohne Zwischenspeicher und ohne atomares Schreiben). Die Oberflaeche fragt mehrmals je
 /// Sekunde, deshalb ein Zwischenspeicher; Schreiben ersetzt die Datei atomar.
-final class MacWerte<T: Codable>: @unchecked Sendable {
+final class MacWerte<T: Codable & Sendable>: Sendable {
     let name: String
-    private let lock = NSLock()
-    private var zwischen: [String: T]?
+    private let zwischen = Geschuetzt<[String: T]?>(nil)
     init(_ name: String) { self.name = name }
     var datei: URL { Ablage.daten.appendingPathComponent(name, isDirectory: false) }
     var schluessel: String { "\(Tempospeicher.chip)|\(macOSHauptversion())" }
-    private func alle() -> [String: T] {
+    private func alle(_ zwischen: inout [String: T]?) -> [String: T] {
         if let z = zwischen { return z }
         let dec = JSONDecoder(); dec.dateDecodingStrategy = .iso8601
         let a = (try? Data(contentsOf: datei)).flatMap { try? dec.decode([String: T].self, from: $0) } ?? [:]
         zwischen = a
         return a
     }
-    func lesen() -> T? { lock.lock(); defer { lock.unlock() }; return alle()[schluessel] }
+    func lesen() -> T? { zwischen.aendern { alle(&$0)[schluessel] } }
     func aendern(_ f: (inout T?) -> Void) throws {
-        lock.lock(); defer { lock.unlock() }
-        var a = alle(), w = a[schluessel]
-        f(&w)
-        a[schluessel] = w
-        let enc = JSONEncoder(); enc.dateEncodingStrategy = .iso8601; enc.outputFormatting = [.prettyPrinted, .sortedKeys]
-        try FileManager.default.createDirectory(at: datei.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try enc.encode(a).write(to: datei, options: .atomic)
-        zwischen = a
+        try zwischen.aendern { z in
+            var a = alle(&z), w = a[schluessel]
+            f(&w)
+            a[schluessel] = w
+            let enc = JSONEncoder(); enc.dateEncodingStrategy = .iso8601; enc.outputFormatting = [.prettyPrinted, .sortedKeys]
+            try FileManager.default.createDirectory(at: datei.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try enc.encode(a).write(to: datei, options: .atomic)
+            z = a
+        }
     }
 }
 
