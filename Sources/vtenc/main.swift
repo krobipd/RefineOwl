@@ -125,13 +125,11 @@ let canCursor = (try? await track.load(.canProvideSampleCursors)) ?? false
 let dv5 = opts["dv5"].flatMap { $0.isEmpty ? nil : DV5Datei($0) }
 let leseFmt: OSType = dv5 == nil ? fmt : kCVPixelFormatType_420YpCbCr10BiPlanarFullRange
 
-func readerOutput(_ r: AVAssetReader) -> AVAssetReaderTrackOutput {
+/// Leser fuer die Bilder der Quelle, noch nicht gestartet
+func bildLeser(_ r: AVAssetReader) -> AVAssetReaderOutput.Provider<CMReadySampleBuffer<CMSampleBuffer.DynamicContent>> {
     var form: [String: Any] = [kCVPixelBufferPixelFormatTypeKey as String: leseFmt, kCVPixelBufferIOSurfacePropertiesKey as String: [String: Any]()]
     if dv5 != nil { form[kCVPixelBufferMetalCompatibilityKey as String] = true }
-    let o = AVAssetReaderTrackOutput(track: track, outputSettings: form)
-    o.alwaysCopiesSampleData = false
-    r.add(o)
-    return o
+    return r.outputProvider(for: AVAssetReaderTrackOutput(track: track, outputSettings: form))
 }
 
 // echte Bildgroesse (und Zeitstempel) aus dem ersten dekodierten Bild
@@ -139,13 +137,13 @@ var w = 0, h = 0
 var firstDecodedPTS = CMTime.invalid
 do {
     let r = try AVAssetReader(asset: asset)
-    let o = readerOutput(r)
-    guard r.startReading() else { fail("Reader: \(String(describing: r.error))") }
-    while let sb = o.copyNextSampleBuffer() {
-        if let ib = CMSampleBufferGetImageBuffer(sb) {
+    let bilder = bildLeser(r)
+    try r.start()
+    while let sb = try await bilder.next() {
+        if let ib = sb.withUnsafeSampleBuffer({ CMSampleBufferGetImageBuffer($0) }) {
             if CVPixelBufferGetPixelFormatType(ib) != leseFmt { fail("Dekoder liefert nicht das verlangte Bildformat") }
             w = CVPixelBufferGetWidth(ib); h = CVPixelBufferGetHeight(ib)
-            firstDecodedPTS = CMSampleBufferGetPresentationTimeStamp(sb); break
+            firstDecodedPTS = sb.presentationTimeStamp; break
         }
     }
     r.cancelReading()
@@ -493,6 +491,20 @@ func addDone() {
     progressLock.unlock()
 }
 
+struct Abschnittsfehler: Error, CustomStringConvertible { let text: String; var description: String { text } }
+
+/// Bilder zwischen Encoder und Datei zaehlen: kommt das Laufwerk nicht nach, wartet das Kodieren, statt den Speicher zu fuellen
+final class Stau: @unchecked Sendable {
+    private let lock = NSLock()
+    private var unterwegs = 0
+    private var zuViele: Bool { lock.withLock { unterwegs >= 240 } }   // mehr als der Encoder selbst zurueckhaelt
+    func dazu() async {
+        while zuViele { try? await Task.sleep(for: .milliseconds(1)) }
+        lock.withLock { unterwegs += 1 }
+    }
+    func weg() { lock.withLock { unterwegs -= 1 } }
+}
+
 // --- ein Abschnitt ------------------------------------------------------------------------------------------------
 final class Segment {
     let index: Int
@@ -508,9 +520,6 @@ final class Segment {
     var nEncoded = 0, nSubmitted = 0
     var firstPTS = CMTime.invalid, lastPTS = CMTime.invalid
     var zeiten: [Double] = []    // Zeitpunkt jedes kodierten Bilds (s, Anzeigereihenfolge)
-    var encodeError: String?
-    private var wInput: AVAssetWriterInput?
-    private let writeLock = NSLock()
     // Filter wird im Hauptthread eingerichtet (prepare): gleichzeitiges Einrichten in mehreren Threads liess Apples
     // Konfiguration falsche Hoechstmasse melden ("frameWidth is greater than maximumDimensions", 2026-12-07)
     private let proc = VTFrameProcessor()
@@ -558,49 +567,64 @@ final class Segment {
         return true
     }
 
-    func run() {
-        do { try runInner() } catch { fail("Abschnitt \(index + 1): \(error)") }
-    }
-
-    private func runInner() throws {
-        let reader = try AVAssetReader(asset: asset)
-        if let rr = readRange { reader.timeRange = rr }
-        let rOut = readerOutput(reader)
-        guard reader.startReading() else { fail("Reader Abschnitt \(index + 1): \(String(describing: reader.error))") }
-
+    /// Schreibt die kodierten Bilder in der Reihenfolge des Encoders in die Datei des Abschnitts; liefert ihre Anzahl
+    private func schreibe(_ kodiert: AsyncThrowingStream<CMSampleBuffer, Error>, _ stau: Stau) async throws -> Int {
         try? FileManager.default.removeItem(atPath: outFile)
         let writer = try AVAssetWriter(outputURL: URL(fileURLWithPath: outFile), fileType: .mov)
-        let session = makeEncoder()
-
-        func handleEncoded(_ status: OSStatus, _ sb: CMSampleBuffer?) {
-            writeLock.lock(); defer { writeLock.unlock() }
-            guard status == noErr, let sb = sb else { encodeError = "Encoder-Status \(status)"; return }
-            if wInput == nil {
-                let inp = AVAssetWriterInput(mediaType: .video, outputSettings: nil, sourceFormatHint: CMSampleBufferGetFormatDescription(sb))
-                inp.expectsMediaDataInRealTime = false
-                writer.add(inp)
-                guard writer.startWriting() else { encodeError = "Writer: \(String(describing: writer.error))"; return }
-                writer.startSession(atSourceTime: firstPTS)
-                wInput = inp
+        var eingang: AVAssetWriterInput.SampleBufferReceiver?
+        var n = 0
+        for try await sb in kodiert {
+            if eingang == nil {   // das Format steht erst im ersten kodierten Bild
+                eingang = writer.inputReceiver(for: AVAssetWriterInput(mediaType: .video, outputSettings: nil, sourceFormatHint: CMSampleBufferGetFormatDescription(sb)))
+                try writer.start()
+                writer.startSession(atSourceTime: CMSampleBufferGetPresentationTimeStamp(sb))
             }
-            while !wInput!.isReadyForMoreMediaData && writer.status == .writing { usleep(300) }
-            if !wInput!.append(sb) { encodeError = "append: \(String(describing: writer.error))"; return }
-            nEncoded += 1
-            addDone()
+            try await eingang!.append(CMReadySampleBuffer(unsafeBuffer: sb))
+            n += 1
+            stau.weg(); addDone()
         }
+        guard let e = eingang else { throw Abschnittsfehler(text: "nichts kodiert") }
+        e.finish()
+        await writer.finishWriting()
+        if writer.status != .completed { throw writer.error ?? Abschnittsfehler(text: "Datei nicht abgeschlossen") }
+        return n
+    }
+
+    func run() async {
+        let (kodiert, ausgang) = AsyncThrowingStream.makeStream(of: CMSampleBuffer.self)
+        let stau = Stau()
+        // ein Schreibfehler beendet das Programm sofort (bis 1.4.2 erst am Ende des Abschnitts - nach dem ganzen Film)
+        let schreiber = Task { do { return try await schreibe(kodiert, stau) } catch { fail("Schreiben (Abschnitt \(index + 1)): \(error)") } }
+        do {
+            try await bilderKodieren(ausgang, stau)
+            ausgang.finish()
+            nEncoded = await schreiber.value
+        } catch { fail("Abschnitt \(index + 1): \(error)") }
+        if nEncoded != nSubmitted { fail("Abschnitt \(index + 1): kodiert \(nEncoded) von \(nSubmitted)") }
+        if let x = expectedCount, x != nEncoded { fail("Abschnitt \(index + 1): \(nEncoded) statt \(x) Bilder") }
+        messungSichern()
+    }
+
+    /// Lesen, zuschneiden bzw. umrechnen, filtern, messen, an den Encoder geben - Bild fuer Bild in Anzeigereihenfolge
+    private func bilderKodieren(_ ausgang: AsyncThrowingStream<CMSampleBuffer, Error>.Continuation, _ stau: Stau) async throws {
+        let reader = try AVAssetReader(asset: asset)
+        if let rr = readRange { reader.timeRange = rr }
+        let bilder = bildLeser(reader)
+        try reader.start()
+        let session = makeEncoder()
 
         var frames: [Int: (VTFrameProcessorFrame, CMTime)] = [:]
         var nIn = 0
         var eof = false
         var lastReadPTS = CMTime.invalid
-        func fill(upTo n: Int) {
+        func fill(upTo n: Int) async throws {
             while !eof && nIn <= n {
-                guard let sb = rOut.copyNextSampleBuffer() else { eof = true; break }
-                guard let ibSrc = CMSampleBufferGetImageBuffer(sb) else { continue }
+                guard let sb = try await bilder.next() else { eof = true; break }
+                guard let ibSrc = sb.withUnsafeSampleBuffer({ CMSampleBufferGetImageBuffer($0) }) else { continue }
                 if CVPixelBufferGetPixelFormatType(ibSrc) != leseFmt { fail("Dekoder liefert nicht das verlangte Bildformat") }
                 if CVPixelBufferGetWidth(ibSrc) != srcW || CVPixelBufferGetHeight(ibSrc) != srcH { fail("Bildgroesse wechselt bei Bild \(nIn)") }
                 var ib = ibSrc
-                if let u = umrechner { ib = u.umrechnen(ibSrc, bildNummer(CMSampleBufferGetPresentationTimeStamp(sb))) } else if useCrop {
+                if let u = umrechner { ib = u.umrechnen(ibSrc, bildNummer(sb.presentationTimeStamp)) } else if useCrop {
                     CVBufferSetAttachment(ibSrc, kCVImageBufferCleanApertureKey, cleanAperture, .shouldPropagate)
                     var cb: CVPixelBuffer?
                     CVPixelBufferPoolCreatePixelBuffer(nil, cropPool!, &cb)
@@ -610,10 +634,10 @@ final class Segment {
                     CVBufferRemoveAttachment(c, kCVImageBufferCleanApertureKey)   // Ergebnis ist vollflaechig
                     ib = c
                 }
-                let pts = CMSampleBufferGetPresentationTimeStamp(sb)
+                let pts = sb.presentationTimeStamp
                 if lastReadPTS.isValid && CMTimeCompare(pts, lastReadPTS) <= 0 { fail("Zeitstempel nicht streng steigend (Abschnitt \(index + 1))") }
                 lastReadPTS = pts
-                var dur = CMSampleBufferGetDuration(sb)
+                var dur = sb.duration
                 if !dur.isValid || dur.value == 0 { dur = CMTime(value: 1000, timescale: Int32((fps * 1000).rounded())) }
                 guard let f = VTFrameProcessorFrame(buffer: ib, presentationTimeStamp: pts) else { fail("Bild nicht IOSurface") }
                 frames[nIn] = (f, dur)
@@ -623,13 +647,10 @@ final class Segment {
 
         var i = 0
         var firstProcessed = true
-        fill(upTo: nextN)
+        try await fill(upTo: nextN)
         while let entry = frames[i] {
             let (src, dur) = entry
-            // Encoder- oder Schreibfehler sofort melden (bis 1.4.2 erst am Ende des Abschnitts - nach dem ganzen Film)
-            writeLock.lock(); let fehlerJetzt = encodeError; writeLock.unlock()
-            if let e = fehlerJetzt { fail(e) }
-            fill(upTo: i + nextN)
+            try await fill(upTo: i + nextN)
             let pts = src.presentationTimeStamp
             if let e = encEnd, CMTimeCompare(pts, e) >= 0 { break }   // Rest sind nur Referenzen des Vorgaengers
             let encode = inRange(pts)
@@ -652,17 +673,15 @@ final class Segment {
                                                                   destinationFrame: dst, filterStrength: strength,
                                                                   hasDiscontinuity: firstProcessed) else { fail("Filter-Parameter") }
                     firstProcessed = false
-                    let sem = DispatchSemaphore(value: 0)
-                    var perr: Error?
-                    proc.process(parameters: p, completionHandler: { _, e in perr = e; sem.signal() })
-                    sem.wait()
-                    if let e = perr { fail("Filter (Abschnitt \(index + 1)): \(e)") }
+                    try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in   // nicht die fertige async-Fassung, siehe oben
+                        proc.process(parameters: p, completionHandler: { _, e in if let e = e { c.resume(throwing: e) } else { c.resume() } })
+                    }
                     // Messung nach dem Filter; Anlaufbilder nur fuer die Szenen-Abstaende (Histogramm-Gedaechtnis)
                     messer?.messe(db!, index: encode ? firstIndex + nSubmitted : nil)
-                    if encode { encodeFrame(session, db!, pts, dur, handleEncoded) }   // Anlaufbilder verwerfen
+                    if encode { await stau.dazu(); encodeFrame(session, db!, pts, dur, ausgang) }   // Anlaufbilder verwerfen
                 } else {
                     messer?.messe(src.buffer, index: firstIndex + nSubmitted)
-                    encodeFrame(session, src.buffer, pts, dur, handleEncoded)
+                    await stau.dazu(); encodeFrame(session, src.buffer, pts, dur, ausgang)
                 }
                 if encode { nSubmitted += 1 }
             } else if !useFilter, let m = messer {
@@ -671,7 +690,6 @@ final class Segment {
             frames[i - prevN] = nil
             i += 1
         }
-        if reader.status == .failed { fail("Reader Abschnitt \(index + 1): \(String(describing: reader.error))") }
         if opts["diagnose"] != nil {
             log(String(format: "  Abschnitt %d: gelesen %d (letztes PTS %.4f), kodiert-Start %.4f, erstes kodiertes %.4f, letztes %.4f, eingereicht %d, Soll %d",
                        index + 1, nIn, lastReadPTS.seconds, encStart?.seconds ?? -1, firstPTS.seconds, lastPTS.seconds,
@@ -680,17 +698,11 @@ final class Segment {
         if let u = umrechner { log(String(format: "  Farbumrechnung Abschnitt %d: %d Bilder, %.1f ms/Bild", index + 1, u.anzahl, u.sekunden / Double(max(u.anzahl, 1)) * 1000)) }
         reader.cancelReading()
         VTCompressionSessionCompleteFrames(session, untilPresentationTimeStamp: .invalid)
-        if let e = encodeError { fail(e) }
         if useFilter { proc.endSession() }
         VTCompressionSessionInvalidate(session)
-        guard let inp = wInput else { fail("Abschnitt \(index + 1): nichts kodiert") }
-        inp.markAsFinished()
-        let sem = DispatchSemaphore(value: 0)
-        writer.finishWriting { sem.signal() }
-        sem.wait()
-        if writer.status != .completed { fail("Writer-Ende Abschnitt \(index + 1): \(String(describing: writer.error))") }
-        if nEncoded != nSubmitted { fail("Abschnitt \(index + 1): kodiert \(nEncoded) von \(nSubmitted)") }
-        if let x = expectedCount, x != nEncoded { fail("Abschnitt \(index + 1): \(nEncoded) statt \(x) Bilder") }
+    }
+
+    private func messungSichern() {
         if let m = messer {
             if m.zeilen.count != nEncoded { fail("Abschnitt \(index + 1): \(m.zeilen.count) Messzeilen statt \(nEncoded)") }
             do { try (m.zeilen.joined(separator: "\n") + "\n").write(toFile: messFile, atomically: true, encoding: .utf8) }
@@ -703,10 +715,10 @@ final class Segment {
     var messFile: String { "\(messPfad ?? "").teil\(index + 1)" }
 }
 
-func encodeFrame(_ s: VTCompressionSession, _ pb: CVPixelBuffer, _ pts: CMTime, _ dur: CMTime,
-                 _ handler: @escaping (OSStatus, CMSampleBuffer?) -> Void) {
-    let r = VTCompressionSessionEncodeFrame(s, imageBuffer: pb, presentationTimeStamp: pts, duration: dur,
-                                            frameProperties: nil, infoFlagsOut: nil) { st, _, sb in handler(st, sb) }
+func encodeFrame(_ s: VTCompressionSession, _ pb: CVPixelBuffer, _ pts: CMTime, _ dur: CMTime, _ ausgang: AsyncThrowingStream<CMSampleBuffer, Error>.Continuation) {
+    let r = VTCompressionSessionEncodeFrame(s, imageBuffer: pb, presentationTimeStamp: pts, duration: dur, frameProperties: nil, infoFlagsOut: nil) { st, _, sb in
+        if st == noErr, let sb = sb { ausgang.yield(sb) } else { ausgang.finish(throwing: Abschnittsfehler(text: "Encoder-Status \(st)")) }
+    }
     if r != noErr { fail("EncodeFrame \(r)") }
 }
 
@@ -750,19 +762,11 @@ if let (b0, b1) = bereichIdx {
 for s in segments { s.prepare() }   // Filter nacheinander im Hauptthread einrichten
 if bereichIdx != nil { mitteMarken = (gesamtBilder / 5, gesamtBilder * 4 / 5) }
 let t0 = Date()
-let group = DispatchGroup()
-for s in segments {
-    group.enter()
-    let th = Thread { s.run(); group.leave() }
-    th.stackSize = 8 << 20
-    th.start()
-}
 let expectTotal = bereichIdx != nil ? gesamtBilder : segCount > 1 ? total : 0
-var finished = false
-let mon = Thread {
+let mon = Task.detached {
     var tLast = Date(), tF = Date()
-    while !finished {
-        usleep(500_000)
+    while true {
+        do { try await Task.sleep(for: .milliseconds(500)) } catch { return }   // beendet
         if fortschritt && Date().timeIntervalSince(tF) >= 1 {
             tF = Date()
             progressLock.lock(); let d = doneFrames; progressLock.unlock()
@@ -781,9 +785,8 @@ let mon = Thread {
         }
     }
 }
-mon.start()
-group.wait()
-finished = true
+await withTaskGroup(of: Void.self) { g in for s in segments { g.addTask { await s.run() } } }
+mon.cancel()
 let wall = Date().timeIntervalSince(t0)
 let nAll = segments.reduce(0) { $0 + $1.nEncoded }
 if fortschritt { log(String(format: "FORTSCHRITT %d %d %.1f", nAll, gesamtBilder, Double(nAll) / wall)) }   // Schlussstand (die Uhr oben meldet nur jede Sekunde)
