@@ -8,7 +8,7 @@ import CoreMedia
 import VideoToolbox
 import Metal
 
-final class DV5Datei {
+final class DV5Datei: Sendable {
     let bilder: Int
     private let starts: [Int32], werte: Data
     static let laenge = 21 + 3 * 194
@@ -104,20 +104,20 @@ private let dv5Geraet: (MTLDevice, MTLComputePipelineState) = {
 
 /// einer je Abschnitt (eigene Befehlsschlange)
 final class DV5Umrechner {
-    private let datei: DV5Datei, queue: MTLCommandQueue
+    private let datei: DV5Datei, a: Aufruf, q: Quelle, queue: MTLCommandQueue
     private var cache: CVMetalTextureCache?, zwischen: CVPixelBufferPool?, ziel: CVPixelBufferPool?, transfer: VTPixelTransferSession?
     var sekunden = 0.0, anzahl = 0
 
-    init(_ d: DV5Datei) {
-        datei = d
+    init(_ d: DV5Datei, _ a: Aufruf, _ q: Quelle) {
+        datei = d; self.a = a; self.q = q
         queue = dv5Geraet.0.makeCommandQueue()!
         guard CVMetalTextureCacheCreate(nil, nil, dv5Geraet.0, nil, &cache) == kCVReturnSuccess else { fail("Metal-Texturspeicher") }
         guard VTPixelTransferSessionCreate(allocator: nil, pixelTransferSessionOut: &transfer) == noErr else { fail("Pixel-Umrechner nicht verfuegbar") }
         func pool(_ format: OSType) -> CVPixelBufferPool {
-            let a: [String: Any] = [kCVPixelBufferWidthKey as String: w, kCVPixelBufferHeightKey as String: h, kCVPixelBufferPixelFormatTypeKey as String: format,
+            let form: [String: Any] = [kCVPixelBufferWidthKey as String: q.w, kCVPixelBufferHeightKey as String: q.h, kCVPixelBufferPixelFormatTypeKey as String: format,
                                     kCVPixelBufferMetalCompatibilityKey as String: true, kCVPixelBufferIOSurfacePropertiesKey as String: [String: Any]()]
             var p: CVPixelBufferPool?
-            guard CVPixelBufferPoolCreate(nil, nil, a as CFDictionary, &p) == kCVReturnSuccess else { fail("Pixelpuffer-Pool (dv5)") }
+            guard CVPixelBufferPoolCreate(nil, nil, form as CFDictionary, &p) == kCVReturnSuccess else { fail("Pixelpuffer-Pool (dv5)") }
             return p!
         }
         zwischen = pool(kCVPixelFormatType_420YpCbCr10BiPlanarVideoRange); ziel = pool(fmt)
@@ -133,22 +133,22 @@ final class DV5Umrechner {
 
     func umrechnen(_ src: CVPixelBuffer, _ bild: Int) -> CVPixelBuffer {
         let t0 = Date()
-        var z: CVPixelBuffer?, a: CVPixelBuffer?
-        CVPixelBufferPoolCreatePixelBuffer(nil, zwischen!, &z); CVPixelBufferPoolCreatePixelBuffer(nil, ziel!, &a)
-        guard let zb = z, let ab = a, let cmd = queue.makeCommandBuffer(), let enc = cmd.makeComputeCommandEncoder() else { fail("Puffer (dv5)") }
+        var z: CVPixelBuffer?, zu: CVPixelBuffer?
+        CVPixelBufferPoolCreatePixelBuffer(nil, zwischen!, &z); CVPixelBufferPoolCreatePixelBuffer(nil, ziel!, &zu)
+        guard let zb = z, let ab = zu, let cmd = queue.makeCommandBuffer(), let enc = cmd.makeComputeCommandEncoder() else { fail("Puffer (dv5)") }
         let texturen = [textur(src, 0), textur(src, 1), textur(zb, 0), textur(zb, 1)]
         enc.setComputePipelineState(dv5Geraet.1)
         for (i, t) in texturen.enumerated() { enc.setTexture(CVMetalTextureGetTexture(t), index: i) }
         datei.fuer(bild).withUnsafeBytes { enc.setBytes($0.baseAddress!, length: $0.count, index: 0) }
-        var p: [Int32] = [Int32(crop.l), Int32(crop.t), CFEqual(chroma, kCVImageBufferChromaLocation_Left) ? 1 : 0]
+        var p: [Int32] = [Int32(q.zuschnitt.l), Int32(q.zuschnitt.t), a.chroma == kCVImageBufferChromaLocation_Left as String ? 1 : 0]
         enc.setBytes(&p, length: 12, index: 1)
-        enc.dispatchThreads(MTLSize(width: w / 2, height: h / 2, depth: 1), threadsPerThreadgroup: MTLSize(width: dv5Geraet.1.threadExecutionWidth, height: 8, depth: 1))
+        enc.dispatchThreads(MTLSize(width: q.w / 2, height: q.h / 2, depth: 1), threadsPerThreadgroup: MTLSize(width: dv5Geraet.1.threadExecutionWidth, height: 8, depth: 1))
         enc.endEncoding(); cmd.commit(); cmd.waitUntilCompleted()
         if cmd.status != .completed { fail("Farbumrechnung lief nicht (\(String(describing: cmd.error)))") }
         withExtendedLifetime(texturen) {}
         for b in [zb, ab] {
-            for (k, v) in [(kCVImageBufferColorPrimariesKey, colPrim), (kCVImageBufferTransferFunctionKey, colTrans), (kCVImageBufferYCbCrMatrixKey, colMatrix),
-                           (kCVImageBufferChromaLocationTopFieldKey, chroma), (kCVImageBufferChromaLocationBottomFieldKey, chroma)] { CVBufferSetAttachment(b, k, v, .shouldPropagate) }
+            for (k, v) in [(kCVImageBufferColorPrimariesKey, a.farbe.primaer), (kCVImageBufferTransferFunctionKey, a.farbe.kurve), (kCVImageBufferYCbCrMatrixKey, a.farbe.matrix),
+                           (kCVImageBufferChromaLocationTopFieldKey, a.chroma), (kCVImageBufferChromaLocationBottomFieldKey, a.chroma)] { CVBufferSetAttachment(b, k, v as CFString, .shouldPropagate) }
         }
         let r = VTPixelTransferSessionTransferImage(transfer!, from: zb, to: ab)
         if r != noErr { fail("Pixelpuffer (dv5, \(r))") }
