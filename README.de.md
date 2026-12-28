@@ -29,7 +29,8 @@ hineinziehen, **Alle starten** drücken, fertige Dateien abholen.
 - **Entrauschen in Hardware** mit Apples Rauschfilter. *Auto* misst das Rauschen jedes Films an 20 Stellen und wählt
   die Stärke; Leicht, Mittel, Stark oder eine eigene Stärke sind einen Klick entfernt.
 - **Dolby Vision und HDR10+ bleiben erhalten.** Hat ein Film nur HDR10, kann RefineOwl Dolby Vision (Profil 8.1)
-  erzeugen, aus vorhandenen HDR10+-Daten und aus einer eigenen Helligkeitsmessung.
+  erzeugen, aus vorhandenen HDR10+-Daten und aus einer eigenen Helligkeitsmessung. Reine HDR10-Filme werden dabei
+  Szene für Szene angepasst: dunkle etwas heller, gleißende Flächen ruhiger, flache mit mehr Lichtern.
 - **Schwarze Balken** werden erkannt und vor dem Kodieren entfernt.
 - **Ton wird nie neu kodiert.** Die beste Spur in deinen Sprachen wird unverändert übernommen, auf Wunsch dazu eine
   5.1-Spur. Erzwungene Untertitel und Kapitel kommen mit.

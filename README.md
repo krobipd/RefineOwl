@@ -29,7 +29,8 @@ folder, press **Start All**, and collect the finished files.
 - **Denoising in hardware** with Apple's temporal noise filter. *Auto* measures the noise of each film at 20
   places and picks the strength; Light, Medium, Strong or a strength of your own are one click away.
 - **Dolby Vision and HDR10+ are kept.** For films that only have HDR10, RefineOwl can create Dolby Vision
-  (profile 8.1), from HDR10+ data if present and from its own brightness measurement.
+  (profile 8.1), from HDR10+ data if present and from its own brightness measurement. Films with plain HDR10 are
+  also tuned scene by scene: dark scenes a little brighter, glaring areas calmer, flat scenes with more highlights.
 - **Black bars** are detected and removed before encoding.
 - **Audio is never re-encoded.** The best track in your languages is copied as it is, plus a 5.1 track if you
   like. Forced subtitles and chapters come along.

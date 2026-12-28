@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0
+
+- Better Dolby Vision for films that only have HDR10, made for older films with HDR added later: dark scenes are lifted a little, large glaring areas are toned down and flat scenes get their highlights back. Only the Dolby Vision data changes, never the picture
+- More reliable scene detection: flashes, sparks and fast motion are no longer taken for a new scene, and Dolby Vision data is written for more kinds of displays
+- Films with HDR10+ or existing Dolby Vision are handled as before
+
 ## 1.7.0
 
 - Films in Dolby Vision profile 5 (common with streaming releases) are supported: the colors are converted while encoding and the result is Dolby Vision profile 8.1 with HDR10. The Dolby Vision scene data is kept
