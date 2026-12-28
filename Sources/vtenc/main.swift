@@ -20,6 +20,7 @@
 //   Chi-Quadrat der 256-Bin-Luma-Histogramme zu den 7 Vorgaengern; Aufteilung und Rechenweg nach hdr-analyze, MIT).
 //   Je Abschnitt eine Datei <pfad>.teil<k>, Zeile: index min max mittel_maxrgb mittel_luma d1..d7 p9999 (-1 = kein Vorgaenger;
 //   p9999 = 99,99-%-Wert der max-RGB-Helligkeit, seit 2026-12-10 fuer die DV-Szenen-Spitze).
+//   Danach zehn Zusatzwerte fuer die Dolby-Vision-Anpassung (Zusatzmesser): licht p999 hell pix hist kante1..kante5.
 //   Gemessen M4 (07.12.): kein Tempoverlust (Filter-Block bleibt die Grenze), ~4,5 ms/Bild auf der GPU, CPU +1 %;
 //   halbe Messgroesse war nicht schneller -> volle Aufloesung. Ungefiltert gleiche Werte wie hdr-analyze 0.9.0.
 import Foundation
@@ -318,8 +319,84 @@ let messPSO: MTLComputePipelineState? = {
     } catch { fail("Mess-Shader: \(error)") }
 }()
 
+/// Zusatzwerte fuer die Dolby-Vision-Anpassung (VTCore/DVAnpassung.swift), auf 960x408 abgetastet: Bildlicht, Lichter, helle
+/// Flaeche, Aenderung zum Vorbild und Kantenaehnlichkeit zu den fuenf Bildern davor (daraus wird ueber jede Bildgrenze das
+/// beste von 3x3 Bildpaaren - auch ueber Abschnittsgrenzen, weil die Anlaufbilder mitgemessen werden)
+final class Zusatzmesser {
+    static let bw = 960, bh = 408, kw = 80, kh = 34, block = 12
+    static let nits: [Double] = (0..<1024).map { i in
+        let e = min(max((Double(i) - 64) / 876, 0), 1), q = pow(e, 1 / 78.84375)
+        return 1e4 * pow(max(q - 0.8359375, 0) / (18.8515625 - 18.6875 * q), 1 / 0.1593017578125)
+    }
+    let np = bw * bh, xs: [Int], ys: [Int]
+    var jetzt = [UInt16](repeating: 0, count: bw * bh), vor = [UInt16](repeating: 0, count: bw * bh)
+    var stufenVor: [Double] = []          // Histogramm (128 Stufen) des Vorbilds, leer = keins
+    var kanten: [[Float]] = []            // normierte Kantenbilder der letzten 5 Bilder (neuestes zuletzt)
+
+    init(_ w: Int, _ h: Int) {
+        xs = (0..<Self.bw).map { (2 * $0 + 1) * w / (2 * Self.bw) }
+        ys = (0..<Self.bh).map { (2 * $0 + 1) * h / (2 * Self.bh) }
+    }
+
+    /// Spalten: Bildmittel (nits), 99,9-%-Wert (nits), Flaeche > 300 nits (%), mittlere Aenderung (10-bit-Stufen),
+    /// Histogrammabstand zum Vorbild, Kantenaehnlichkeit zu 1..5 Bildern davor (-1 = kein solches Bild)
+    func messe(_ b: CVPixelBuffer) -> String {
+        guard CVPixelBufferLockBaseAddress(b, .readOnly) == kCVReturnSuccess, let basis = CVPixelBufferGetBaseAddressOfPlane(b, 0) else { fail("Mess-Bild nicht lesbar") }
+        defer { CVPixelBufferUnlockBaseAddress(b, .readOnly) }
+        let zeile = CVPixelBufferGetBytesPerRowOfPlane(b, 0), bw = Self.bw, bh = Self.bh, kw = Self.kw, kh = Self.kh
+        swap(&jetzt, &vor)
+        var h = [Int](repeating: 0, count: 1024), klein = [Int32](repeating: 0, count: kw * kh), diff = 0
+        jetzt.withUnsafeMutableBufferPointer { j in vor.withUnsafeBufferPointer { v in xs.withUnsafeBufferPointer { xs in
+        h.withUnsafeMutableBufferPointer { h in klein.withUnsafeMutableBufferPointer { kl in
+            for y in 0..<bh {
+                let q = basis.advanced(by: ys[y] * zeile).assumingMemoryBound(to: UInt16.self), z = y * bw, kz = y / Self.block * kw
+                var s: Int32 = 0
+                for x in 0..<bw { j[z + x] = q[xs[x]] >> 6 }
+                for x in 0..<bw { s &+= abs(Int32(j[z + x]) &- Int32(v[z + x])) }
+                for x in 0..<bw { h[Int(j[z + x])] &+= 1 }
+                for k in 0..<kw { var u: Int32 = 0; for x in (k * Self.block)..<((k + 1) * Self.block) { u &+= Int32(j[z + x]) }; kl[kz + k] &+= u }
+                diff += Int(s)
+            }
+        } } } } }
+        var summe = 0.0, hell = 0, zaehl = 0, p999 = -1.0, stufen = [Double](repeating: 0, count: 128)
+        for i in 0..<1024 {
+            summe += Double(h[i]) * Self.nits[i]; zaehl += h[i]; stufen[i / 8] += Double(h[i]) / Double(np)
+            if Self.nits[i] > 300 { hell += h[i] }
+            if p999 < 0 && Double(zaehl) >= 0.999 * Double(np) { p999 = Self.nits[i] }
+        }
+        var abstand = 0.0
+        if !stufenVor.isEmpty { for i in 0..<128 { let u = stufen[i] + stufenVor[i]; if u > 0 { let e = stufen[i] - stufenVor[i]; abstand += e * e / u } } }
+        // Kantenbild: waagerechte und senkrechte Unterschiede der Flaechenmittel, mittelwertfrei und normiert
+        let m = klein.map { Float(Int(Float($0) / Float(Self.block * Self.block) + 0.5)) }
+        var g = [Float](repeating: 0, count: 2 * kw * kh)
+        for y in 0..<kh { for x in 0..<kw {
+            let t = y * kw + x
+            if x < kw - 1 { g[t] = m[t + 1] - m[t] }
+            if y < kh - 1 { g[kw * kh + t] = m[t + kw] - m[t] }
+        } }
+        let mittel = g.reduce(0, +) / Float(g.count)
+        var quad: Float = 0
+        for i in g.indices { g[i] -= mittel; quad += g[i] * g[i] }
+        let n = 1 / (quad + Float(g.count)).squareRoot()
+        for i in g.indices { g[i] *= n }
+        var c: [String] = []
+        for k in 1...5 {
+            guard kanten.count >= k else { c.append("-1"); continue }
+            var s: Float = 0
+            kanten[kanten.count - k].withUnsafeBufferPointer { a in g.withUnsafeBufferPointer { b in for i in 0..<a.count { s += a[i] * b[i] } } }
+            c.append(String(format: "%.4f", s))
+        }
+        let aenderung: Double = stufenVor.isEmpty ? -1 : Double(diff) / Double(np)
+        if stufenVor.isEmpty { abstand = -1 }
+        stufenVor = stufen; kanten.append(g); if kanten.count > 5 { kanten.removeFirst() }
+        return String(format: "%.4f %.1f %.3f %.2f %.4f ", summe / Double(np), p999, 100 * Double(hell) / Double(np),
+                      aenderung, abstand) + c.joined(separator: " ")
+    }
+}
+
 final class Messer {
     let mw = w, mh = h
+    let zusatz = Zusatzmesser(w, h)
     let queue: MTLCommandQueue
     var cache: CVMetalTextureCache?
     var pool: CVPixelBufferPool?
@@ -370,6 +447,7 @@ final class Messer {
         enc.dispatchThreadgroups(MTLSize(width: messGruppen, height: 1, depth: 1), threadsPerThreadgroup: MTLSize(width: 256, height: 1, depth: 1))
         enc.endEncoding()
         cmd.commit()
+        let zusatzwerte = zusatz.messe(b)   // rechnet, waehrend die Grafikeinheit misst
         cmd.waitUntilCompleted()
         if cmd.status != .completed { fail("Mess-Shader lief nicht (\(String(describing: cmd.error)))") }
         let part = partBuf.contents().bindMemory(to: SIMD4<Float>.self, capacity: messGruppen)
@@ -395,7 +473,7 @@ final class Messer {
                 d.append(String(format: "%.4f", 100 * s))
             }
             zeilen.append(String(format: "%d %d %d %.3f %.3f ", idx, Int((mn * 4095).rounded()), Int((mx * 4095).rounded()),
-                                 sm / npx * 4095, sy / npx * 4095) + d.joined(separator: " ") + " \(p9999)")
+                                 sm / npx * 4095, sy / npx * 4095) + d.joined(separator: " ") + " \(p9999) " + zusatzwerte)
         }
         ring.append(hist); if ring.count > 7 { ring.removeFirst() }
         sekunden += Date().timeIntervalSince(t0); anzahl += 1

@@ -904,7 +904,7 @@ public final class Kodierer {
                 if let hp = w.hdr10p { (h10, grund) = try hdr10plusSzenen(hp, bilder) } else { grund = "HDR10+ nicht auslesbar" }
                 if let g = grund { log("    HINWEIS: \(g) - Dolby Vision nur aus eigener Messung") }
             }
-            let (r, _, text) = try erzeugeRPU(try leseMessung(w.messdateien, bilder), m, f.cll, h10, T)
+            let (r, _, text) = try erzeugeRPU(try leseMessung(w.messdateien, bilder), m, f.cll, h10, fps: Bruch(f.fps)?.wert ?? 24, T)
             w.rpu = r; w.rpuBilder = bilder
             log("    " + text)
             w.dvFertig = true
