@@ -175,7 +175,6 @@
 205	ninguno
 206	codificando %@
 208	izquierda %lld px
-209	Se necesita macOS 26 o posterior – el filtro de ruido de Apple solo existe desde macOS 26.
 210	posible: %lld de %lld (HDR10 sin Dolby Vision)
 211	en pausa tras esta película
 212	junto al origen

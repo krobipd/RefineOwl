@@ -8,6 +8,10 @@ import Darwin
 public enum Stufe: String, CaseIterable, Codable, Sendable { case auto, aus, leicht, mittel, stark, eigene }
 let STUFEN: [Stufe: (Double, String)] = [.aus: (0.0, "aus = nur kodieren, --kein-entrauschen"), .leicht: (0.55, "normal = NLMeans Light"), .mittel: (0.75, "mittel = etwa HandBrake Strong"),
                                          .stark: (1.0, "stark = staerker als HandBrake"), .eigene: (0.7, "eigene Staerke")]
+extension Stufe {
+    /// feste Staerke der Stufe (nil: Auto wird gemessen, die eigene stellt man ein)
+    public var staerke: Double? { self == .auto || self == .eigene ? nil : STUFEN[self]?.0 }
+}
 // --auto: Mittelwert des Rausch-Index an 20 Stellen, stufenlos 0,55 + 0,15 * (Index - 1), 0,55 ... 1,0;
 // bei Quellen bis 1920x1080 Index / 2,0 (gemessen an 6 4K-Filmen, auf 1080p verkleinert)
 let AUTO_BASIS = 0.55, AUTO_STEIGUNG = 0.15, AUTO_MIN = 0.55, AUTO_MAX = 1.0, AUTO_TEILER_1080 = 2.0
@@ -411,7 +415,10 @@ public final class Kodierer {
                     untertitel: ut, optionUntertitelErzwungen: a.untertitel != nil || a.untertitelWahl == .erzwungen, utHinweis: utHinweis, ziel: ziel, zielW: pb.zielW, zielH: pb.zielH)
     }
 
-    public struct Ergebnis { public let ziel: String; public let bytes: Int64; public let sekunden: Double }
+    public struct Ergebnis {
+        public let ziel: String; public let bytes: Int64; public let sekunden: Double
+        public init(ziel: String, bytes: Int64, sekunden: Double) { self.ziel = ziel; self.bytes = bytes; self.sekunden = sekunden }
+    }
 
     /// App: Analyse eines anderen Kodierers uebernehmen (keine zweite Messung) und die Entscheidungen ins eigene Protokoll
     /// schreiben, damit die Protokolldatei des Laufs vollstaendig ist.
@@ -534,7 +541,7 @@ public final class Kodierer {
             let groesse = f.bytes   // aus der Analyse (keine eigene Groessenabfrage auf der Quelle)
             try FileManager.default.createDirectory(atPath: a.tempBasis, withIntermediateDirectories: true)
             let frei = Platz.frei(a.tempBasis) - platzVorbehalt()
-            let braucht = Int64(Double(groesse) * 1.02) + Platz.reserve
+            let braucht = Platz.zumEinlesen(groesse) + Platz.reserve
             if frei < braucht {
                 throw VTFehler(String(format: "zu wenig Platz in %@: %.0f GB frei, gebraucht ~%.0f GB", a.tempBasis, Double(frei) / 1e9, Double(braucht) / 1e9),
                                anzeige: "Zu wenig Platz: \(groesseText(frei)) frei, gebraucht etwa \(groesseText(braucht))", art: .platzMac)
@@ -927,12 +934,9 @@ public final class Kodierer {
                 guard let ausDatei = FileHandle(forWritingAtPath: T("enc.hevc")) else { throw VTFehler("enc.hevc nicht anlegbar", art: .intern) }
                 do {
                     for teil in w.teile {
-                        let pr = Process()
-                        pr.executableURL = try Werkzeuge.url("ffmpeg")
-                        pr.arguments = ["-v", "error", "-nostdin", "-i", teil, "-map", "0:v:0", "-c:v", "copy", "-bsf:v", "hevc_mp4toannexb", "-f", "hevc", "-"]
-                        pr.environment = Werkzeuge.umgebung
+                        let pr = try Process.programm(["ffmpeg", "-v", "error", "-nostdin", "-i", teil, "-map", "0:v:0", "-c:v", "copy", "-bsf:v", "hevc_mp4toannexb", "-f", "hevc", "-"])
                         let ep = Pipe()
-                        pr.standardOutput = ausDatei; pr.standardError = ep; pr.standardInput = FileHandle.nullDevice
+                        pr.standardOutput = ausDatei; pr.standardError = ep
                         try pr.run()
                         Abbruch.aktuell.an(pr)
                         let ed = ep.fileHandleForReading.readDataToEndOfFile()
@@ -1242,10 +1246,9 @@ public final class Kodierer {
         let name = (args[0] as NSString).lastPathComponent
         let abbruch = Abbruch.aktuell
         try abbruch.pruefe()
-        let pr = Process()
-        pr.executableURL = try Werkzeuge.url(args[0]); pr.arguments = Array(args.dropFirst()); pr.environment = Werkzeuge.umgebung
+        let pr = try Process.programm(args)
         let o = Pipe(), e = Pipe()
-        pr.standardOutput = o; pr.standardError = e; pr.standardInput = FileHandle.nullDevice
+        pr.standardOutput = o; pr.standardError = e
         var puffer = Data(), fehler = Data(), testGestoppt = false
         let lock = NSLock()
         let haengenTesten = wo.map { Kodierer.testHaengen($0) } ?? false
@@ -1299,10 +1302,9 @@ public final class Kodierer {
     /// vtenc: stdout sammeln (ERGEBNIS/DATEI/MESSDATEI); FORTSCHRITT-Zeilen werden Ereignisse; FEHLER-/Hinweis-Zeilen kommen
     /// ins Protokoll, die letzten Meldungen (ohne laufende Bildzaehler) gehen als Details an einen Fehler.
     func laufVtenc(_ args: [String]) throws -> (Int32, String, String) {
-        let pr = Process()
-        pr.executableURL = URL(fileURLWithPath: args[0]); pr.arguments = Array(args.dropFirst()); pr.environment = Werkzeuge.umgebung
+        let pr = try Process.programm(args)
         let o = Pipe(), e = Pipe()
-        pr.standardOutput = o; pr.standardError = e; pr.standardInput = FileHandle.nullDevice
+        pr.standardOutput = o; pr.standardError = e
         var puffer = Data(), meldungen: [String] = []
         let lock = NSLock()
         e.fileHandleForReading.readabilityHandler = { h in

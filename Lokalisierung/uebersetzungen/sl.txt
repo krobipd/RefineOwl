@@ -175,7 +175,6 @@
 205	nič
 206	kodiranje %@
 208	levo %lld px
-209	Potreben je macOS 26 ali novejši – Applov filter šuma obstaja šele od macOS 26.
 210	mogoče: %lld od %lld (HDR10 brez Dolby Vision)
 211	začasno zaustavljeno po tem filmu
 212	poleg vira

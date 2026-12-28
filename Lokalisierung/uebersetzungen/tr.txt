@@ -175,7 +175,6 @@
 205	yok
 206	kodlanıyor %@
 208	sol %lld piksel
-209	macOS 26 veya üstü gerekli – Apple’ın gürültü filtresi yalnızca macOS 26’dan itibaren var.
 210	mümkün: %lld / %lld (Dolby Vision olmayan HDR10)
 211	bu filmden sonra duraklatıldı
 212	kaynağın yanında

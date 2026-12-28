@@ -9,6 +9,8 @@ import Foundation
 
 public enum Platz {
     public static let reserve: Int64 = 10_000_000_000   // bleibt fuer macOS frei (Auslagerung, andere Programme)
+    /// Platz fuer Video und Ton eines Films beim Einlesen (2 % Luft fuer die Huellen)
+    public static func zumEinlesen(_ quellBytes: Int64) -> Int64 { Int64(Double(quellBytes) * 1.02) }
     /// darunter bricht der Waechter das Kodieren ab, bevor die SSD voll ist (Testschalter VT_TEST_BODEN_GB hebt die Grenze an,
     /// damit der Waechter mit Samples ausloest)
     public static var boden: Int64 {

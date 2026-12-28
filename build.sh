@@ -62,7 +62,11 @@ cat > "$APP/Contents/Info.plist" <<PL
 <key>NSHumanReadableCopyright</key><string>© 2026 krobi – MIT License</string>
 </dict></plist>
 PL
-codesign --force --deep -s - "$APP"        # ad hoc: no Apple developer account
+# ad hoc (no Apple developer account), from the inside out: Apple no longer recommends --deep for signing
+SP="$APP/Contents/Frameworks/Sparkle.framework"
+for x in "$SP"/Versions/B/XPCServices/*.xpc "$SP/Versions/B/Autoupdate" "$SP/Versions/B/Updater.app" "$SP" "$APP/Contents/MacOS/vtenc" "$APP"; do
+  codesign --force --preserve-metadata=entitlements -s - "$x"
+done
 codesign --verify --deep --strict "$APP"
 echo "built: $APP $VERSION ($BUILD), $(ls -d "$APP"/Contents/Resources/*.lproj | wc -l | tr -d ' ') languages"
 

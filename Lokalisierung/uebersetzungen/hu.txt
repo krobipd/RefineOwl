@@ -175,7 +175,6 @@
 205	nincs
 206	kódolás %@
 208	bal oldalt %lld px
-209	macOS 26 vagy újabb szükséges – az Apple zajszűrője csak a macOS 26-tól érhető el.
 210	lehetséges: %lld / %lld (HDR10 Dolby Vision nélkül)
 211	szüneteltetve a film után
 212	a forrás mellett

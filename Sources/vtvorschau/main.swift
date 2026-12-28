@@ -25,14 +25,14 @@ if args.count > 3 && args[1] == "--lauf" {
         func warte(_ bis: () -> Bool, _ max: Double) { let t0 = Date(); while !bis() && Date().timeIntervalSince(t0) < max { RunLoop.main.run(until: Date().addingTimeInterval(0.2)) } }
         m.pruefen(); print("Zustand nach Pruefung: \(m.zustand)")
         m.zielOrdner = URL(fileURLWithPath: args[3])
-        m.laden(URL(fileURLWithPath: args[2]))
+        m.hinzufuegen([URL(fileURLWithPath: args[2])])
         warte({ m.zustand != .analysiere && m.zustand != .bereit }, 600)
         print("Zustand nach Analyse: \(m.zustand) \(m.fehlerText)")
         guard m.zustand == .auswahl, let e = m.gewaehlt, let i = e.info else { exit(1) }
         print("Info: \(i.aufloesung) | \(i.formate.map { $0.0 }.joined(separator: ", ")) | \(i.dauer) | Ton \(i.tonText) | UT \(i.untertitelText)")
         print("Balken \(i.balken) -> \(e.zielGroesse) | DV-Haekchen \(i.dvAnzeigen) (\(e.dvPlan?.rawValue ?? "-")) | Staerke \(e.staerke) | Ziel \(m.zielDatei()?.path ?? "")")
         if args.count > 4 && (args[4] == "--abbrechen" || args[4] == "--abbrechen-tempo") {
-            m.kodieren()
+            m.alleStarten()
             warte({ m.lauf.schritt != nil || m.zustand != .kodiere }, 60)
             print("Schrittliste: " + m.lauf.schritte.map { $0.1 }.joined(separator: " | "))
             if args[4] == "--abbrechen-tempo" {   // mitten in der Tempo-Messung (nach der ersten Probe)
@@ -48,7 +48,7 @@ if args.count > 3 && args[1] == "--lauf" {
             exit(m.zustand == .auswahl && e.stand == .bereit ? 0 : 1)
         }
         speichernIn("lauf-auswahl", m)
-        m.kodieren()
+        m.alleStarten()
         warte({ m.lauf.schritt != nil || m.zustand != .kodiere }, 60)
         print("Schrittliste: " + m.lauf.schritte.map { $0.1 }.joined(separator: " | "))
         var gesehen: [String] = []
@@ -116,6 +116,30 @@ if args.count > 1 && args[1] == "--rpuinfo-test" {
         catch { print("Meldung: \((error as? VTFehler)?.art.rawValue ?? "?") - \(error)") }
     }
     exit(0)
+}
+
+// --lecktest <film> <zielordner>: Film kodieren, Fertig-Ansicht schliessen, noch einen hinzufuegen und entfernen - danach darf kein Eintrag mehr im
+//   Speicher sein (bis 1.8.0 hielt der Fortschritts-Meldeweg jeden Film samt Vorschaubild bis zum Beenden fest)
+if args.count > 3 && args[1] == "--lecktest" {
+    MainActor.assumeIsolated {
+        guard Testschalter.wert("DATEN") != nil else { print("nur mit VT_TEST_DATEN"); exit(1) }
+        let vtenc = URL(fileURLWithPath: args[0]).resolvingSymlinksInPath().deletingLastPathComponent().appendingPathComponent("vtenc").path
+        let m = AppModell(vtenc: vtenc)
+        @MainActor func warte(_ bis: @MainActor () -> Bool) { let t0 = Date(); while !bis() && Date().timeIntervalSince(t0) < 60 { autoreleasepool { _ = RunLoop.main.run(mode: .default, before: Date().addingTimeInterval(0.2)) } } }
+        m.pruefen(); m.zielOrdner = URL(fileURLWithPath: args[3])
+        weak var kodiert: Eintrag?, entfernt: Eintrag?
+        @MainActor func hinzu() { m.hinzufuegen([URL(fileURLWithPath: args[2])]); warte { m.zustand == .auswahl || m.zustand == .fehler } }
+        hinzu(); kodiert = m.liste.first
+        m.alleStarten(); warte { m.zustand == .fertig || m.zustand == .fehler }
+        let fertig = m.zustand == .fertig
+        m.schliessen(); warte { kodiert == nil }
+        hinzu(); entfernt = m.liste.first
+        let analysiert = entfernt?.info != nil
+        if let e = m.liste.first { m.entfernen(e) }
+        warte { entfernt == nil }
+        print("kodiert \(fertig ? "ja" : "nein: " + m.fehlerText), danach \(kodiert == nil ? "freigegeben" : "noch im Speicher") | analysiert \(analysiert ? "ja" : "nein"), danach \(entfernt == nil ? "freigegeben" : "noch im Speicher")")
+        exit(fertig && analysiert && kodiert == nil && entfernt == nil ? 0 : 1)
+    }
 }
 
 // --presettest: Presets, Abweichungen, Sprachen, Zusatz und Papierkorb am Modell pruefen (1.5.0), ohne Fenster und ohne Kodieren. Nur mit VT_TEST_DATEN.

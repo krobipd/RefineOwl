@@ -175,7 +175,6 @@
 205	ingen
 206	koder %@
 208	venstre %lld px
-209	macOS 26 eller nyere kræves – Apples støjfilter findes først fra macOS 26.
 210	muligt: %lld af %lld (HDR10 uden Dolby Vision)
 211	sat på pause efter denne film
 212	ved siden af kilden

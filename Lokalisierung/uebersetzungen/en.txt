@@ -175,7 +175,6 @@
 205	none
 206	encoding %@
 208	left %lld px
-209	macOS 26 or later required – Apple’s noise filter is only available from macOS 26.
 210	possible: %lld of %lld (HDR10 without Dolby Vision)
 211	paused after this film
 212	next to the source

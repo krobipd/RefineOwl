@@ -239,11 +239,9 @@ extension AppModell {
         let ordner = z.deletingLastPathComponent().path, name = z.lastPathComponent
         Task { @MainActor [weak self] in
             guard let frei = try? await imEigenenFaden({ warteAuf(Abbruch(), { Platz.freierName(ordner, name) }) }) ?? nil else { return }
-            do {
-                guard let self = self, self.liste.contains(where: { $0.id == e.id }) else { return }
-                e.zielName = (frei as NSString).lastPathComponent; e.zielErsetzen = false
-                self.zielEntschieden(e)
-            }
+            guard let self = self, self.liste.contains(where: { $0.id == e.id }) else { return }
+            e.zielName = (frei as NSString).lastPathComponent; e.zielErsetzen = false
+            self.zielEntschieden(e)
         }
     }
 
@@ -279,19 +277,17 @@ extension AppModell {
                 if let z = zielOrdnerAlt, Erreichbarkeit.pruefe(z, abbruch: nie) != .ja, let sp = zsp, let n = warteAuf(nie, { sp.heutigerPfad(z) }) ?? nil, n != z { nz = n }
                 return (nq, nz)
             }) ?? (nil, nil)
-            do {
-                guard let self = self, self.liste.contains(where: { $0.id == e.id }) else { return }   // inzwischen entfernt
-                if let n = neueQuelle, let sp = qsp {
-                    // ganzes Laufwerk umlenken: alle Filme dieses Speichers (auch wartende), nicht nur diesen
-                    let neueWurzel = String(n.dropLast(quelle.count - sp.wurzel.count))
-                    self.speicherUmlenken(sp, neueWurzel)
-                }
-                if let n = neuesZiel { self.zielOrdner = URL(fileURLWithPath: n, isDirectory: true); e.kodierer?.protokoll.log("Zielordner jetzt unter: " + n) }
-                if neuesZiel != nil {
-                    for x in self.liste where !x.stand.laeuft { self.planen(x); if let k = x.kodierer, let pl = x.analyse?.plan { k.setzePlan(pl) } }
-                }
-                self.fortsetzenJetzt(e, p)
+            guard let self = self, self.liste.contains(where: { $0.id == e.id }) else { return }   // inzwischen entfernt
+            if let n = neueQuelle, let sp = qsp {
+                // ganzes Laufwerk umlenken: alle Filme dieses Speichers (auch wartende), nicht nur diesen
+                let neueWurzel = String(n.dropLast(quelle.count - sp.wurzel.count))
+                self.speicherUmlenken(sp, neueWurzel)
             }
+            if let n = neuesZiel { self.zielOrdner = URL(fileURLWithPath: n, isDirectory: true); e.kodierer?.protokoll.log("Zielordner jetzt unter: " + n) }
+            if neuesZiel != nil {
+                for x in self.liste where !x.stand.laeuft { self.planen(x); if let k = x.kodierer, let pl = x.analyse?.plan { k.setzePlan(pl) } }
+            }
+            self.fortsetzenJetzt(e, p)
         }
     }
 
@@ -333,6 +329,12 @@ extension AppModell {
             e.kodierer = nil; e.arbeit = nil; e.lauf = Laufstatus()
             e.stand = .analyse
         }
+        wiederEinreihen(e)
+    }
+
+    /// Ende von Fortsetzen und Von vorn: frische Antwort von macOS zum Zielordner abwarten (bis 1.3.2 verpuffte der erste Klick an
+    /// einem alten Hinweis), dann weiter im Durchgang
+    private func wiederEinreihen(_ e: Eintrag) {
         if let z = e.zielDatei { zieleFrischPruefen(z.deletingLastPathComponent().path) } else { pruefeZiele() }
         laufSicherstellen(fuer: [e.id])
         speichern()
@@ -345,16 +347,11 @@ extension AppModell {
     public func vonVorn(_ e: Eintrag) { mitZwischenordner { [weak self] in self?.vonVornGeprueft(e) } }
 
     private func vonVornGeprueft(_ e: Eintrag) {
-        if let k = e.kodierer { if let w = e.arbeit { k.aufraeumen(w) } else { try? FileManager.default.removeItem(atPath: k.tmpPfad) } }
-        e.arbeit = nil; e.kodierer = nil; e.lauf = Laufstatus(); e.abbruch = Abbruch()
+        zwischendateienLoeschen(e)
+        e.kodierer = nil; e.lauf = Laufstatus(); e.abbruch = Abbruch()
         e.stand = e.analyse?.plan != nil ? .bereit : .analyse
         planen(e)   // aktuelle Einstellungen, z. B. ein neu gewaehlter Zielordner
-        // frische Antwort von macOS zum Zielordner abwarten (bis 1.3.2 verpuffte der erste Klick an einem alten Hinweis)
-        if let z = e.zielDatei { zieleFrischPruefen(z.deletingLastPathComponent().path) } else { pruefeZiele() }
-        laufSicherstellen(fuer: [e.id])
-        speichern()
-        analyseWeiter()
-        planeWeiter()
+        wiederEinreihen(e)
     }
 
     public func erneutAnalysieren(_ e: Eintrag) {
@@ -392,31 +389,21 @@ extension AppModell {
                     }
                     return warteAuf(ab) { Platz.groesse(ziel) } ?? 0
                 }
-                do {
-                    e.kodierer?.protokoll.log("FERTIG: \(ziel) (verschoben aus \(lokal))")
-                    e.ergebnisZiel = URL(fileURLWithPath: ziel, isDirectory: false); e.ergebnisBytes = bytes; e.ergebnisSekunden = p.arbeitSekunden ?? 0
-                    if let s = e.lauf.schrittStart[.verschieben] { e.lauf.schrittDauer[.verschieben] = Date().timeIntervalSince(s) }
-                    e.lauf.fertig = true
-                    e.stand = .fertig
-                    self?.quelleWegraeumen(e)
-                    self?.speichern()
-                    if self?.stapelAbbruch == true { self?.pruefeAbbruchFertig(); return }
-                    self?.planeWeiter()
-                }
+                e.kodierer?.protokoll.log("FERTIG: \(ziel) (verschoben aus \(lokal))")
+                e.fertigMelden(.init(ziel: ziel, bytes: bytes, sekunden: p.arbeitSekunden ?? 0))
+                self?.nachFertig(e)
             } catch {
                 var f = VTFehler.aus(error); f.schritt = .verschieben
-                do {
-                    guard let self = self else { return }
-                    if f.art == .abgebrochen { e.stand = .problem(p); self.pruefeAbbruchFertig(); self.planeWeiter(); return }
-                    let speicher = e.zielSpeicher?.name ?? (ordner as NSString).lastPathComponent
-                    var neu = Problem.aus(f, erhalten: .fertigeDatei(lokal), speicher: speicher, arbeitSekunden: p.arbeitSekunden, ziel: ziel, zielSeite: true)
-                    neu.fortsetzbar = true
-                    e.kodierer?.protokoll.log("FEHLER (Verschieben): \(f.text)")
-                    e.stand = .problem(neu)
-                    self.mitteilung(titel: neu.titel, text: e.name)
-                    self.speichern()
-                    self.planeWeiter()
-                }
+                guard let self = self else { return }
+                if f.art == .abgebrochen { e.stand = .problem(p); self.pruefeAbbruchFertig(); self.planeWeiter(); return }
+                let speicher = e.zielSpeicher?.name ?? (ordner as NSString).lastPathComponent
+                var neu = Problem.aus(f, erhalten: .fertigeDatei(lokal), speicher: speicher, arbeitSekunden: p.arbeitSekunden, ziel: ziel, zielSeite: true)
+                neu.fortsetzbar = true
+                e.kodierer?.protokoll.log("FEHLER (Verschieben): \(f.text)")
+                e.stand = .problem(neu)
+                self.mitteilung(titel: neu.titel, text: e.name)
+                self.speichern()
+                self.planeWeiter()
             }
         }
     }

@@ -175,7 +175,6 @@
 205	nema
 206	kodiranje %@
 208	lijevo %lld px
-209	Potreban je macOS 26 ili noviji – Appleov filtar šuma postoji tek od macOS-a 26.
 210	moguće: %lld od %lld (HDR10 bez Dolby Visiona)
 211	pauzirano nakon ovog filma
 212	pokraj izvora

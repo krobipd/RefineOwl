@@ -175,7 +175,6 @@
 205	cap
 206	codificant %@
 208	esquerra %lld px
-209	Cal el macOS 26 o posterior – el filtre de soroll d’Apple només existeix a partir del macOS 26.
 210	possible: %lld de %lld (HDR10 sense Dolby Vision)
 211	en pausa després d’aquesta pel·lícula
 212	al costat de l’origen

@@ -259,6 +259,16 @@ struct VorschauBild: View {
     }
 }
 
+extension View {
+    func grauerKasten(_ radius: CGFloat = 10) -> some View {
+        background(RoundedRectangle(cornerRadius: radius, style: .continuous).fill(Color.secondary.opacity(0.08)))
+    }
+    func umrandeterKasten() -> some View {
+        background(RoundedRectangle(cornerRadius: 10).fill(Color(nsColor: .controlBackgroundColor)))
+            .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Color.secondary.opacity(0.2)))
+    }
+}
+
 struct AuswahlAnsicht: View {
     @Bindable var m: AppModell
     var body: some View {
@@ -316,7 +326,7 @@ struct AuswahlAnsicht: View {
             .padding(20)
             .frame(width: 560, alignment: .topLeading)
             .frame(minHeight: 315, alignment: .top)
-            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.secondary.opacity(0.08)))
+            .grauerKasten()
         } else {
             VStack(spacing: 10) {
                 ProgressView(value: e.analyseAnteil).frame(width: 360)
@@ -326,7 +336,7 @@ struct AuswahlAnsicht: View {
             }
             .padding(20)
             .frame(width: 560, height: 315)
-            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.secondary.opacity(0.08)))
+            .grauerKasten()
         }
     }
 
@@ -386,7 +396,7 @@ struct AuswahlAnsicht: View {
                             .help(m.zielOrdner?.path ?? String(localized: "neben der Quelle"))
                             .padding(.horizontal, 8).padding(.vertical, 4)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(RoundedRectangle(cornerRadius: 6).fill(Color.secondary.opacity(0.08)))
+                            .grauerKasten(6)
                         Button("Ändern …") { m.zielWaehlen() }
                     }
                     Toggle(isOn: Binding(get: { m.alsStandard }, set: { m.standardSetzen($0) })) {
@@ -434,6 +444,18 @@ struct AuswahlAnsicht: View {
         .frame(width: 360)
     }
 
+    /// Entrauschen mit fester Staerke (alles ausser Auto) - gleich fuer einen Film und die Liste
+    var festeStaerkeText: String {
+        let s = m.stufe.staerke ?? m.einstellung(m.ansicht).eigeneStaerke
+        switch m.stufe {
+        case .aus: return String(localized: "Ohne Entrauschen – nur kodieren")
+        case .leicht: return String(localized: "Stärke \(komma(s)) – wie NLMeans Light")
+        case .mittel: return String(localized: "Stärke \(komma(s)) – etwa wie NLMeans Strong")
+        case .stark: return String(localized: "Stärke \(komma(s, 1)) – für sehr verrauschte Filme")
+        case .auto, .eigene: return String(localized: "Stärke \(komma(s))")
+        }
+    }
+
     func entrauschenTextListe() -> String {
         let st = analysiert.map { $0.staerke }
         switch m.stufe {
@@ -441,11 +463,7 @@ struct AuswahlAnsicht: View {
             guard let lo = st.min(), let hi = st.max() else { return String(localized: "Auto: wird je Film gemessen") }
             return lo == hi ? String(localized: "Auto: je Film gemessen – Stärke \(komma(lo))")
                 : String(localized: "Auto: je Film gemessen – Stärke \(komma(lo)) bis \(komma(hi))")
-        case .aus: return String(localized: "Ohne Entrauschen – nur kodieren")
-        case .leicht: return String(localized: "Stärke \(komma(0.55)) – wie NLMeans Light")
-        case .mittel: return String(localized: "Stärke \(komma(0.75)) – etwa wie NLMeans Strong")
-        case .stark: return String(localized: "Stärke \(komma(1.0, 1)) – für sehr verrauschte Filme")
-        case .eigene: return String(localized: "Stärke \(komma(m.einstellung(m.ansicht).eigeneStaerke))")
+        default: return festeStaerkeText
         }
     }
 
@@ -466,11 +484,7 @@ struct AuswahlAnsicht: View {
             guard let r = i.rauschIndex else { return String(localized: "Auto: zu wenig auswertbare Bilder, Stärke \(komma(m.staerke))") }
             return i.klasse1080 ? String(localized: "Auto: Rauschwert \(komma(r)) (Full HD) → Stärke \(komma(m.staerke))")
                 : String(localized: "Auto: Rauschwert \(komma(r)) → Stärke \(komma(m.staerke))")
-        case .aus: return String(localized: "Ohne Entrauschen – nur kodieren")
-        case .leicht: return String(localized: "Stärke \(komma(0.55)) – wie NLMeans Light")
-        case .mittel: return String(localized: "Stärke \(komma(0.75)) – etwa wie NLMeans Strong")
-        case .stark: return String(localized: "Stärke \(komma(1.0, 1)) – für sehr verrauschte Filme")
-        case .eigene: return String(localized: "Stärke \(komma(m.einstellung(m.ansicht).eigeneStaerke))")
+        default: return festeStaerkeText
         }
     }
 }
@@ -540,16 +554,7 @@ struct EinzelStatus: View {
             }
             ProgressView(value: l.gesamtAnteil).controlSize(.large)
             Schrittliste(l: l)
-            DisclosureGroup(isExpanded: $detailsOffen) {
-                Kacheln(l: l).padding(.top, 8)
-            } label: {
-                // das ganze Wort "Details" (die ganze Zeile) klappt auf und zu, nicht nur der kleine Pfeil
-                Button { withAnimation(.snappy) { detailsOffen.toggle() } } label: {
-                    Text("Details").frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-            }
-            .fontWeight(.semibold)
+            Klappbereich(titel: Text("Details"), offen: $detailsOffen) { Kacheln(l: l).padding(.top, 8) }
             HStack(alignment: .center, spacing: 12) {
                 // einfacher Text, darf umbrechen statt abgeschnitten zu werden
                 Text(AppModell.wachText).font(.callout).foregroundStyle(.secondary)
@@ -563,6 +568,22 @@ struct EinzelStatus: View {
             Button("Kodieren abbrechen", role: .destructive) { m.abbrechen() }
             Button(abbrechenKnopf, role: .cancel) {}
         } message: { Text("Die Zwischendateien werden gelöscht, du kommst zurück zur Auswahl.") }
+    }
+}
+
+/// Aufklappbarer Bereich: die ganze Titelzeile klappt auf und zu, nicht nur der kleine Pfeil
+struct Klappbereich<Inhalt: View>: View {
+    let titel: Text
+    @Binding var offen: Bool
+    @ViewBuilder let inhalt: () -> Inhalt
+    var body: some View {
+        DisclosureGroup(isExpanded: $offen, content: inhalt) {
+            Button { withAnimation(.snappy) { offen.toggle() } } label: {
+                titel.lineLimit(1).truncationMode(.middle).frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+        .fontWeight(.semibold)
     }
 }
 
@@ -630,8 +651,7 @@ struct Kacheln: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(10)
-        .background(RoundedRectangle(cornerRadius: 10).fill(Color(nsColor: .controlBackgroundColor)))
-        .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Color.secondary.opacity(0.2)))
+        .umrandeterKasten()
     }
 }
 
@@ -716,20 +736,13 @@ public struct ListenStatus: View {
             if let f = fertigOhneSchritte {
                 FertigKarte(e: f, m: m)
             } else if let d = det {
-                DisclosureGroup(isExpanded: $detailsOffen) {
+                Klappbereich(titel: Text("Details · \(d.name)"), offen: $detailsOffen) {
                     VStack(alignment: .leading, spacing: 10) {
                         Schrittliste(l: d.lauf)
                         Kacheln(l: d.lauf)
                     }
                     .padding(.top, 6)
-                } label: {
-                    Button { withAnimation(.snappy) { detailsOffen.toggle() } } label: {
-                        Text("Details · \(d.name)").lineLimit(1).truncationMode(.middle)
-                            .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
                 }
-                .fontWeight(.semibold)
             }
             ListenAnsicht(m: m, modus: .status, gewaehlt: $gewaehltID, knapp: detailsOffen)
             HStack(alignment: .center, spacing: 12) {
@@ -788,8 +801,11 @@ struct ListenAnsicht: View {
         let maxH: CGFloat = modus == .auswahl ? 230 : knapp ? 3 * ListenAnsicht.zeilenHoehe : 280
         VStack(alignment: .leading, spacing: 6) {
             if modus == .auswahl {
-                (Text("Liste").fontWeight(.semibold)
-                 + Text(" · " + punktZeile([String(localized: "\(m.liste.count) Filme")] + (gesamt > 0 ? [dauerText(gesamt)] : []))).foregroundStyle(.secondary))
+                let angaben = punktZeile([String(localized: "\(m.liste.count) Filme")] + (gesamt > 0 ? [dauerText(gesamt)] : []))
+                HStack(spacing: 0) {
+                    Text("Liste").fontWeight(.semibold)
+                    Text(" · " + angaben).foregroundStyle(.secondary)
+                }
             }
             ScrollViewReader { proxy in
                 let hoehe = min(maxH, max(ListenAnsicht.zeilenHoehe, CGFloat(eintraege.count) * ListenAnsicht.zeilenHoehe))
@@ -801,8 +817,7 @@ struct ListenAnsicht: View {
                     if modus == .status, let id = id { withAnimation { proxy.scrollTo(id, anchor: .center) } }
                 }
             }
-            .background(RoundedRectangle(cornerRadius: 10).fill(Color(nsColor: .controlBackgroundColor)))
-            .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Color.secondary.opacity(0.2)))
+            .umrandeterKasten()
             if modus == .auswahl {
                 Text("Reihenfolge durch Ziehen ändern · weitere Filme oder Ordner einfach aufs Fenster ziehen")
                     .font(.caption).foregroundStyle(.secondary)
@@ -992,7 +1007,7 @@ struct FertigKarte: View {
         }
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .topLeading)
-        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.secondary.opacity(0.08)))
+        .grauerKasten()
     }
 }
 

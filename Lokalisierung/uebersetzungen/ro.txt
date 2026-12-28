@@ -175,7 +175,6 @@
 205	niciunul
 206	codare %@
 208	stânga %lld px
-209	Este necesar macOS 26 sau ulterior – filtrul de zgomot Apple există doar de la macOS 26.
 210	posibil: %lld din %lld (HDR10 fără Dolby Vision)
 211	în pauză după acest film
 212	lângă sursă

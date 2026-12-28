@@ -47,18 +47,13 @@ enum Installation {
             zeile(String(localized: "Homebrew ist installiert."))
             try? FileManager.default.removeItem(at: pkg)
         }
-        let dir = (brew! as NSString).deletingLastPathComponent
-        if !Werkzeuge.suchpfad.contains(dir) { Werkzeuge.suchpfad.insert(dir, at: 0) }
-        let fehlt = Array(Set(pruefeWerkzeuge().filter { !$0.vorhanden }.map { $0.formel })).sorted()
+        Werkzeuge.suchpfadErgaenzen(brew!)
+        let fehlt = fehlendeFormeln()
         if fehlt.isEmpty { try await startPruefen(abbruch, nil); return }
         zeile(String(localized: "Installiere per Homebrew: \(fehlt.joined(separator: ", ")) …"))
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: brew!); p.arguments = ["install"] + fehlt
-        var env = ProcessInfo.processInfo.environment
-        env["PATH"] = Werkzeuge.suchpfad.joined(separator: ":"); env["HOMEBREW_NO_ENV_HINTS"] = "1"
-        p.environment = env
+        let p = try brewInstall(brew!, fehlt)
         let rohr = Pipe()
-        p.standardOutput = rohr; p.standardError = rohr; p.standardInput = FileHandle.nullDevice
+        p.standardOutput = rohr; p.standardError = rohr
         let puffer = Puffer()
         // bis zum Ende des Datenstroms lesen, damit die letzten Zeilen (der Grund eines Fehlers) nicht verloren gehen
         let gelesen = DispatchGroup()

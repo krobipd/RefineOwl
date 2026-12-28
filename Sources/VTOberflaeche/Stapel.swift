@@ -70,7 +70,7 @@ extension AppModell {
         zustand = .kodiere
         wachPruefen()
         // Takt auch, solange ein Menue oder ein Oeffnen-Fenster offen ist (Standard-Modus aller Fenster, bis 1.3.2 nur default)
-        let t = Timer(timeInterval: 1, repeats: true) { _ in Task { @MainActor [weak self] in self?.tick() } }
+        let t = Timer(timeInterval: 1, repeats: true) { [weak self] _ in Task { @MainActor in self?.tick() } }
         RunLoop.main.add(t, forMode: .common)
         uhr = t
         if AppModell.istApp { Mitteilungen.anmelden() }
@@ -126,9 +126,6 @@ extension AppModell {
         nurDiese = Set(ids)
         laufBeginnen()
     }
-
-    /// Einzelfilm-Name aus 1.0 (Knopf "Kodieren")
-    public func kodieren() { alleStarten() }
 
     /// "Nach diesem Film anhalten": laufendes Kodieren und Abschluesse werden fertig, nichts Neues beginnt
     public func anhalten() { if stapel == .laeuft { stapel = .haeltAn; planeWeiter() } }
@@ -194,11 +191,16 @@ extension AppModell {
         pruefeZiele(); speichern()
     }
 
+    /// Zwischendateien eines Films loeschen (ohne Zwischenstand: der Ordner seines Kodierers, falls er schon angelegt war)
+    func zwischendateienLoeschen(_ e: Eintrag, _ w: Arbeit? = nil) {
+        if let k = e.kodierer { if let w = w ?? e.arbeit { k.aufraeumen(w) } else { try? FileManager.default.removeItem(atPath: k.tmpPfad) } }
+        e.arbeit = nil
+    }
+
     /// Zwischenstand eines Eintrags verwerfen, Eintrag wartet wieder (Analyse bleibt)
     func zuruecksetzen(_ e: Eintrag) {
-        if let k = e.kodierer, let w = e.arbeit { k.aufraeumen(w) }
-        else if let k = e.kodierer { try? FileManager.default.removeItem(atPath: k.tmpPfad) }
-        e.arbeit = nil; e.kodierer = nil; e.verwerfen = false
+        zwischendateienLoeschen(e)
+        e.kodierer = nil; e.verwerfen = false
         e.lauf = Laufstatus()
         e.stand = e.analyse?.plan != nil ? .bereit : .analyse
     }
@@ -233,12 +235,11 @@ extension AppModell {
         switch e.stand {
         case .einlesen:
             let belegt = e.kodierer.map { Platz.belegt($0.tmpPfad) } ?? 0
-            return max(0, Int64(Double(e.quellBytes) * 1.02) - belegt)
+            return max(0, Platz.zumEinlesen(e.quellBytes) - belegt)
         case .kodieren:
             guard let w = e.arbeit else { return kodatSchaetzung(e) }
             let jetztKodat = w.kodatBytes, ton = w.tonBytes
-            let anteil = e.lauf.gesamt > 0 ? Double(e.lauf.bilder) / Double(e.lauf.gesamt) : 0
-            let prognose = anteil >= 0.03 ? Int64(Double(jetztKodat) / anteil) : max(jetztKodat, kodatSchaetzung(e))
+            let prognose = e.lauf.kodierAnteilTraegt ? Int64(Double(jetztKodat) / e.lauf.kodierAnteil) : max(jetztKodat, kodatSchaetzung(e))
             // bis Ende Teil 2: Kodat waechst; Teil 3 braucht danach Kodat + Ton zusaetzlich, video.mov ist dann weg
             return max(0, prognose - jetztKodat) + max(0, prognose + ton - e.videoBytes)
         case .kodiert:
@@ -254,7 +255,7 @@ extension AppModell {
 
     func vorbehalt(ohne x: Eintrag? = nil) -> Int64 { liste.filter { $0.id != x?.id }.reduce(0) { $0 + rest($1) } }
 
-    func platzFuerEinlesen(_ e: Eintrag) -> Bool { frei - vorbehalt() - Platz.reserve >= Int64(Double(e.quellBytes) * 1.02) }
+    func platzFuerEinlesen(_ e: Eintrag) -> Bool { frei - vorbehalt() - Platz.reserve >= Platz.zumEinlesen(e.quellBytes) }
 
     func platzFuerAbschluss(_ e: Eintrag) -> Bool {
         guard let w = e.arbeit else { return false }
@@ -281,8 +282,7 @@ extension AppModell {
         }
         if let pe = liste.first(where: { $0.stand.istProblem && $0.arbeit != nil }), var p = pe.stand.problem {
             pe.kodierer?.protokoll.log("Zwischenstand verworfen (\(grund)) - Fortsetzen ist nicht mehr moeglich")
-            if let k = pe.kodierer, let w = pe.arbeit { k.aufraeumen(w) }
-            pe.arbeit = nil
+            zwischendateienLoeschen(pe)
             p.fortsetzbar = false
             p.erhalten = String(localized: "Nichts mehr – der Zwischenstand wurde gelöscht, weil ein anderer Film den Platz brauchte.")
             p.tun = String(localized: "Von vorn beginnen.")
@@ -304,8 +304,7 @@ extension AppModell {
         // Platzwaechter (alle 5 s): wird es eng, das verzichtbare Vorab-Eingelesene opfern
         if frei < Platz.reserve / 2 && (hw != nil || liste.contains { $0.stand == .abschluss }) { vorabVerwerfen(grund: "wenig Platz") }
         // Testschalter VT_TEST_VERWERFEN=1: einmal verwerfen, sobald der laufende Film zur Haelfte kodiert ist
-        if Testschalter.wert("VERWERFEN") == "1" && !testVerworfen, let h = hw, h.lauf.gesamt > 0,
-           Double(h.lauf.bilder) / Double(h.lauf.gesamt) > 0.5, vorabVerwerfen(grund: "Test") { testVerworfen = true }
+        if Testschalter.wert("VERWERFEN") == "1" && !testVerworfen, let h = hw, h.lauf.kodierAnteil > 0.5, vorabVerwerfen(grund: "Test") { testVerworfen = true }
 
         // 1) Hardware-Strang: naechster vorbereiteter Film
         if hw == nil && laufend, let e = liste.first(where: { $0.stand == .vorbereitet }), !(messungKommt(e) && analyseLaeuft != nil) {
@@ -331,7 +330,7 @@ extension AppModell {
                 if platzFuerAbschluss(e) { starteAbschluss(e) }
                 else if vorabVerwerfen(grund: "Platz für den Abschluss von \(e.name)"), platzFuerAbschluss(e) { starteAbschluss(e) }
             } else if laufend, !vorbereitetDa, let e = naechster, let h = hwJetzt,
-                      h.lauf.gesamt > 0, Double(h.lauf.bilder) / Double(h.lauf.gesamt) >= 0.03, platzFuerEinlesen(e) {
+                      h.lauf.kodierAnteilTraegt, platzFuerEinlesen(e) {
                 starteEinlesen(e)                                    // vorab, waehrend die Hardware kodiert
             }
         }
@@ -351,7 +350,7 @@ extension AppModell {
         if laufend, !liste.contains(where: { $0.stand == .vorbereitet }),
            let e = liste.first(where: { $0.stand == .bereit && teilnehmend($0) && zielFrisch($0) && $0.zielHinweis == nil && !gesperrt($0) }) {
             if vorabVerwerfen(grund: "Platz für \(e.name)") { planeWeiter(); return }
-            let braucht = Int64(Double(e.quellBytes) * 1.02) + Platz.reserve
+            let braucht = Platz.zumEinlesen(e.quellBytes) + Platz.reserve
             e.stand = .problem(Problem(art: .platzMac, schritt: .einlesen, titel: PlatzText.titel,
                                        warum: String(localized: "Zu wenig Platz: \(groesseText(frei)) frei, gebraucht etwa \(groesseText(braucht)) (Film + \(groesseText(Platz.reserve)) Reserve)"),
                                        erhalten: String(localized: "Noch nichts – Fortsetzen liest den Film neu ein."),
@@ -446,7 +445,7 @@ extension AppModell {
             let pfad = "\(logDir)/\(stamp)-\(name).log"
             e.protokollPfad = pfad
             let prot = Protokoll(pfad: pfad)
-            prot.aufEreignis = { ev in Task { @MainActor [weak self, weak e] in if let e = e { self?.ereignis(e, ev) } } }
+            prot.aufEreignis = { [weak self, weak e] ev in Task { @MainActor in if let e = e { self?.ereignis(e, ev) } } }   // weak aussen, siehe analyseWeiter
             e.kodierer = Kodierer(quelle: analyse.quelle, optionen: analyse.optionen, protokoll: prot, vtenc: vtenc, version: AppModell.fassung, stamp: stamp)
             e.lauf = neuerLauf(e, f, p)
             zeitenAktualisieren()   // Restzeit gleich aus der Erfahrung, nicht erst im naechsten Takt
@@ -541,20 +540,21 @@ extension AppModell {
         Task { @MainActor [weak self] in
             do {
                 let erg = try await imEigenenFaden { let r = try ab.fuer { try k.abschliessen(w) }; k.aufraeumen(w); return r }
-                e.ergebnisZiel = URL(fileURLWithPath: erg.ziel, isDirectory: false); e.ergebnisBytes = erg.bytes; e.ergebnisSekunden = erg.sekunden
                 e.arbeit = nil
-                if let s = e.lauf.schritt, let t = e.lauf.schrittStart[s] { e.lauf.schrittDauer[s] = Date().timeIntervalSince(t) }
-                e.lauf.fertig = true
-                e.stand = .fertig
+                e.fertigMelden(erg)
                 self?.erfahrungMerken(e, teil: 3)
-                self?.quelleWegraeumen(e)
-                self?.speichern()
-                if self?.stapelAbbruch == true { self?.pruefeAbbruchFertig(); return }
-                self?.planeWeiter()
+                self?.nachFertig(e)
             } catch {
                 self?.teilFehler(e, error, teil: 3)
             }
         }
+    }
+
+    /// Film liegt am Ziel: Quelle wegraeumen (falls gewuenscht), Liste sichern, weiter im Durchgang
+    func nachFertig(_ e: Eintrag) {
+        quelleWegraeumen(e)
+        speichern()
+        if stapelAbbruch { pruefeAbbruchFertig() } else { planeWeiter() }
     }
 
     /// Fehler eines Teils: trifft nur diesen Eintrag. Abbrechen/Verwerfen -> wartet wieder. Sonst Problem mit Meldung und
@@ -590,14 +590,12 @@ extension AppModell {
         if let w = w { sekunden = Date().timeIntervalSince(w.start) - w.wartezeit }
         if let l = w?.lokal {
             erhalten = .fertigeDatei(l)                       // fertige, gepruefte Datei liegt im Ordner "nicht verschoben"
-            if let k = e.kodierer, let w = w { k.aufraeumen(w) }
-            e.arbeit = nil
+            zwischendateienLoeschen(e, w)
         } else if let w = w, !w.aufgeraeumt, w.eingelesen, wiederholbar.contains(f.art) {
             e.arbeit = w
             erhalten = w.kodiert ? .kodiert : .eingelesen
         } else {
-            if let k = e.kodierer { if let w = w { k.aufraeumen(w) } else { try? FileManager.default.removeItem(atPath: k.tmpPfad) } }
-            e.arbeit = nil
+            zwischendateienLoeschen(e, w)
             if teil == 1 && wiederholbar.contains(f.art) { erhalten = .einlesenWiederholbar }
         }
         let quelleSeite = f.schritt == .einlesen || f.schritt == .analyse
@@ -611,7 +609,7 @@ extension AppModell {
             // Quelle weg: andere Filme dieses Speichers nicht mehr einlesen, bis man fortsetzt (die uebrigen laufen weiter)
             if quelleSeite, let sp = sp { gesperrteSpeicher[sp.kennung] = sp }
         }
-        if let s = e.lauf.schritt, let t = e.lauf.schrittStart[s], e.lauf.schrittDauer[s] == nil { e.lauf.schrittDauer[s] = Date().timeIntervalSince(t) }
+        if let s = e.lauf.schritt, e.lauf.schrittDauer[s] == nil { e.lauf.schrittStoppen() }
         e.lauf.pauseSeit = Date(); e.lauf.wartetAufTeil = false
         e.stand = .problem(p)
         // ohne das Laufwerk scheitern auch alle weiteren Filme: anhalten statt einen nach dem anderen zum Problem machen
@@ -626,7 +624,7 @@ extension AppModell {
     /// naechsten Schritt - bis 1.2.1 zaehlte so die ganze Wartezeit mit, z. B. "sichern" 1:11 h statt 71 s) und die Wartezeit
     /// bis zum naechsten Teil beginnen
     func teilEnde(_ e: Eintrag) {
-        if let s = e.lauf.schritt, let t = e.lauf.schrittStart[s] { e.lauf.schrittDauer[s] = Date().timeIntervalSince(t) }
+        e.lauf.schrittStoppen()
         e.lauf.pauseSeit = Date(); e.lauf.wartetAufTeil = true
     }
 
@@ -640,11 +638,10 @@ extension AppModell {
 
     func neuerLauf(_ e: Eintrag, _ f: Fakten, _ p: Plan) -> Laufstatus {
         var l = Laufstatus()
-        l.schaetzFps = messFps[f.klasse] ?? (f.klasse == .hd ? 130 : p.staerke == 0 ? 60 : 40)   // 4K nur kodieren: M4 ~64
+        l.schaetzFps = messFps[f.klasse] ?? AppModell.ersatzFps(f.klasse, filter: p.staerke > 0)
         let gemerkt = Tempospeicher.geltend()
         l.schritte = schrittListe(f, p, speicher: e.quelleSpeicher, tempoMessen: gemerkt == nil && p.staerke > 0)
-        // Messung: 8 Laeufe (1-4 Abschnitte, zwei Durchgaenge) ueber bis 20 s Film + Anlauf je Lauf
-        l.tempoSekunden = gemerkt == nil && p.staerke > 0 ? 8 * min(20, f.dauer * 0.6) * (Bruch.wert(f.fps) ?? 24) / l.schaetzFps + 16 : 0
+        l.tempoSekunden = gemerkt == nil && p.staerke > 0 ? AppModell.messSekunden(f, l.schaetzFps) : 0
         l.abschnitte = gemerkt?.abschnitte ?? 0
         l.staerkeText = p.staerke == 0 ? String(localized: "aus") : punktZeile([stufeName(e.stufe), komma(p.staerke)])
         l.bildText = bildmass(p.zielW, p.zielH)
@@ -658,9 +655,7 @@ extension AppModell {
         switch ev {
         case .schritt(let n):
             // Dauer des vorigen Schritts nur setzen, wenn sie nicht schon am Teilende gestoppt wurde (Wartezeit zaehlt nicht)
-            if let alt = e.lauf.schritt, alt != n, let s = e.lauf.schrittStart[alt], e.lauf.schrittDauer[alt] == nil {
-                e.lauf.schrittDauer[alt] = Date().timeIntervalSince(s)
-            }
+            if let alt = e.lauf.schritt, alt != n, e.lauf.schrittDauer[alt] == nil { e.lauf.schrittStoppen() }
             e.lauf.schritt = n; e.lauf.schrittAnteil = 0; e.lauf.schrittStart[n] = Date(); e.lauf.schrittDauer[n] = nil
         case .fortschritt(let n, let a): if n == e.lauf.schritt { e.lauf.schrittAnteil = a }
         case .kodieren(let b, let g, let fps): e.lauf.bilder = b; e.lauf.gesamt = g; e.lauf.fps = fps
@@ -681,13 +676,16 @@ extension AppModell {
 
     var erfahrung: Erfahrung { Erfahrungsspeicher.lesen() }
     func speicherSchluessel(_ sp: Speicher?) -> String { sp?.kennung ?? "?" }
-    func ersatzFps(_ e: Eintrag) -> Double { e.klasse == .hd ? 130 : e.staerke == 0 ? 60 : 40 }
+    /// Bilder/s ohne Erfahrung auf diesem Mac (4K nur kodieren: M4 ~64)
+    static func ersatzFps(_ k: Klasse, filter: Bool) -> Double { k == .hd ? 130 : filter ? 40 : 60 }
+    /// Dauer der einmaligen Tempo-Messung: 8 Laeufe (1-4 Abschnitte, zwei Durchgaenge) ueber bis 20 s Film + Anlauf je Lauf
+    static func messSekunden(_ f: Fakten, _ fps: Double) -> Double { 8 * Tempospeicher.messFenster(f.dauer) * (Bruch.wert(f.fps) ?? 24) / fps + 16 }
 
     /// erwartetes Tempo eines Films (Bilder/s) aus der Erfahrung dieses Macs
     func erwarteteFps(_ e: Eintrag) -> Double {
         let px = Double(e.zielGroesse.0 * e.zielGroesse.1)
         if px > 0, let mpx = erfahrung.durchsatz[Erfahrung.durchsatzSchluessel(klasse: e.klasse, filter: e.staerke > 0)], mpx > 0 { return mpx * 1e6 / px }
-        return messFps[e.klasse] ?? ersatzFps(e)
+        return messFps[e.klasse] ?? AppModell.ersatzFps(e.klasse, filter: e.staerke > 0)
     }
 
     /// Tempo fuer die Restzeit: der gemessene Schnitt, am Anfang mit der Erwartung gemischt (sie zaehlt wie eine Minute Kodieren).
@@ -746,10 +744,7 @@ extension AppModell {
         if e.ergebnisBytes > 0 { return Double(e.ergebnisBytes) }
         let ton = Double(e.arbeit?.tonBytes ?? 0)
         if e.kodatEnde > 0 { return Double(e.kodatEnde) + ton }
-        if e.stand == .kodieren, let w = e.arbeit, e.lauf.gesamt > 0, e.lauf.bilder > 0 {
-            let anteil = Double(e.lauf.bilder) / Double(e.lauf.gesamt)
-            if anteil >= 0.03 { return Double(w.kodatBytes) / anteil + ton }
-        }
+        if e.stand == .kodieren, let w = e.arbeit, e.lauf.kodierAnteilTraegt { return Double(w.kodatBytes) / e.lauf.kodierAnteil + ton }
         return Double(e.quellBytes) * (kodatVerhaeltnis ?? 0.5)
     }
 
@@ -818,7 +813,7 @@ extension AppModell {
         }
         if Tempospeicher.geltend() == nil, !offen.contains(where: { $0.lauf.tempoSekunden > 0 }),
            let e = offen.first(where: { $0.stand == .bereit && $0.staerke > 0 }), let f = e.analyse?.fakten {
-            r += 8 * min(20, f.dauer * 0.6) * (Bruch.wert(f.fps) ?? 24) / (f.klasse == .hd ? 130 : 40) + 16
+            r += AppModell.messSekunden(f, messFps[f.klasse] ?? AppModell.ersatzFps(f.klasse, filter: true))
         }
         return r
     }

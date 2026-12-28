@@ -229,6 +229,12 @@ public enum Werkzeuge {
         return ["/opt/homebrew/bin", NSHomeDirectory() + "/.local/bin"] + alt
     }()
 
+    /// Ordner von Homebrew in den Suchpfad aufnehmen (brew kann woanders liegen)
+    public static func suchpfadErgaenzen(_ brew: String) {
+        let dir = (brew as NSString).deletingLastPathComponent
+        if !suchpfad.contains(dir) { suchpfad.insert(dir, at: 0) }
+    }
+
     public static func finde(_ name: String) -> String? {
         if name.hasPrefix("/") { return FileManager.default.isExecutableFile(atPath: name) ? name : nil }
         for d in suchpfad {
@@ -247,6 +253,16 @@ public enum Werkzeuge {
         var e = ProcessInfo.processInfo.environment
         e["PATH"] = suchpfad.joined(separator: ":")
         return e
+    }
+}
+
+extension Process {
+    /// Programm mit Argumenten, Suchpfad der App und ohne Eingabe - noch nicht gestartet. Ohne "/" im Namen aus dem Suchpfad.
+    static func programm(_ args: [String]) throws -> Process {
+        let p = Process()
+        p.executableURL = try Werkzeuge.url(args[0]); p.arguments = Array(args.dropFirst())
+        p.environment = Werkzeuge.umgebung; p.standardInput = FileHandle.nullDevice
+        return p
     }
 }
 
@@ -269,12 +285,9 @@ func ende(_ s: String, _ n: Int) -> String { s.count > n ? String(s.suffix(n)) :
 public func lauf(_ args: [String], pruefen: Bool = true, speicher: Bool = false) throws -> Lauf {
     let abbruch = Abbruch.aktuell
     try abbruch.pruefe()
-    let p = Process()
-    p.executableURL = try Werkzeuge.url(args[0])
-    p.arguments = Array(args.dropFirst())
-    p.environment = Werkzeuge.umgebung
+    let p = try Process.programm(args)
     let o = Pipe(), e = Pipe()
-    p.standardOutput = o; p.standardError = e; p.standardInput = FileHandle.nullDevice
+    p.standardOutput = o; p.standardError = e
     try p.run()
     abbruch.an(p)   // "Abbrechen" beendet jedes laufende Programm, nicht nur vtenc
     defer { abbruch.ab(p) }
@@ -312,12 +325,9 @@ public func rohr(_ a: [String], _ b: [String], _ logname: String) throws -> (Int
         throw VTFehler("Protokolldatei \(logname) nicht anlegbar", art: .intern)
     }
     defer { try? ea.close(); try? eb.close() }
-    let pa = Process(), pb = Process()
-    pa.executableURL = try Werkzeuge.url(a[0]); pa.arguments = Array(a.dropFirst())
-    pb.executableURL = try Werkzeuge.url(b[0]); pb.arguments = Array(b.dropFirst())
-    pa.environment = Werkzeuge.umgebung; pb.environment = Werkzeuge.umgebung
+    let pa = try Process.programm(a), pb = try Process.programm(b)
     let r = Pipe()
-    pa.standardInput = FileHandle.nullDevice; pa.standardOutput = r; pa.standardError = ea
+    pa.standardOutput = r; pa.standardError = ea
     pb.standardInput = r; pb.standardOutput = eb; pb.standardError = eb
     try pa.run(); try pb.run()
     Abbruch.aktuell.an(pa); Abbruch.aktuell.an(pb)

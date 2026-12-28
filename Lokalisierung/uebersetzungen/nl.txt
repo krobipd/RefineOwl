@@ -175,7 +175,6 @@
 205	geen
 206	coderen %@
 208	links %lld px
-209	macOS 26 of nieuwer vereist – het ruisfilter van Apple bestaat pas vanaf macOS 26.
 210	mogelijk: %lld van %lld (HDR10 zonder Dolby Vision)
 211	gepauzeerd na deze film
 212	naast de bron

@@ -26,6 +26,8 @@ public struct TempoWert: Equatable, Sendable {
 }
 
 public enum Tempospeicher {
+    /// Laenge des Stuecks aus der Filmmitte, an dem gemessen wird (s)
+    public static func messFenster(_ dauer: Double) -> Double { min(20, dauer * 0.6) }
     static let werte = MacWerte<TempoMessung>("abschnitte.json")
     /// "Neu messen" gewuenscht: bis zur naechsten eigenen Messung gilt auch die Tempo-Liste nicht
     static let selbst = MacWerte<Bool>("selbst-messen.json")
@@ -63,7 +65,7 @@ extension Kodierer {
     func messeTempo(_ f: Fakten, _ p: Plan, _ T: (String) -> String) throws -> Int {
         log("Tempo dieses Macs messen (einmalig) ...")
         try schritt(.tempo)
-        let fenster = min(20, f.dauer * 0.6), start = max(0, f.dauer / 2 - fenster / 2)
+        let fenster = Tempospeicher.messFenster(f.dauer), start = max(0, f.dauer / 2 - fenster / 2)
         var fps: [Int: Double] = [:]
         func probe(_ n: Int) throws -> Double {
             let cmd = vtencBasis(f, p, T, aus: T("tempo.mov"), segmente: n) + ["--bereich", String(format: "%.2f:%.2f", start, fenster)]

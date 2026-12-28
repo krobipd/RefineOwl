@@ -175,7 +175,6 @@
 205	inget
 206	kodar %@
 208	vänster %lld px
-209	macOS 26 eller senare krävs – Apples brusfilter finns först från macOS 26.
 210	möjligt: %lld av %lld (HDR10 utan Dolby Vision)
 211	pausad efter den här filmen
 212	bredvid källan

@@ -40,4 +40,5 @@ wahl "Sprache fehlt: Standard-Tonspur" "a:fre2" --sprachen es --sonst-standard
 $F -f lavfi -i testsrc2=s=1280x720:r=24:d=14,noise=alls=20:allf=t $A $X $O q/rausch.mkv
 for qu in 30 60 90; do lauf $D/q/rausch.mkv $D/z/q$qu.mkv "--kein-entrauschen --qualitaet $qu" >/dev/null; done; g(){ stat -f %z z/q$1.mkv; }; pruef "Qualitaet 30 < 60 < 90 (Groesse)" "$([ $(g 30) -lt $(g 60) ] && [ $(g 60) -lt $(g 90) ] && echo ja)" ja
 r=$(VT_TEST_DATEN=$D/daten $K $D/roh/n.mkv --staerke 0,35 --ziel $D/z/st.mkv 2>&1 </dev/null | grep -oE 'Apple-Filter [0-9.]+|FERTIG' | tr '\n' ' '); pruef "eigene Staerke" "$r" "Apple-Filter 0.35 FERTIG "
+r=$(nice -n 10 $R/vtvorschau --lecktest $D/roh/n.mkv $D/z 2>&1 </dev/null | grep -c "noch im Speicher\|nein"); pruef "fertige und entfernte Filme verlassen den Speicher" "$r" 0
 echo "== $ok ok, $schlecht fehlen"; cd /; chmod -R u+rw $D; rm -rf $D

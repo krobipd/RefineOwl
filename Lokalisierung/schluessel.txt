@@ -176,7 +176,6 @@
 205	keins
 206	kodiert %@
 208	links %lld px
-209	macOS 26 oder neuer nötig – Apples Rauschfilter gibt es erst ab macOS 26.
 210	möglich: %lld von %lld (HDR10 ohne Dolby Vision)
 211	nach diesem Film angehalten
 212	neben der Quelle

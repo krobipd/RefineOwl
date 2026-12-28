@@ -175,7 +175,6 @@
 205	aucun
 206	encodage %@
 208	gauche %lld px
-209	macOS 26 ou ultérieur requis – le filtre anti-bruit d’Apple n’existe qu’à partir de macOS 26.
 210	possible : %lld sur %lld (HDR10 sans Dolby Vision)
 211	en pause après ce film
 212	à côté de la source

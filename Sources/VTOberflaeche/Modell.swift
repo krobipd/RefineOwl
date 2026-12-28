@@ -134,6 +134,13 @@ public struct Laufstatus {
     public var zielText = ""
     public init() {}
 
+    /// Dauer des laufenden Schritts festhalten
+    mutating func schrittStoppen() { if let s = schritt, let t = schrittStart[s] { schrittDauer[s] = Date().timeIntervalSince(t) } }
+    /// kodierter Anteil des Films
+    var kodierAnteil: Double { gesamt > 0 ? Double(bilder) / Double(gesamt) : 0 }
+    /// genug kodiert, um aus dem Kodat bisher auf die Endgroesse zu schliessen (und neben dem Kodieren schon den naechsten einzulesen)
+    var kodierAnteilTraegt: Bool { kodierAnteil >= 0.03 }
+
     /// Restzeit in Sekunden - EIN Rechenweg: AppModell.filmRest (aus der gemessenen Erfahrung), gesetzt im Takt und sofort beim
     /// Start eines Films. Bis 1.3.2 gab es hier eine zweite Rechnung, die in der ersten Sekunde jedes Films einen Ersatzwert zeigte.
     public var verbleibend: Double { restSekunden ?? 0 }
@@ -255,6 +262,13 @@ public final class Eintrag: Identifiable {
     @ObservationIgnored var partDatei: String?        // .part-Datei des laufenden/abgebrochenen Verschiebens (im Listenstand)
     public var zielFrageAus = false                   // Frage "Zieldatei gibt es schon" mit Abbrechen geschlossen (kommt beim Start wieder)
     public init(quelle: URL) { self.quelle = quelle }
+    /// Film liegt am Ziel
+    func fertigMelden(_ erg: Kodierer.Ergebnis) {
+        ergebnisZiel = URL(fileURLWithPath: erg.ziel, isDirectory: false); ergebnisBytes = erg.bytes; ergebnisSekunden = erg.sekunden
+        lauf.schrittStoppen()
+        lauf.fertig = true
+        stand = .fertig
+    }
     public var name: String { quelle.lastPathComponent }
     public var bilder: Int { lauf.gesamt > 0 ? lauf.gesamt : schaetzBilder }
 }
@@ -388,7 +402,6 @@ public final class AppModell {
     public func pruefen() {
         werkzeuge = pruefeWerkzeuge()
         brewFehlt = findeBrew() == nil
-        if macOSHauptversion() < 26 { fehler(String(localized: "macOS 26 oder neuer nötig – Apples Rauschfilter gibt es erst ab macOS 26.")); return }
         if werkzeuge.allSatisfy({ $0.vorhanden }) {
             zustand = .bereit
             ladeListe()
@@ -455,9 +468,6 @@ public final class AppModell {
         if p.runModal() == .OK { hinzufuegen(p.urls) }
     }
 
-    /// Einzelne Quelle (vtvorschau --lauf, alter Weg)
-    public func laden(_ url: URL) { hinzufuegen([url]) }
-
     public var kannHinzufuegen: Bool { [.bereit, .auswahl, .fertig, .fehler, .kodiere].contains(zustand) }
 
     /// Dateien und Ordner aufnehmen. Ordner: alle MKV, MP4 und M4V darin (auch Unterordner) ohne Samples und ohne eigene Ergebnisse.
@@ -516,8 +526,7 @@ public final class AppModell {
         // laeuft seine Analyse: abbrechen und sofort freigeben - ein spaetes Ergebnis wird verworfen (bis 1.3.0 hielt eine
         // festhaengende Analyse die Analysen aller anderen Filme auf)
         if analyseLaeuft == e.id { analyseAbbruch?.abbrechen(); analyseLaeuft = nil }
-        if let k = e.kodierer { if let w = e.arbeit { k.aufraeumen(w) } else if e.stand.istProblem { try? FileManager.default.removeItem(atPath: k.tmpPfad) } }
-        e.arbeit = nil
+        zwischendateienLoeschen(e)
         liste.removeAll { $0.id == e.id }
         if auswahlID == e.id { auswahlID = liste.first?.id }
         if liste.isEmpty && zustand != .kodiere { zustand = .bereit }
@@ -545,9 +554,10 @@ public final class AppModell {
         o.tempBasis = AppModell.tempBasis
         let prot = Protokoll(pfad: nil)
         // Fortschritt ueber den Meldeweg des Ablaufs (bis 1.3.0 las die App dafuer deutsche Protokollzeilen aus)
-        prot.aufEreignis = { ev in
+        // weak schon hier: erst im Task hielte Eintrag -> Kodierer -> Protokoll -> Eintrag den Film bis zum Beenden im Speicher
+        prot.aufEreignis = { [weak e] ev in
             guard case .analyse(let teil, let stelle, let von, let erledigt, let gesamt) = ev else { return }
-            Task { @MainActor [weak e] in
+            Task { @MainActor in
                 e?.analyseText = AppModell.analyseText(teil, stelle, von)
                 e?.analyseAnteil = gesamt > 0 ? min(1, Double(erledigt) / Double(gesamt)) : 0
             }
@@ -569,25 +579,21 @@ public final class AppModell {
                     }
                     return (f, bild, sp, zs)
                 }
-                do {
-                    guard let self = self, self.analyseLaeuft == id else { return }   // entfernt: spaetes Ergebnis verwerfen
-                    e.analyse = k; e.vorschau = bild; e.quellBytes = f.bytes   // Groesse aus der Analyse (keine eigene Abfrage)
-                    e.quelleSpeicher = sp; e.zielSpeicher = zs ?? e.zielSpeicher
-                    e.stand = .bereit
-                    self.planen(e)
-                    self.analyseFertig(e)
-                }
+                guard let self = self, self.analyseLaeuft == id else { return }   // entfernt: spaetes Ergebnis verwerfen
+                e.analyse = k; e.vorschau = bild; e.quellBytes = f.bytes   // Groesse aus der Analyse (keine eigene Abfrage)
+                e.quelleSpeicher = sp; e.zielSpeicher = zs ?? e.zielSpeicher
+                e.stand = .bereit
+                self.planen(e)
+                self.analyseFertig(e)
             } catch {
-                do {
-                    guard let self = self, self.analyseLaeuft == id else { return }   // entfernt: spaetes Ergebnis verwerfen
-                    // beim Beenden abgebrochen: beim naechsten Start neu analysieren, kein Problem-Eintrag
-                    if ab.abgebrochen { e.stand = .analyse; self.analyseLaeuft = nil; self.speichern(); return }
-                    // Speicherfehler oder Programmfehler steht schon im Fehler (Fehlermeldung von macOS, Tabelle Speicherfehler)
-                    var f = VTFehler.aus(error); f.schritt = .analyse
-                    let name = e.quelleSpeicher?.name ?? e.quelle.deletingLastPathComponent().lastPathComponent
-                    e.stand = .problem(Problem.aus(f, erhalten: .nichts, speicher: name))
-                    self.analyseFertig(e)
-                }
+                guard let self = self, self.analyseLaeuft == id else { return }   // entfernt: spaetes Ergebnis verwerfen
+                // beim Beenden abgebrochen: beim naechsten Start neu analysieren, kein Problem-Eintrag
+                if ab.abgebrochen { e.stand = .analyse; self.analyseLaeuft = nil; self.speichern(); return }
+                // Speicherfehler oder Programmfehler steht schon im Fehler (Fehlermeldung von macOS, Tabelle Speicherfehler)
+                var f = VTFehler.aus(error); f.schritt = .analyse
+                let name = e.quelleSpeicher?.name ?? e.quelle.deletingLastPathComponent().lastPathComponent
+                e.stand = .problem(Problem.aus(f, erhalten: .nichts, speicher: name))
+                self.analyseFertig(e)
             }
         }
     }
@@ -703,16 +709,14 @@ public final class AppModell {
                     if problem != .nichtErreichbar { for d in dateien where Erreichbarkeit.pruefe(d, abbruch: Abbruch()) == .ja { da.insert(d) } }
                     return (problem, sp, da)
                 }) ?? (nil, nil, [])
-                do {
-                    guard let self = self else { return }
-                    self.zielOrdnerProblem[o] = problem; self.zielOrdnerSpeicher[o] = sp
-                    self.zielDateiDa.subtract(dateien); self.zielDateiDa.formUnion(da)
-                    self.zielPruefungLaeuft.remove(o)
-                    self.frischGeprueft.insert(o)
-                    self.pruefeZiele(neuPruefen: false)
-                    self.planeWeiter()
-                    if self.zielPruefungNochmal.remove(o) != nil { self.zieleImHintergrundPruefen() }
-                }
+                guard let self = self else { return }
+                self.zielOrdnerProblem[o] = problem; self.zielOrdnerSpeicher[o] = sp
+                self.zielDateiDa.subtract(dateien); self.zielDateiDa.formUnion(da)
+                self.zielPruefungLaeuft.remove(o)
+                self.frischGeprueft.insert(o)
+                self.pruefeZiele(neuPruefen: false)
+                self.planeWeiter()
+                if self.zielPruefungNochmal.remove(o) != nil { self.zieleImHintergrundPruefen() }
             }
         }
     }

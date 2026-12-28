@@ -175,7 +175,6 @@
 205	brak
 206	kodowanie %@
 208	z lewej %lld px
-209	Wymagany macOS 26 lub nowszy – filtr szumów Apple jest dostępny dopiero od macOS 26.
 210	możliwe: %lld z %lld (HDR10 bez Dolby Vision)
 211	wstrzymano po tym filmie
 212	obok źródła

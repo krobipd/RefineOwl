@@ -175,7 +175,6 @@
 205	ei mitään
 206	koodataan %@
 208	vasemmalla %lld px
-209	Vaatii macOS 26:n tai uudemman – Applen kohinasuodin on saatavilla vasta macOS 26:sta alkaen.
 210	mahdollinen: %lld / %lld (HDR10 ilman Dolby Visionia)
 211	tauolla tämän elokuvan jälkeen
 212	lähteen vieressä

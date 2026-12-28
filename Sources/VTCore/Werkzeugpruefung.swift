@@ -29,6 +29,17 @@ public func pruefeWerkzeuge() -> [WerkzeugStatus] {
     return FORMELN.map { WerkzeugStatus(name: $0.0, formel: $0.1, vorhanden: !test.contains($0.0) && Werkzeuge.finde($0.0) != nil) }
 }
 
+/// Homebrew-Formeln der fehlenden Werkzeuge
+public func fehlendeFormeln() -> [String] { Set(pruefeWerkzeuge().filter { !$0.vorhanden }.map { $0.formel }).sorted() }
+
+/// "brew install <formeln>", noch nicht gestartet; der Ordner von brew kommt in den Suchpfad (dort liegen danach die Werkzeuge)
+public func brewInstall(_ brew: String, _ formeln: [String]) throws -> Process {
+    Werkzeuge.suchpfadErgaenzen(brew)
+    let p = try Process.programm([brew, "install"] + formeln)
+    p.environment?["HOMEBREW_NO_ENV_HINTS"] = "1"
+    return p
+}
+
 /// Werkzeuge, die da sind, aber nicht starten (z. B. fehlende Bibliothek nach einer halben Installation)
 public func werkzeugeOhneStart() throws -> [String] {
     try FORMELN.map { $0.0 }.filter { n in
@@ -37,21 +48,16 @@ public func werkzeugeOhneStart() throws -> [String] {
     }
 }
 
-/// Kommandozeile: macOS 26+, fehlende Formeln per brew install. Homebrew selbst muss da sein
+/// Kommandozeile: fehlende Formeln per brew install. Homebrew selbst muss da sein
 /// (die App bietet dafuer den offiziellen Installer an, Stufe 2).
 public func sicherstellenWerkzeuge(_ log: (String) -> Void) throws {
-    let ver = macOSHauptversion()
-    if ver < 26 { throw VTFehler("macOS \(ProcessInfo.processInfo.operatingSystemVersionString) - Apples Rauschfilter gibt es erst ab macOS 26", art: .werkzeug) }
-    let fehlt = Array(Set(pruefeWerkzeuge().filter { !$0.vorhanden }.map { $0.formel })).sorted()
+    let fehlt = fehlendeFormeln()
     if fehlt.isEmpty { return }
     guard let brew = findeBrew() else {
         throw VTFehler("Homebrew fehlt - offiziellen Installer von https://brew.sh ausfuehren oder die App benutzen", art: .werkzeug)
     }
-    let dir = (brew as NSString).deletingLastPathComponent
-    if !Werkzeuge.suchpfad.contains(dir) { Werkzeuge.suchpfad.insert(dir, at: 0) }
     log("Installiere fehlende Werkzeuge per Homebrew: \(fehlt.joined(separator: " ")) ...")
-    let p = Process()
-    p.executableURL = URL(fileURLWithPath: brew); p.arguments = ["install"] + fehlt; p.environment = Werkzeuge.umgebung
+    let p = try brewInstall(brew, fehlt)
     try p.run(); p.waitUntilExit()
     let noch = FORMELN.map { $0.0 }.filter { Werkzeuge.finde($0) == nil }
     if p.terminationStatus != 0 || !noch.isEmpty {

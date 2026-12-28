@@ -175,7 +175,6 @@
 205	tiada
 206	mengekod %@
 208	kiri %lld px
-209	Perlu macOS 26 atau lebih baharu – penapis hingar Apple hanya tersedia sejak macOS 26.
 210	boleh ditambah: %lld daripada %lld (HDR10 tanpa Dolby Vision)
 211	dijeda selepas filem ini
 212	dalam folder sumber

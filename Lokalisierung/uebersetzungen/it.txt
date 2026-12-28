@@ -175,7 +175,6 @@
 205	nessuno
 206	codifica %@
 208	sinistra %lld px
-209	Serve macOS 26 o successivo – il filtro antirumore di Apple esiste solo da macOS 26.
 210	possibile: %lld di %lld (HDR10 senza Dolby Vision)
 211	in pausa dopo questo film
 212	accanto all’origine

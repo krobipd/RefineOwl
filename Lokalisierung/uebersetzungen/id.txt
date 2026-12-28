@@ -175,7 +175,6 @@
 205	tidak ada
 206	mengenkode %@
 208	kiri %lld px
-209	Perlu macOS 26 atau lebih baru – filter derau Apple baru tersedia sejak macOS 26.
 210	dapat ditambahkan: %lld dari %lld (HDR10 tanpa Dolby Vision)
 211	dijeda setelah film ini
 212	di folder sumber

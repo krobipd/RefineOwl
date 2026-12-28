@@ -175,7 +175,6 @@
 205	không có
 206	đang mã hóa %@
 208	trái %lld px
-209	Cần macOS 26 trở lên – bộ lọc nhiễu của Apple chỉ có từ macOS 26.
 210	có thể: %lld trên %lld (HDR10 không có Dolby Vision)
 211	đã tạm dừng sau phim này
 212	cạnh nguồn
