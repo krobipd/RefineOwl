@@ -548,8 +548,8 @@ if args.count > 1 && args[1] == "--installtest" {
 }
 
 let ordner = args.count > 1 ? args[1] : "vorschau"
-if ordner.hasPrefix("-") { print("unbekannter Schalter \(ordner)"); exit(2) }
-try? FileManager.default.createDirectory(atPath: ordner, withIntermediateDirectories: true)
+if ordner.hasPrefix("-") && ordner != "--tastentest" { print("unbekannter Schalter \(ordner)"); exit(2) }
+if ordner != "--tastentest" { try? FileManager.default.createDirectory(atPath: ordner, withIntermediateDirectories: true) }
 
 @MainActor func speichernIn(_ name: String, _ m: AppModell) {
     let r = ImageRenderer(content: Hauptinhalt(modell: m).background(Color(nsColor: .windowBackgroundColor)).environment(\.colorScheme, .light))
@@ -636,6 +636,74 @@ func beispielInfo(_ name: String, _ res: String, _ fmt: [(String, Bool)], _ minu
     e.stand = stand; e.info = info; e.staerke = staerke; e.schaetzBilder = 63000; e.klasse = .hd
     e.zielDatei = URL(fileURLWithPath: "/Volumes/Serien fertig/" + name.replacingOccurrences(of: ".mkv", with: "_vt.mkv"))
     return e
+}
+
+// --tastentest: Filmliste ohne Maus bedienen (Pfeiltasten, Leertaste, VoiceOver) - echte Ereignisse an ein unsichtbares Fenster
+if args.count > 1 && args[1] == "--tastentest" {
+    final class Tastenfenster: NSWindow { override var canBecomeKey: Bool { true } }
+    MainActor.assumeIsolated {
+        guard Testschalter.wert("DATEN") != nil else { print("nur mit VT_TEST_DATEN"); exit(1) }
+        _ = NSApplication.shared
+        var schlecht = 0
+        @MainActor func p(_ was: String, _ gut: Bool) { print(gut ? "ok    \(was)" : "FEHLT \(was)"); if !gut { schlecht += 1 } }
+        @MainActor func fenster(_ m: AppModell) -> NSWindow {
+            let host = NSHostingView(rootView: Hauptinhalt(modell: m)), g = host.fittingSize
+            let w = Tastenfenster(contentRect: NSRect(origin: .zero, size: g), styleMask: [.borderless], backing: .buffered, defer: false)
+            w.isReleasedWhenClosed = false; w.contentView = host; w.setFrameOrigin(NSPoint(x: -10000, y: -10000)); w.makeKeyAndOrderFront(nil); warteKurz(0.6)
+            return w
+        }
+        @MainActor func taste(_ w: NSWindow, _ code: UInt16, _ z: String) {
+            for art in [NSEvent.EventType.keyDown, .keyUp] {
+                if let e = NSEvent.keyEvent(with: art, location: .zero, modifierFlags: code == 49 ? [] : [.numericPad, .function], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: w.windowNumber,
+                                            context: nil, characters: z, charactersIgnoringModifiers: z, isARepeat: false, keyCode: code) { w.sendEvent(e) }
+            }
+            warteKurz(0.25)
+        }
+        @MainActor func ab(_ w: NSWindow) { taste(w, 125, "\u{F701}") }
+        @MainActor func auf(_ w: NSWindow) { taste(w, 126, "\u{F700}") }
+        // Bedienhilfen: SwiftUI baut sie erst auf, wenn ein Hilfsprogramm da ist (hier vorgegeben); seine Elemente tragen das Protokoll nicht im Typ,
+        // antworten aber auf dieselben Namen -> ueber Schluessel abfragen
+        NSApplication.shared.perform(Selector(("accessibilitySetValue:forAttribute:")), with: true as NSNumber, with: "AXEnhancedUserInterface" as NSString)
+        @MainActor func elemente(_ o: NSObject, _ tiefe: Int = 0) -> [NSObject] {
+            tiefe > 40 ? [] : [o] + ((o.value(forKey: "accessibilityChildren") as? [NSObject]) ?? []).flatMap { elemente($0, tiefe + 1) }
+        }
+        @MainActor func zeile(_ w: NSWindow, _ name: String) -> NSObject? {
+            elemente(w.contentView!).first { $0.value(forKey: "accessibilityRole") as? String == "AXButton" && $0.value(forKey: "accessibilityLabel") as? String == name }
+        }
+        @MainActor func druecken(_ w: NSWindow, _ name: String) { _ = zeile(w, name)?.perform(NSSelectorFromString("accessibilityPerformPress")); warteKurz(0.3) }
+        @MainActor func istMarkiert(_ w: NSWindow, _ name: String) -> Bool { zeile(w, name)?.value(forKey: "isAccessibilitySelected") as? Bool ?? false }
+        let namen = ["A.mkv", "B.mkv", "C.mkv"]
+        @MainActor func modell(_ stand: [EintragStand]) -> AppModell {
+            let m = AppModell(vtenc: "/dev/null")
+            m.liste = zip(namen, stand).map { eintrag($0, $1, info: beispielInfo($0, "4K", [], 100)) }
+            return m
+        }
+        // Auswahl
+        let m = modell([.bereit, .bereit, .bereit]); m.zustand = .auswahl; m.auswahlID = m.liste[0].id
+        let w = fenster(m)
+        @MainActor func gewaehlt() -> String { m.gewaehlt?.name ?? "-" }
+        p("VoiceOver findet jede Zeile als Schalter", namen.allSatisfy { zeile(w, $0) != nil })
+        p("VoiceOver: Zeile nennt den Stand", !((zeile(w, "B.mkv")?.value(forKey: "accessibilityValue") as? String) ?? "").isEmpty)
+        druecken(w, "B.mkv")
+        p("VoiceOver: druecken waehlt den Film", gewaehlt() == "B.mkv")
+        p("VoiceOver: gewaehlte Zeile gekennzeichnet", istMarkiert(w, "B.mkv") && !istMarkiert(w, "A.mkv"))
+        ab(w); p("Pfeil ab", gewaehlt() == "C.mkv")
+        ab(w); p("Pfeil ab am Ende bleibt stehen", gewaehlt() == "C.mkv")
+        auf(w); auf(w); p("Pfeil auf", gewaehlt() == "A.mkv")
+        let aktionen = zeile(w, "B.mkv")?.value(forKey: "accessibilityCustomActions") as? [NSAccessibilityCustomAction] ?? []
+        p("VoiceOver: Aktionen Entfernen und Nach oben", aktionen.count == 2)
+        if let a = aktionen.first(where: { $0.name == String(localized: "Nach oben") }) { if let h = a.handler { _ = h() } else if let s = a.selector { _ = a.target?.perform(s, with: a) } }
+        warteKurz(0.3)
+        p("VoiceOver: nach oben", m.liste.map(\.name) == ["B.mkv", "A.mkv", "C.mkv"])
+        w.close()
+        // Status: Leertaste auf einem Film mit Problem oeffnet dessen Meldung
+        let m2 = modell([.fertig, .kodieren, .problem(Problem(art: .programm, titel: "Test"))]); m2.zustand = .kodiere
+        let w2 = fenster(m2)
+        druecken(w2, "A.mkv")
+        ab(w2); ab(w2); p("Status: Pfeiltaste allein oeffnet nichts", m2.problemBlattID == nil)
+        taste(w2, 49, " "); p("Status: Leertaste oeffnet das Problem", m2.problemBlattID == m2.liste[2].id)
+        print(schlecht == 0 ? "alles in Ordnung" : "\(schlecht) fehlen"); exit(schlecht == 0 ? 0 : 1)
+    }
 }
 
 MainActor.assumeIsolated {

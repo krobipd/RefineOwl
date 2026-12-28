@@ -793,6 +793,10 @@ struct ListenAnsicht: View {
     var gewaehlt: Binding<UUID?>? = nil
     var knapp = false   // Status mit offenen Details: nur drei Zeilen (Fenster passt aufs MacBook)
     static let zeilenHoehe: CGFloat = 46
+    @FocusState private var tastatur: Bool
+    /// Zeile, auf der die Pfeiltasten stehen (Status, Fertig); in der Auswahl ist das der gewaehlte Film selbst
+    @State private var marke: UUID?
+    @State private var markeZeigen = false   // erst ab der ersten Pfeiltaste; mit der Maus sieht die Liste aus wie immer
     var body: some View {
         let alle = m.liste.filter { modus == .status ? m.passt($0, m.filter) : true }
         // Fertig: Probleme zuerst, damit man sie sieht
@@ -813,6 +817,14 @@ struct ListenAnsicht: View {
                     if Pruefschalter.ohneScrollen { zeilen(eintraege).frame(height: hoehe, alignment: .top).clipped() }
                     else { ScrollView { zeilen(eintraege) }.frame(height: hoehe) }
                 }
+                // Pfeiltasten waehlen, Leertaste oeffnet wie ein Klick. Nicht die Eingabetaste: die gehoert dem Hauptknopf
+                .focusable().focusEffectDisabled().focused($tastatur)
+                .onKeyPress(.upArrow) { bewegen(-1, eintraege, proxy) }
+                .onKeyPress(.downArrow) { bewegen(1, eintraege, proxy) }
+                .onKeyPress(.space) {
+                    guard modus != .auswahl, let e = eintraege.first(where: { $0.id == marke }) else { return .ignored }
+                    waehlen(e); return .handled
+                }
                 .onChange(of: m.aktuell?.id) { _, id in   // Liste springt mit zum laufenden Film
                     if modus == .status, let id = id { withAnimation { proxy.scrollTo(id, anchor: .center) } }
                 }
@@ -827,11 +839,23 @@ struct ListenAnsicht: View {
     func zeilen(_ eintraege: [Eintrag]) -> some View {
         VStack(spacing: 0) {
             ForEach(eintraege) { e in
-                ListenZeile(e: e, m: m, modus: modus, istGewaehlt: istGewaehlt(e)) { waehlen(e) }
+                ListenZeile(e: e, m: m, modus: modus, istGewaehlt: istGewaehlt(e), hatTastatur: tastatur && markeZeigen && markiert == e.id) {
+                    tastatur = true; markeZeigen = false; marke = e.id; waehlen(e)
+                }
                     .id(e.id)
                 if e.id != eintraege.last?.id { Divider() }
             }
         }
+    }
+    var markiert: UUID? { modus == .auswahl ? m.gewaehlt?.id : marke }
+    func bewegen(_ um: Int, _ eintraege: [Eintrag], _ proxy: ScrollViewProxy) -> KeyPress.Result {
+        guard !eintraege.isEmpty else { return .ignored }
+        let stelle = eintraege.firstIndex { $0.id == markiert }.map { min(max($0 + um, 0), eintraege.count - 1) }
+        let e = eintraege[stelle ?? (um > 0 ? 0 : eintraege.count - 1)]
+        if modus == .auswahl { waehlen(e) } else { marke = e.id }
+        markeZeigen = true
+        proxy.scrollTo(e.id)
+        return .handled
     }
     func istGewaehlt(_ e: Eintrag) -> Bool {
         switch modus {
@@ -858,6 +882,7 @@ struct ListenZeile: View {
     let m: AppModell
     let modus: ListenModus
     let istGewaehlt: Bool
+    let hatTastatur: Bool
     let waehlen: () -> Void
     var body: some View {
         if Pruefschalter.ohneScrollen { inhalt } else { mitBedienung }   // ImageRenderer zeichnet Ziehen/Menue nicht
@@ -884,12 +909,23 @@ struct ListenZeile: View {
         .padding(.horizontal, 10)
         .frame(height: ListenAnsicht.zeilenHoehe)
         .background(istGewaehlt ? Color.accentColor.opacity(0.14) : Color.clear)
+        .overlay { if hatTastatur { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.accentColor.opacity(0.7), lineWidth: 1.5).padding(2) } }
         .contentShape(Rectangle())
     }
 
     var mitBedienung: some View {
         inhalt
         .onTapGesture { waehlen() }
+        // VoiceOver: eine Zeile = ein Schalter; Entfernen und Umsortieren als Aktionen
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(e.name))
+        .accessibilityValue(Text(punktZeile([unterzeile, rechts].filter { !$0.isEmpty })))
+        .accessibilityAddTraits(istGewaehlt ? [.isButton, .isSelected] : .isButton)
+        .accessibilityAction { waehlen() }
+        .accessibilityActions {
+            if entfernbar { Button("Aus der Liste nehmen") { m.entfernenMitFrage(e) } }
+            if modus == .auswahl, let i = m.liste.firstIndex(where: { $0.id == e.id }), i > 0 { Button("Nach oben") { m.verschieben(e.id, vor: m.liste[i - 1].id) } }
+        }
         .help(hilfe)
         .contextMenu {
             if e.protokollPfad != nil { Button("Protokoll im Finder zeigen") { m.protokollZeigen(e) } }
