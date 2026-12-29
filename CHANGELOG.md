@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.2
+
+- Films whose picture and sound all start a little after zero are no longer refused. Everything moves to the start together, including subtitles and chapters, so picture and sound stay in sync
+
 ## 1.8.1
 
 - The film list works with the keyboard: arrow keys choose a film, the space bar opens its details or message. VoiceOver reads each film with its state and can also move and remove it

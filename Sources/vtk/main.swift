@@ -2,7 +2,7 @@
 import Foundation
 import VTCore
 
-let VERSION = "1.5.0 (vtk)"
+let VERSION = "(vtk)"   // die Fassung steht nur in build.sh
 let hilfe = """
 Aufruf: vtk <film.mkv> [--mittel | --stark | --auto | --kein-entrauschen] [--dv] [--nur-anzeigen] [--ton 1,2] [--untertitel 10|keine]
             [--ziel <datei.mkv>] [--kein-zuschnitt] [--segmente N] [--behalten] [--qualitaet 30-90] [--staerke 0,05-1]

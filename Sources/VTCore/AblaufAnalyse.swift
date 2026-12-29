@@ -54,9 +54,9 @@ extension Kodierer {
         let ist601 = farbe == .sdr && SDRFarbe(prim: prim, matrix: v.s("color_space") ?? "", w: w, h: h).ist601
         let farbeText = (ist601 ? "SDR (BT.601)" : farbe.name) + (bits == 8 ? ", 8 bit" : "")
         let st = Double(v.s("start_time") ?? "0") ?? 0
-        // spaeter Beginn (Video nach dem Ton) geht seit 1.5.0 ueber die Zeitstempel der Bilder; vor 0 oder eine Datei, die selbst nicht
-        // bei 0 beginnt (Fernsehmitschnitt), weiter nicht
-        if st < -0.001 || abs(q.startZeit) > 0.001 && abs(st) > 0.001 { throw VTFehler("Video beginnt nicht bei 0 (\(v.s("start_time") ?? "") s) - Ton/Bild wuerde verschoben", anzeige: "Das Video beginnt nicht bei 0 – Ton und Bild würden verschoben", art: .quelleUngeeignet) }
+        // spaeter Beginn (Video nach dem Ton) geht seit 1.5.0 ueber die Zeitstempel der Bilder. Beginnt die ganze Datei spaeter als bei 0
+        // (gesehen: UHD-Remux, Bild und Ton bei 0,017 s; Fernsehmitschnitt), faellt dieser gemeinsame Vorlauf weg (Fakten.vorlauf).
+        if st < -0.001 { throw VTFehler("Video beginnt nicht bei 0 (\(v.s("start_time") ?? "") s) - Ton/Bild wuerde verschoben", anzeige: "Das Video beginnt nicht bei 0 – Ton und Bild würden verschoben", art: .quelleUngeeignet) }
         let (master, cll) = farbe != .sdr ? hdr10Werte(sd) : (nil, nil)
         let hdr10p = farbe == .pq && codec == "hevc" && sd.contains { ($0.s("side_data_type") ?? "").contains("2094-40") }
         log("Video: \(w)x\(h), \(fps) fps, \(dvp == 5 ? "10 bit" : farbeText)\(hdr10p ? ", HDR10+" : "")\(dvp != 0 ? ", Dolby Vision Profil \(dvp)" : "")\(dvp == 7 ? " (wird nach 8.1 gewandelt - UNGETESTET)" : dvp == 5 ? " (Bild wird in HDR10 umgerechnet, Dolby Vision wird 8.1)" : "")")

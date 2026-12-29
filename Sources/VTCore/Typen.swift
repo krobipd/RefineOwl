@@ -99,8 +99,11 @@ public struct Fakten: @unchecked Sendable {
     public var kapitel: Int { mkv.a("chapters").reduce(0) { $0 + $1.i("num_entries") } }
     /// Seitenverhaeltnis der Bildpunkte (nil = quadratisch)
     public var bildpunkt: (Int, Int)? { bildpunktAus(v) }
-    /// Beginn des Videos in der Datei (s); > 0: das Video beginnt nach dem Ton
-    public var videoStart: Double { let s = Double(v.s("start_time") ?? "0") ?? 0; return s > 0.001 ? s : 0 }
+    /// Gemeinsamer Vorlauf (s): so spaet beginnt die ganze Datei. ffmpeg zieht ihn beim Einlesen von allen Spuren gleich ab, die Ausgabe
+    /// beginnt bei 0. Eine Datei, die vor 0 beginnt, hat keinen Vorlauf.
+    public var vorlauf: Double { startZeit > 0.001 ? startZeit : 0 }
+    /// Beginn des Videos ohne den Vorlauf (s); > 0: das Video beginnt nach dem Ton
+    public var videoStart: Double { let s = (Double(v.s("start_time") ?? "0") ?? 0) - vorlauf; return s > 0.001 ? s : 0 }
     /// Anzeigegroesse eines Bilds mit w x h Bildpunkten (die laengere Seite waechst, nichts wird kleiner)
     public func anzeige(_ w: Int, _ h: Int) -> (Int, Int) {
         guard let (a, b) = bildpunkt else { return (w, h) }

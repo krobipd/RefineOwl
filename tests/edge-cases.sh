@@ -15,6 +15,16 @@ $F $(V 720x576 25) $A $X $O roh/a.mkv; mkvmerge -q -o q/dvd2.mkv --display-dimen
 $F -f lavfi -i testsrc2=s=640x360:r=24:d=7 $X roh/v1.mkv; $F -f lavfi -i testsrc2=s=640x360:r=30:d=7 $X roh/v2.mkv; mkvmerge -q -o roh/v.mkv roh/v1.mkv + roh/v2.mkv >/dev/null; $F $A -c:a ac3 roh/a.ac3; mkvmerge -q -o q/vfr.mkv roh/v.mkv --language 0:ger roh/a.ac3 >/dev/null; $F -i q/vfr.mkv -c copy q/vfr.mp4
 for e in mkv mp4; do lauf $D/q/vfr.$e $D/z/vfr-$e.mkv --mittel >/dev/null; pruef "schwankende Bildrate $e: Bild 169 und letztes" "$(zeit z/vfr-$e.mkv 169) $(zeit z/vfr-$e.mkv 378)" "7.00 13.97"; done
 $F -itsoffset 0.25 -i roh/n.mkv -i roh/n.mkv -map 0:v -map 1:a -c copy q/start.mkv; lauf $D/q/start.mkv $D/z/start.mkv --mittel >/dev/null; pruef "Video beginnt nach dem Ton" "$(zeit z/start.mkv 1) $(zeit z/start.mkv 169)" "0.25 7.25"
+# whole file starts late (video, audio, subtitles and chapters together): everything moves to 0, distances stay
+printf 'CHAPTER01=00:00:00.000\nCHAPTER01NAME=A\nCHAPTER02=00:00:05.500\nCHAPTER02NAME=B\n' > roh/k.txt; printf '1\n00:00:03,500 --> 00:00:05,000\nHallo\n' > roh/v.srt
+los(){ ffprobe -v error -select_streams $2 -read_intervals %+#1 -show_entries packet=pts_time -of csv=p=0 "$1" | head -1 | awk -F, -v m=$3 '{printf "%.3f ",$1-m/1000}'; }   # first packet minus m ms
+kap(){ mkvextract "$1" chapters 2>/dev/null | grep -oE '<ChapterTimeStart>[0-9:.]+' | cut -d'>' -f2 | cut -c1-12 | tr '\n' ' '; }
+for x in "17 17 00:00:05.483" "500 750 00:00:05.000" "36000000 36000000 -"; do set -- $x
+  mkvmerge -q -o q/vor$1.mkv --chapters roh/k.txt --sync 0:$2 --sync 1:$1 roh/n.mkv --language 0:ger --forced-display-flag 0:1 --sync 0:$([ $1 = 36000000 ] && echo $1 || echo 0) roh/v.srt >/dev/null
+  r=$(lauf $D/q/vor$1.mkv $D/z/vor$1.mkv --mittel); pruef "Datei beginnt erst bei $1 ms" "${r%%:*}" FERTIG
+  pruef "  Bild, Ton, Untertitel wie Quelle" "$(for i in v:0 a:0 s:0; do los z/vor$1.mkv $i 0; done)$(zeit z/vor$1.mkv 169)" "$(for i in v:0 a:0 s:0; do los q/vor$1.mkv $i $1; done)$(awk -v v=$2 -v m=$1 'BEGIN{printf "%.2f",7+(v-m)/1000}')"
+  [ $3 = - ] || pruef "  Kapitel" "$(kap z/vor$1.mkv)" "00:00:00.000 $3 "
+done
 $F $(V 1280x720 24) $A -c:v libx264 -preset ultrafast -pix_fmt yuv420p10le $O q/hi10p.mkv; r=$(lauf $D/q/hi10p.mkv $D/z/hi10p.mkv); pruef "H.264 mit 10 Bit" "${r%%:*}" FERTIG
 for s in 320x180 1918x802 4096x2160; do $F $(V $s 24) $A $X $O q/$s.mkv; r=$(lauf $D/q/$s.mkv $D/z/$s.mkv --mittel); pruef "Bildgroesse $s mit Filter" "${r%%:*}" FERTIG; done
 for b in 50 60000/1001 120 2997/125; do n=${b/\//_}; $F $(V 640x360 $b) $A $X $O q/f$n.mkv; r=$(lauf $D/q/f$n.mkv $D/z/f$n.mkv); pruef "Bildrate $b" "${r%%:*}" FERTIG; done

@@ -72,6 +72,7 @@ extension Kodierer {
         log("1/6 Video umpacken (verlustfrei, ein Lesedurchgang) ...")
         try schritt(.einlesen)
         let spuren = p.ton + p.untertitel
+        if f.vorlauf > 0 { log(String(format: "    Die Datei beginnt erst bei %.3f s - alle Spuren und Kapitel ruecken gemeinsam auf 0", f.vorlauf)) }
         let befehl = try einleseBefehl(f, p, T)
         let meldungen = try laufMitFortschritt(befehl, testHaengen: "einlesen") { [protokoll] zeile in
             if zeile.hasPrefix("out_time_us="), let us = Double(zeile.dropFirst(12)), f.dauer > 0 {
@@ -86,7 +87,7 @@ extension Kodierer {
                            programm: "ffmpeg", details: ende(meldungen.trimmingCharacters(in: .whitespacesAndNewlines), 1500))
         }
         var pts: [Int: ErstesPaket] = [:]
-        for s in spuren { pts[s.id] = try erstesPaketAusCRC(T("erst-\(s.id).crc"), startZeit: f.startZeit) }
+        for s in spuren { pts[s.id] = try erstesPaketAusCRC(T("erst-\(s.id).crc"), startZeit: f.startZeit - f.vorlauf) }
         w.quellPTS = pts
         // Testschalter VT_TEST_TONVERSATZ_MS=n: Ton im Zwischenstand um n ms verschieben - die Pruefung muss anschlagen
         if let t = Testschalter.wert("TONVERSATZ_MS"), let ms = Int(t), !p.ton.isEmpty {
@@ -109,7 +110,7 @@ extension Kodierer {
         // ffmpeg legt mehrere Fassungen (Editionen) zu einer Liste zusammen und wirft dabei fast alles aus der zweiten weg
         // (gemessen: 2 x 13 Kapitel -> 14 gemischte, die Pruefung brach ab). Darum nur die Standard-Fassung.
         let mkvKapitel = f.istMatroska && f.kapitel > 0
-        if mkvKapitel { try standardKapitelSichern(quelle, T("kapitel.xml"), T("kapitel-alle.xml")) }
+        if mkvKapitel { try standardKapitelSichern(quelle, T("kapitel.xml"), T("kapitel-alle.xml"), vorlauf: f.vorlauf) }
         // Text-Untertitel einer MP4 -> SRT, auch fuer den Pruefwert (MP4 beginnt mit einem leeren Text)
         let utSRT = p.untertitel.enumerated().filter { $0.element.mp4Text }.flatMap { ["-c:s:\($0.offset)", "srt"] }
         if p.untertitel.contains(where: { $0.istASS }) { cmd1 += ["-map", "0:t?"] }   // Schriften
@@ -231,7 +232,7 @@ extension Kodierer {
     }
 
     /// Erstes Paket einer Spur aus der framecrc-Datei des Einlesens: pts x Zeittakt + Startzeit der Datei (ffmpeg rechnet beim
-    /// Einlesen die Startzeit heraus) = der Wert, den ffprobe direkt aus der Quelle liest (Test T2 11.12.: 3 Testdateien mit
+    /// Einlesen die Startzeit heraus) = der Wert, den ffprobe direkt aus der Quelle liest, ohne den gemeinsamen Vorlauf (Test T2 11.12.: 3 Testdateien mit
     /// spaetem Untertitel, verzoegertem und vor 0 beginnendem Ton gleich). nil = Spur ohne Paket.
     func erstesPaketAusCRC(_ datei: String, startZeit: Double) throws -> ErstesPaket? {
         let text: String
