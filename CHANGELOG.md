@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.1
+
+- The film list works with the keyboard: arrow keys choose a film, the space bar opens its details or message. VoiceOver reads each film with its state and can also move and remove it
+- Finished and removed films release their memory, which helps with long lists
+- Modernized inside (Swift 6, current Apple video interfaces). Picture and speed stay the same
+
 ## 1.8.0
 
 - Better Dolby Vision for films that only have HDR10, made for older films with HDR added later: dark scenes are lifted a little, large glaring areas are toned down and flat scenes get their highlights back. Only the Dolby Vision data changes, never the picture
