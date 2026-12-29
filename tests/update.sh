@@ -6,13 +6,16 @@ set -euo pipefail
 cd "$(dirname "$0")/.."; W=$PWD
 if pgrep -x RefineOwl >/dev/null; then echo "error: RefineOwl is running"; exit 1; fi
 D=$(mktemp -d); PORT=18766; mkdir "$D/srv" "$D/daten"; trap 'kill $SRV 2>/dev/null || true; rm -rf "$D"' EXIT
+U=Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate
 V=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" dist/RefineOwl.app/Contents/Info.plist)
 ver() { /usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$D/RefineOwl.app/Contents/Info.plist"; }
 (cd "$D/srv" && exec python3 -m http.server $PORT --bind 127.0.0.1) >"$D/http.log" 2>&1 & SRV=$!
 old() {   # older copy; may load from the local server without https
   rm -rf "$D/RefineOwl.app"; ditto dist/RefineOwl.app "$D/RefineOwl.app"; P="$D/RefineOwl.app/Contents/Info.plist"
   /usr/libexec/PlistBuddy -c "Set CFBundleShortVersionString 0.0.1" -c "Set CFBundleVersion 1" -c "Add NSAppTransportSecurity dict" -c "Add NSAppTransportSecurity:NSAllowsArbitraryLoads bool true" "$P"
-  codesign --force --deep -s - "$D/RefineOwl.app" 2>/dev/null
+  # only the changed outer package: the updater inside must run exactly as build.sh signed it
+  codesign --force --preserve-metadata=entitlements -s - "$D/RefineOwl.app" 2>/dev/null; codesign --verify --deep --strict "$D/RefineOwl.app"
+  cmp "$D/RefineOwl.app/$U" "dist/RefineOwl.app/$U"
 }
 start() {   # quits by itself once the update is loaded; otherwise stopped after $1 seconds
   defaults delete app.refineowl.RefineOwl SULastCheckTime 2>/dev/null || true; rm -f "$D/zustand.txt"
