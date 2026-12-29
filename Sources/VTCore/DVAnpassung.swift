@@ -83,44 +83,52 @@ private func kurve(_ ziel: Double, _ w: Double, _ wd: Double) -> (Double, Double
 /// Streckung um x0, mit der v auf ziel kommt
 private func streckung(_ v: Double, _ x0: Double, _ ziel: Double) -> Double { v > x0 * 1.5 ? log(pq(ziel) / pq(x0)) / log(pq(v) / pq(x0)) : 1 }
 
+/// aehnliches Licht, hoechstens 20 s auseinander
+private func aehnlich(_ p: DVSzene, _ q: DVSzene, _ fps: Double) -> Bool {
+    abs(log((p.licht + 0.5) / (q.licht + 0.5))) < log(1.8) && Double(q.a - p.a) < 20 * fps
+}
+/// aehnliche Szenen (direkt oder uebernaechste) hoechstens `abstand` auseinander, laengere ziehen staerker
+private func geglaettet(_ T: [DVSzene], _ werte: [Double], _ abstand: Double, _ genau: Double, fps: Double) -> [Double] {
+    var w = werte
+    for _ in 0..<400 {
+        var groesste = 0.0
+        for i in T.indices { for j in [i + 1, i + 2] where j < T.count && aehnlich(T[i], T[j], fps) {
+            let e = w[i] - w[j]
+            if abs(e) > abstand {
+                let u = (abs(e) - abstand) * (e > 0 ? 1 : -1), g = Double(T[j].n) / Double(T[i].n + T[j].n)
+                w[i] -= u * g; w[j] += u * (1 - g); groesste = max(groesste, abs(u))
+            }
+        } }
+        if groesste < genau { break }
+    }
+    return w
+}
+/// Anteil der Absenkung nach der hellen Flaeche (Prozent des Bildes)
+private func absenkung(_ flaeche: Double) -> Double { begrenzt((flaeche - 2) / 6) }
+
 /// Setzt die Staerken aller Szenen; Rueckgabe: Absenkung je Bild (gleitend, wenn eine lange Einstellung erst spaeter hell wird)
 func dvStaerken(_ T: [DVSzene], _ B: [Messbild], fps: Double) -> [Double] {
-    func aehnlich(_ p: DVSzene, _ q: DVSzene) -> Bool {
-        abs(log((p.licht + 0.5) / (q.licht + 0.5))) < log(1.8) && Double(q.a - p.a) < 20 * fps
-    }
-    /// aehnliche Szenen (direkt oder uebernaechste) hoechstens `abstand` auseinander, laengere ziehen staerker
-    func geglaettet(_ werte: [Double], _ abstand: Double, _ genau: Double) -> [Double] {
-        var w = werte
-        for _ in 0..<400 {
-            var groesste = 0.0
-            for i in T.indices { for j in [i + 1, i + 2] where j < T.count && aehnlich(T[i], T[j]) {
-                let e = w[i] - w[j]
-                if abs(e) > abstand {
-                    let u = (abs(e) - abstand) * (e > 0 ? 1 : -1), g = Double(T[j].n) / Double(T[i].n + T[j].n)
-                    w[i] -= u * g; w[j] += u * (1 - g); groesste = max(groesste, abs(u))
-                }
-            } }
-            if groesste < genau { break }
-        }
-        return w
-    }
-    func anteil(_ flaeche: Double) -> Double { begrenzt((flaeche - 2) / 6) }
-
     // Aufhellen nach dem Licht der Szene und ihrer Umgebung, Absenken nach der hellen Flaeche
     let wd = T.indices.map { i -> Double in
         let u = T[max(0, i - 3)...min(T.count - 1, i + 3)].map { $0.log }.sorted(), k = u.count / 2
         return begrenzt((15 - exp(0.5 * T[i].log + 0.5 * (u.count % 2 == 1 ? u[k] : (u[k - 1] + u[k]) / 2))) / 9)
     }
-    let w = geglaettet(T.map { anteil($0.flaeche) }, 0.15, 0.005), hell = geglaettet(wd, 0.2, 0.005)
+    let w = geglaettet(T, T.map { absenkung($0.flaeche) }, 0.15, 0.005, fps: fps), hell = geglaettet(T, wd, 0.2, 0.005, fps: fps)
     for (i, s) in T.enumerated() { s.w = w[i] > 0.01 ? w[i] : 0; s.wd = hell[i] }
+    let W = absenkungJeBild(T, B, fps: fps)
+    bezugSetzen(T)
+    streckungSetzen(T, fps: fps)
+    return W
+}
 
-    // gleitend: 0 -> 1 in 4 s, fertig 0,5 s vor der hellen Stelle
+/// gleitend: 0 -> 1 in 4 s, fertig 0,5 s vor der hellen Stelle
+private func absenkungJeBild(_ T: [DVSzene], _ B: [Messbild], fps: Double) -> [Double] {
     let rate = 1 / (4 * fps), voraus = Int(0.5 * fps)
     var W = [Double](repeating: 0, count: B.count)
     for (i, s) in T.enumerated() {
         var c = [Double](repeating: s.w, count: s.n)
         if s.w > 0.15 && Double(s.n) > 3 * fps {
-            let roh = (0..<s.n).map { anteil(B[s.a + $0].hell) }
+            let roh = (0..<s.n).map { absenkung(B[s.a + $0].hell) }
             var z = (0..<s.n).map { j in min(s.w, roh[max(0, j - voraus)...min(s.n - 1, j + voraus)].max()!) }
             for (nb, j, k) in [(i - 1, 0, s.a - 1), (i + 1, s.n - 1, s.a + s.n)] where nb >= 0 && nb < T.count {
                 if abs(log((B[s.a + j].licht + 0.5) / (B[k].licht + 0.5))) < log(1.8) { z[j] = max(z[j], min(s.w, T[nb].w - 0.15)) }
@@ -131,8 +139,11 @@ func dvStaerken(_ T: [DVSzene], _ B: [Messbild], fps: Double) -> [Double] {
         }
         W.replaceSubrange(s.a..<(s.a + s.n), with: c)
     }
+    return W
+}
 
-    // flache Szenen: hoechstens so viel Licht, wie dieser Film bei aehnlichem Bildlicht ueblich zeigt (Median der ~10 % aehnlichsten)
+/// flache Szenen: hoechstens so viel Licht, wie dieser Film bei aehnlichem Bildlicht ueblich zeigt (Median der ~10 % aehnlichsten)
+private func bezugSetzen(_ T: [DVSzene]) {
     let X = T.sorted { $0.log != $1.log ? $0.log < $1.log : $0.a < $1.a }, m = max(40, X.count / 10)
     for (i, s) in X.enumerated() {
         let von = max(0, min(i - m / 2, X.count - m))
@@ -141,6 +152,10 @@ func dvStaerken(_ T: [DVSzene], _ B: [Messbild], fps: Double) -> [Double] {
         for x in q { halb += min(x.n, 240) }
         for x in q { s.bezug = x.v; c += min(x.n, 240); if 2 * c >= halb { break } }
     }
+}
+
+/// Streckung und Drehpunkt flacher Szenen
+private func streckungSetzen(_ T: [DVSzene], fps: Double) {
     let ab = 135.0, bis = 300.0, hoechstens = 1.30
     let roh = T.map { s -> Double in
         s.x0 = max(s.licht, 3)
@@ -148,19 +163,18 @@ func dvStaerken(_ T: [DVSzene], _ B: [Messbild], fps: Double) -> [Double] {
         if s.gleitend || e == 0 { return 1 }
         return max(1, min(streckung(s.v, s.x0, min(s.v * pow(2, e), max(s.v, s.bezug))), hoechstens))
     }
-    let dreh = geglaettet(T.map { log($0.x0) }, 0.2, 0.004), k = geglaettet(roh, 0.04, 0.0008)
+    let dreh = geglaettet(T, T.map { log($0.x0) }, 0.2, 0.004, fps: fps), k = geglaettet(T, roh, 0.04, 0.0008, fps: fps)
     for (i, s) in T.enumerated() {
         s.xx = exp(dreh[i]); s.k = k[i] > 1.01 && !s.gleitend ? k[i] : 1
         if s.v >= bis { s.k = min(s.k, 1) } else if s.v > s.xx * 1.5 { s.k = min(s.k, max(1, streckung(s.v, s.xx, max(bis, s.v)))) }
     }
     for _ in 0..<50 {   // neben einer kaum gestreckten aehnlichen Szene hoechstens 0,15 mehr
         var geaendert = false
-        for i in T.indices { for j in [i + 1, i + 2] where j < T.count && aehnlich(T[i], T[j]) {
+        for i in T.indices { for j in [i + 1, i + 2] where j < T.count && aehnlich(T[i], T[j], fps) {
             for (a, b) in [(T[i], T[j]), (T[j], T[i])] where a.k > b.k + 0.15 + 1e-9 { a.k = b.k + 0.15; geaendert = true }
         } }
         if !geaendert { break }
     }
-    return W
 }
 
 // MARK: Dolby-Vision-Daten

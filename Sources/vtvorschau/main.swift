@@ -534,14 +534,14 @@ if args.count > 1 && args[1] == "--installtest" {
     MainActor.assumeIsolated {
         let m = AppModell(vtenc: "/dev/null")
         m.pruefen()
-        print("Zustand: \(m.zustand), fehlt: \(m.werkzeuge.filter { !$0.vorhanden }.map { $0.name }), brewFehlt: \(m.brewFehlt)")
+        print("Zustand: \(m.zustand), fehlt: \(m.einrichtung.werkzeuge.filter { !$0.vorhanden }.map { $0.name }), brewFehlt: \(m.einrichtung.brewFehlt)")
         if m.zustand == .fehlt {
             m.installieren()
             let t0 = Date()
             while m.zustand == .installiere && Date().timeIntervalSince(t0) < 900 { RunLoop.main.run(until: Date().addingTimeInterval(0.3)) }
-            for z in m.installZeilen.suffix(12) { print("  | \(z)") }
+            for z in m.einrichtung.zeilen.suffix(12) { print("  | \(z)") }
             print("Zustand danach: \(m.zustand)")
-            if let f = m.installFehler { print("Fehler: \(f)\nDetails:\n\(m.installDetails ?? "-")") }
+            if let f = m.einrichtung.fehler { print("Fehler: \(f)\nDetails:\n\(m.einrichtung.details ?? "-")") }
         }
     }
     exit(0)
@@ -708,7 +708,7 @@ MainActor.assumeIsolated {
     let m = AppModell(vtenc: "/dev/null")
 
     m.zustand = .fehlt
-    m.werkzeuge = [WerkzeugStatus(name: "ffmpeg", formel: "ffmpeg", vorhanden: true), WerkzeugStatus(name: "ffprobe", formel: "ffmpeg", vorhanden: true),
+    m.einrichtung.werkzeuge = [WerkzeugStatus(name: "ffmpeg", formel: "ffmpeg", vorhanden: true), WerkzeugStatus(name: "ffprobe", formel: "ffmpeg", vorhanden: true),
                    WerkzeugStatus(name: "mkvmerge", formel: "mkvtoolnix", vorhanden: true), WerkzeugStatus(name: "dovi_tool", formel: "dovi_tool", vorhanden: false),
                    WerkzeugStatus(name: "hdr10plus_tool", formel: "hdr10plus_tool", vorhanden: false)]
     speichern("1-werkzeuge", m)
@@ -777,7 +777,7 @@ MainActor.assumeIsolated {
     l3.schritte.insert((.tempo, String(localized: "Tempo dieses Macs einmalig messen")), at: 2)
     l3.schritt = .tempo; l3.schrittAnteil = 0.5; l3.bilder = 0; l3.gesamt = 0; l3.fps = 0; l3.abschnitte = 0
     l3.schrittDauer = [.einlesen: 360, .sichern: 50]; l3.tempoSekunden = 90; l3.start = Date().addingTimeInterval(-7 * 60)
-    l3.schaetzFps = 40; l3.restSekunden = 5690
+    l3.restSekunden = 5690
     e1.lauf = l3; e1.stand = .kodieren
     UserDefaults.standard.set(true, forKey: "detailsOffen")
     speichern("5d-status-tempo-messung", m)
