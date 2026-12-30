@@ -24,6 +24,9 @@ struct Quelle: Sendable {
     let zuschnitt: Zuschnitt
     let dv5: DV5Datei?
     let leseFormat: OSType
+    /// Beginnt das Video spaeter als die Datei (gesehen: 1 ms nach dem Ton), steht am Anfang der Schnittliste eine Luecke. Der Leser fuellt
+    /// sie mit einem Bild bei 0, das nicht zum Film gehoert; Bilder vor diesem Zeitpunkt sind also keine (gemessen 30.12.2026).
+    let anfang: CMTime
     /// Bild-Zeitstempel in Anzeigereihenfolge (nur gelesen, wenn noetig; Sample-Cursor liest nur die Tabelle)
     let zeitpunkte: [CMTime]
 
@@ -41,7 +44,11 @@ struct Quelle: Sendable {
         zuschnitt = a.zuschnitt
 
         let erstes: (w: Int, h: Int, pts: CMTime)
-        do { erstes = try await Self.erstesBild(asset, s, leseFormat) } catch { fail("Reader: \(error.localizedDescription)") }
+        do {
+            let luecke = try await s.load(.segments).first.flatMap { $0.isEmpty ? $0.timeMapping.target.end : nil }
+            anfang = luecke ?? .negativeInfinity   // ohne Luecke faellt nichts weg
+            erstes = try await Self.erstesBild(asset, s, leseFormat, ab: anfang)
+        } catch { fail("Reader: \(error.localizedDescription)") }
         quellW = erstes.w; quellH = erstes.h
         w = quellW - zuschnitt.l - zuschnitt.r; h = quellH - zuschnitt.t - zuschnitt.b
         if zuschnitt.noetig && (w < 160 || h < 64) { fail("Zuschnitt laesst kein Bild uebrig") }
@@ -66,13 +73,13 @@ struct Quelle: Sendable {
     }
 
     /// echte Bildgroesse und Zeitstempel aus dem ersten dekodierten Bild
-    private static func erstesBild(_ asset: AVURLAsset, _ spur: AVAssetTrack, _ format: OSType) async throws -> (w: Int, h: Int, pts: CMTime) {
+    private static func erstesBild(_ asset: AVURLAsset, _ spur: AVAssetTrack, _ format: OSType, ab anfang: CMTime) async throws -> (w: Int, h: Int, pts: CMTime) {
         let r = try AVAssetReader(asset: asset)
         let bilder = bildLeser(r, spur, format)
         try r.start()
         defer { r.cancelReading() }
         while let sb = try await bilder.next() {
-            guard let ib = sb.bildpuffer else { continue }
+            guard let ib = sb.bildpuffer, CMTimeCompare(sb.presentationTimeStamp, anfang) >= 0 else { continue }
             if CVPixelBufferGetPixelFormatType(ib) != format { fail("Dekoder liefert nicht das verlangte Bildformat") }
             return (CVPixelBufferGetWidth(ib), CVPixelBufferGetHeight(ib), sb.presentationTimeStamp)
         }

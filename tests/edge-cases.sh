@@ -15,6 +15,13 @@ $F $(V 720x576 25) $A $X $O roh/a.mkv; mkvmerge -q -o q/dvd2.mkv --display-dimen
 $F -f lavfi -i testsrc2=s=640x360:r=24:d=7 $X roh/v1.mkv; $F -f lavfi -i testsrc2=s=640x360:r=30:d=7 $X roh/v2.mkv; mkvmerge -q -o roh/v.mkv roh/v1.mkv + roh/v2.mkv >/dev/null; $F $A -c:a ac3 roh/a.ac3; mkvmerge -q -o q/vfr.mkv roh/v.mkv --language 0:ger roh/a.ac3 >/dev/null; $F -i q/vfr.mkv -c copy q/vfr.mp4
 for e in mkv mp4; do lauf $D/q/vfr.$e $D/z/vfr-$e.mkv --mittel >/dev/null; pruef "schwankende Bildrate $e: Bild 169 und letztes" "$(zeit z/vfr-$e.mkv 169) $(zeit z/vfr-$e.mkv 378)" "7.00 13.97"; done
 $F -itsoffset 0.25 -i roh/n.mkv -i roh/n.mkv -map 0:v -map 1:a -c copy q/start.mkv; lauf $D/q/start.mkv $D/z/start.mkv --mittel >/dev/null; pruef "Video beginnt nach dem Ton" "$(zeit z/start.mkv 1) $(zeit z/start.mkv 169)" "0.25 7.25"
+# video a few ms after the audio: macOS fills the gap with a picture that is not part of the film
+bilder(){ ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "$1" | tr -d ,; }
+# worst picture compared with the picture of the same number in the original: same film > 30 dB, one picture off < 30 dB
+gleich(){ ffmpeg -v error -nostdin -i "$1" -i "$2" -lavfi "[0:v]setpts=N,format=yuv420p[a];[1:v]${3:+trim=start_frame=$3,}setpts=N[b];[a][b]psnr=f=-:shortest=1" -f null - 2>/dev/null | grep -oE 'psnr_avg:[0-9.inf]+' | cut -d: -f2 | sort -g | head -1 | awk '{print ($1>30)?"gleich":"anders " $1}'; }
+for m in 1 3; do mkvmerge -q -o q/luecke$m.mkv --sync 0:$m roh/n.mkv >/dev/null; r=$(lauf $D/q/luecke$m.mkv $D/z/luecke$m.mkv)
+  pruef "Video $m ms nach dem Ton: jedes Bild einmal, keins dazu" "${r%%:*} $(bilder z/luecke$m.mkv) $(gleich z/luecke$m.mkv roh/n.mkv)" "FERTIG $(bilder roh/n.mkv) gleich"; done
+pruef "  Gegenprobe: um ein Bild verschoben faellt auf" "$(gleich z/luecke3.mkv roh/n.mkv 1 | cut -d' ' -f1)" anders
 # whole file starts late (video, audio, subtitles and chapters together): everything moves to 0, distances stay
 printf 'CHAPTER01=00:00:00.000\nCHAPTER01NAME=A\nCHAPTER02=00:00:05.500\nCHAPTER02NAME=B\n' > roh/k.txt; printf '1\n00:00:03,500 --> 00:00:05,000\nHallo\n' > roh/v.srt
 los(){ ffprobe -v error -select_streams $2 -read_intervals %+#1 -show_entries packet=pts_time -of csv=p=0 "$1" | head -1 | awk -F, -v m=$3 '{printf "%.3f ",$1-m/1000}'; }   # first packet minus m ms

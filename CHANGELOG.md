@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.3
+
+- Films whose picture starts a thousandth of a second after the sound no longer stop with a wrong frame count. The empty frame that macOS puts in that gap is skipped, every real frame stays
+
 ## 1.8.2
 
 - Films whose picture and sound all start a little after zero are no longer refused. Everything moves to the start together, including subtitles and chapters, so picture and sound stay in sync

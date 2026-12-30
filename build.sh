@@ -3,7 +3,7 @@
 # Usage: ./build.sh [--install] [--zip]     --install: copy to /Applications     --zip: dist/RefineOwl.zip + checksum
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION=1.8.2; BUILD=22
+VERSION=1.8.3; BUILD=23
 APP=dist/RefineOwl.app; INSTALL=0; ZIP=0
 for a in "$@"; do case "$a" in --install) INSTALL=1;; --zip) ZIP=1;; *) echo "unknown option $a"; exit 2;; esac; done
 

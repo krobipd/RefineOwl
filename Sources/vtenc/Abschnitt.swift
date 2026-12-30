@@ -152,7 +152,7 @@ actor Abschnitt {
     private func lesen(_ quelle: Quelle.Bilder, bis n: Int) async throws {
         while !amEnde && gelesen <= n {
             guard let sb = try await quelle.next() else { amEnde = true; return }
-            guard let roh = sb.bildpuffer else { continue }
+            guard let roh = sb.bildpuffer, CMTimeCompare(sb.presentationTimeStamp, q.anfang) >= 0 else { continue }   // Fuellbild: Quelle.anfang
             if CVPixelBufferGetPixelFormatType(roh) != q.leseFormat { fail("Dekoder liefert nicht das verlangte Bildformat") }
             if (CVPixelBufferGetWidth(roh), CVPixelBufferGetHeight(roh)) != (q.quellW, q.quellH) { fail("Bildgroesse wechselt bei Bild \(gelesen)") }
             let pts = sb.presentationTimeStamp
