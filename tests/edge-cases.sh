@@ -58,4 +58,13 @@ $F -f lavfi -i testsrc2=s=1280x720:r=24:d=14,noise=alls=20:allf=t $A $X $O q/rau
 for qu in 30 60 90; do lauf $D/q/rausch.mkv $D/z/q$qu.mkv "--kein-entrauschen --qualitaet $qu" >/dev/null; done; g(){ stat -f %z z/q$1.mkv; }; pruef "Qualitaet 30 < 60 < 90 (Groesse)" "$([ $(g 30) -lt $(g 60) ] && [ $(g 60) -lt $(g 90) ] && echo ja)" ja
 r=$(VT_TEST_DATEN=$D/daten $K $D/roh/n.mkv --staerke 0,35 --ziel $D/z/st.mkv 2>&1 </dev/null | grep -oE 'Apple-Filter [0-9.]+|FERTIG' | tr '\n' ' '); pruef "eigene Staerke" "$r" "Apple-Filter 0.35 FERTIG "
 r=$(nice -n 10 $R/vtvorschau --lecktest $D/roh/n.mkv $D/z 2>&1 </dev/null | grep -c "noch im Speicher\|nein"); pruef "fertige und entfernte Filme verlassen den Speicher" "$r" 0
+# list of three films: take one out while it is being worked on - only that one stops, its original and the other two are untouched
+for i in 1 2 3; do $F -f lavfi -i "testsrc2=s=960x540:r=24:d=5,noise=alls=20:allf=t" -f lavfi -i sine=440:d=5 $X $O roh/l$i.mkv; done; summe=$(cat roh/l?.mkv | md5)
+raus(){ rm -rf liste daten/nicht*; mkdir liste; r=$(VT_TEST_HAENGEN=$([ $1 = verschieben ] && echo $1) nice -n 10 $R/vtvorschau --entfernentest $1 $D/liste $D/roh/l1.mkv $D/roh/l2.mkv $D/roh/l3.mkv 2>&1 </dev/null)
+  echo "      $(echo "$r" | grep -E '^(nehme|entfernt)' | tr '\n' ' ')"; echo "$r" | grep -q 'Frage nein' && r=ohne-Frage
+  pruef "Film herausnehmen: $1" "$(echo "$r" | sed -n 's/^ERGEBNIS //p' | sed 's/l[123].mkv=//g') | Ziel $(ls -A liste | wc -l | tr -d ' ') | behalten $(ls daten/nicht* 2>/dev/null | grep -c mkv) | $([ "$(cat roh/l?.mkv | md5)" = "$summe" ] && echo Quellen gleich)" "$2"; }
+for s in einlesen vorbereitet kodieren abschluss; do raus $s "weg 1 | Liste fertig fertig | fertig | Zwischen 0 | Ziel 2 | behalten 0 | Quellen gleich"; done
+raus verschieben "weg 1 | Liste fertig fertig | fertig | Zwischen 0 | Ziel 2 | behalten 1 | Quellen gleich"
+raus alle "weg 3 | Liste  | bereit | Zwischen 0 | Ziel 0 | behalten 0 | Quellen gleich"
+raus abbrechen "weg 1 | Liste bereit bereit | auswahl | Zwischen 0 | Ziel 0 | behalten 0 | Quellen gleich"
 echo "== $ok ok, $schlecht fehlen"; cd /; chmod -R u+rw $D; rm -rf $D

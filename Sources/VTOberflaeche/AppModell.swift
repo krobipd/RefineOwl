@@ -68,10 +68,18 @@ public final class AppModell {
     /// Film, dessen Problem-Meldung als Blatt offen ist
     public var problemBlattID: UUID?
     public var problemBlattEintrag: Eintrag? { problemBlattID.flatMap { id in liste.first { $0.id == id } } }
-    /// Ablage > "Aus der Liste nehmen" (Cmd-Backspace) fuer den gewaehlten Film
-    public var kannGewaehltenEntfernen: Bool {
-        guard [.auswahl, .analysiere].contains(zustand), let e = gewaehlt else { return false }   // nur wo eine Auswahl zu sehen ist
-        return e.stand == .analyse || e.stand == .bereit || e.stand.erledigt
+    /// sichtbar markierte Zeile der Liste in Status und Fertig (setzt die ListenAnsicht), nil = keine
+    public var markiertID: UUID?
+    /// Film fuer Ablage > "Aus der Liste nehmen" (Cmd-Backspace): der markierte, nur wo eine Markierung zu sehen ist
+    public var zuEntfernen: Eintrag? {
+        guard problemBlattEintrag == nil, entfernenFrageEintrag == nil, !abbrechenFrage else { return nil }
+        let e: Eintrag?
+        switch zustand {
+        case .auswahl, .analysiere: e = gewaehlt
+        case .kodiere, .fertig: e = liste.first { $0.id == markiertID }
+        default: e = nil
+        }
+        return e?.wirdEntfernt == false ? e : nil
     }
     /// Gesamtanteil der Liste (im Takt berechnet, steigt nur; sinkt nur, wenn sich der Umfang der Liste aendert)
     public var listeAnteil = 0.0

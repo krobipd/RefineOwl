@@ -95,9 +95,9 @@ struct VTKodierenApp: App {
                     .keyboardShortcut("o")
                     .disabled(!modell.kannHinzufuegen)
                 // Film auch per Menue und Tastatur entfernen (macOS-ueblich)
-                Button("Aus der Liste nehmen") { if let e = modell.gewaehlt { modell.entfernenMitFrage(e) } }
+                Button("Aus der Liste nehmen") { if let e = modell.zuEntfernen { modell.entfernenMitFrage(e) } }
                     .keyboardShortcut(.delete, modifiers: .command)
-                    .disabled(!modell.kannGewaehltenEntfernen)
+                    .disabled(modell.zuEntfernen == nil)
             }
             CommandGroup(replacing: .help) {}      // keine Hilfe-Seite -> kein toter Eintrag (Menue-Suche bleibt)
             CommandGroup(replacing: .sidebar) {}   // keine Seitenleiste

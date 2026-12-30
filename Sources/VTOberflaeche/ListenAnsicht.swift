@@ -22,6 +22,9 @@ struct ListenAnsicht: View {
         // Fertig: Probleme zuerst, damit man sie sieht
         let eintraege = modus == .fertig ? alle.filter { $0.stand.istProblem } + alle.filter { !$0.stand.istProblem } : alle
         let gesamt = m.liste.compactMap { $0.analyse?.fakten?.dauer }.reduce(0, +)
+        // was man als markiert sieht: die Zeile der Pfeiltasten, sonst die angeklickte
+        let zeigt = tastatur && markeZeigen ? markiert : gewaehlt?.wrappedValue
+        let sichtbar = eintraege.contains { $0.id == zeigt } ? zeigt : nil
         let maxH: CGFloat = modus == .auswahl ? 230 : knapp ? 3 * ListenAnsicht.zeilenHoehe : 280
         VStack(alignment: .leading, spacing: 6) {
             if modus == .auswahl {
@@ -52,6 +55,8 @@ struct ListenAnsicht: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
+        .onChange(of: sichtbar, initial: true) { _, id in if modus != .auswahl { m.markiertID = id } }   // fuer Cmd-Backspace
+        .onDisappear { if modus != .auswahl { m.markiertID = nil } }
     }
     func zeilen(_ eintraege: [Eintrag]) -> some View {
         VStack(spacing: 0) {
@@ -141,9 +146,13 @@ struct ListenZeile: View {
         }
         .help(hilfe)
         .contextMenu {
-            if e.protokollPfad != nil { Button("Protokoll im Finder zeigen") { m.protokollZeigen(e) } }
-            if let z = e.ergebnisZiel { Button("Im Finder zeigen") { NSWorkspace.shared.activateFileViewerSelecting([z]) } }
             if entfernbar { Button("Aus der Liste nehmen") { m.entfernenMitFrage(e) } }
+            let knoepfe = m.aktionen(e)   // Film mit Problem: dieselben Knoepfe wie in der Meldung
+            if knoepfe.contains(.fortsetzen) { Button("Fortsetzen") { m.ausfuehren(.fortsetzen, e) } }
+            if knoepfe.contains(.vonVorn) { Button("Von vorn beginnen") { m.ausfuehren(.vonVorn, e) } }
+            Divider()
+            if let z = e.ergebnisZiel { Button("Im Finder zeigen") { NSWorkspace.shared.activateFileViewerSelecting([z]) } }
+            if e.protokollPfad != nil { Button("Protokoll im Finder zeigen") { m.protokollZeigen(e) } }
         }
         .draggable(e.id.uuidString)
         .dropDestination(for: String.self) { texte, _ in   // Zeile gezogen -> umsortieren; Datei gezogen -> hinzufuegen
@@ -155,7 +164,7 @@ struct ListenZeile: View {
         }
     }
 
-    var entfernbar: Bool { e.stand == .analyse || e.stand == .bereit || e.stand.erledigt }
+    var entfernbar: Bool { !e.wirdEntfernt }   // in jedem Stand (bis 1.8.2 nicht, solange der Film in Arbeit war)
 
     var symbol: (String, Color) {
         switch e.stand {

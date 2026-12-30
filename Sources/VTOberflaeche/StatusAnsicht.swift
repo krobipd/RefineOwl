@@ -8,7 +8,8 @@ import VTCore
 struct StatusAnsicht: View {
     @Bindable var m: AppModell
     var body: some View {
-        if m.istListe { ListenStatus(m: m) } else { EinzelStatus(m: m) }
+        // angehalten und nur noch ein Film uebrig: Fortsetzen gibt es nur in der Listenansicht
+        if m.istListe || ![.laeuft, .ruht].contains(m.stapel) { ListenStatus(m: m) } else { EinzelStatus(m: m) }
     }
 }
 

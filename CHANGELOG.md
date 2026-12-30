@@ -2,6 +2,8 @@
 
 ## 1.8.3
 
+- Any film can be taken out of the list at any time, also while it is being worked on: right-click it, or mark it and press Command-Delete. Only that film stops, the others carry on. The original file is never touched
+- Right-clicking a film with a problem also offers "Resume" and "Start Over"
 - Films whose picture starts a thousandth of a second after the sound no longer stop with a wrong frame count. The empty frame that macOS puts in that gap is skipped, every real frame stays
 
 ## 1.8.2

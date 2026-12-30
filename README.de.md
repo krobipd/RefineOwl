@@ -35,7 +35,7 @@ hineinziehen, **Alle starten** drücken, fertige Dateien abholen.
 - **Ton wird nie neu kodiert.** Die beste Spur in deinen Sprachen wird unverändert übernommen, auf Wunsch dazu eine
   5.1-Spur. Erzwungene Untertitel und Kapitel kommen mit.
 - **Presets je Auflösung.** 4K, Full HD, 720p und SD haben eigene Einstellungen, die App ordnet jeden Film selbst zu.
-- **Eine echte Warteliste.** Während ein Film kodiert, wird der nächste schon eingelesen. Die Liste übersteht einen Neustart.
+- **Eine echte Warteliste.** Während ein Film kodiert, wird der nächste schon eingelesen. Die Liste übersteht einen Neustart. Jeder Film lässt sich jederzeit herausnehmen, die anderen laufen weiter.
 - **Geprüfte Ergebnisse.** Bildzahl, HDR-Werte, Tonversatz und Spuren werden geprüft, bevor der Film an sein Ziel
   kommt. Scheitert ein Schritt, sagt die App warum und macht wo möglich genau dort weiter.
 - **37 Sprachen**, passend zur Systemsprache.

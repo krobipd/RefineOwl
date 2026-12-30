@@ -36,7 +36,7 @@ folder, press **Start All**, and collect the finished files.
   like. Forced subtitles and chapters come along.
 - **Presets per resolution.** 4K, Full HD, 720p and SD each get their own settings, and the app assigns every
   film by itself.
-- **A real queue.** While one film is encoding, the next one is already being read in. The list survives a restart.
+- **A real queue.** While one film is encoding, the next one is already being read in. The list survives a restart. Any film can be taken out at any time without stopping the others.
 - **Checked results.** Frame count, HDR values, audio timing and tracks are verified before the film is moved to
   its destination. If a step fails, the app says what happened and continues from there where possible.
 - **37 languages**, following your system language.

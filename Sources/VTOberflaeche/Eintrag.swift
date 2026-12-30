@@ -60,6 +60,8 @@ public final class Eintrag: Identifiable {
     @ObservationIgnored var videoBytes: Int64 = 0     // video.mov vor dem Kodieren (fuer Kodat/Video-Verhaeltnis)
     @ObservationIgnored var kodatEnde: Int64 = 0      // Kodat nach Teil 2 (Platz fuer den Abschluss)
     @ObservationIgnored var verwerfen = false         // Vorab-Eingelesenes wird verworfen (Platz) -> zurueck auf "bereit"
+    /// "Aus der Liste nehmen" mitten in der Arbeit: sein Schritt wird abgebrochen, das Ende des Schritts nimmt ihn heraus
+    public internal(set) var wirdEntfernt = false
     @ObservationIgnored var partDatei: String?        // .part-Datei des laufenden/abgebrochenen Verschiebens (im Listenstand)
     public var zielFrageAus = false                   // Frage "Zieldatei gibt es schon" mit Abbrechen geschlossen (kommt beim Start wieder)
     public init(quelle: URL) { self.quelle = quelle }

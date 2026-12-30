@@ -67,18 +67,38 @@ extension AppModell {
         analyseWeiter()
     }
 
+    /// geht in jedem Stand (bis 1.8.2 nicht, solange der Film in Arbeit war). Trifft nur diesen Film, die anderen laufen weiter.
     public func entfernen(_ e: Eintrag) {
-        guard e.stand == .analyse || e.stand == .bereit || e.stand.erledigt else { return }
+        guard !e.wirdEntfernt, liste.contains(where: { $0.id == e.id }) else { return }
+        guard e.stand.laeuft else { herausnehmen(e); return }
+        e.wirdEntfernt = true
+        e.kodierer?.protokoll.log("Aus der Liste genommen - wird abgebrochen")
+        e.abbruch.abbrechen()   // weiter in teilEntfernt; bis dahin belegt er seinen Strang, der naechste Film wartet so lange
+    }
+
+    /// Ende des Schritts eines Films, der aus der Liste soll. Wurde er im selben Augenblick noch fertig, bleibt die fertige Datei am
+    /// Ziel und die Quelle, wo sie ist (kein Papierkorb).
+    func teilEntfernt(_ e: Eintrag, _ w: Arbeit? = nil) {
+        herausnehmen(e, w)
+        pruefeAbbruchFertig()
+    }
+
+    private func herausnehmen(_ e: Eintrag, _ w: Arbeit? = nil) {
         // laeuft seine Analyse: abbrechen und sofort freigeben - ein spaetes Ergebnis wird verworfen (bis 1.3.0 hielt eine
         // festhaengende Analyse die Analysen aller anderen Filme auf)
         if analyseLaeuft == e.id { analyseAbbruch?.abbrechen(); analyseLaeuft = nil }
-        zwischendateienLoeschen(e)
+        zwischendateienLoeschen(e, w)
         liste.removeAll { $0.id == e.id }
+        nurDiese?.remove(e.id)
         if auswahlID == e.id { auswahlID = liste.first?.id }
-        if liste.isEmpty && zustand != .kodiere { zustand = .bereit }
+        if liste.isEmpty {
+            if zustand == .kodiere { stapel = .ruht; nurDiese = nil; ende() }
+            zustand = .bereit
+        }
         if zustand == .analysiere && liste.count >= 1 && liste[0].stand != .analyse { zustand = .auswahl }
         pruefeZiele(); speichern()
         analyseWeiter()
+        planeWeiter()
     }
 
     /// Ziehen in der Liste: e vor ziel einsortieren (nur Wartende umsortieren, Laufendes bleibt)

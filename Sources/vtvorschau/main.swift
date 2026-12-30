@@ -142,6 +142,44 @@ if args.count > 3 && args[1] == "--lecktest" {
     }
 }
 
+// --entfernentest <stand> <zielordner> <quelle>...: Liste laufen lassen und den ersten Film, der <stand> erreicht (einlesen, vorbereitet, kodieren,
+//   abschluss, verschieben), aus der Liste nehmen - nur er darf stoppen. "alle": jeden, sobald er kodiert (die Liste wird leer);
+//   "abbrechen": direkt danach die ganze Liste abbrechen
+if args.count > 4 && args[1] == "--entfernentest" {
+    MainActor.assumeIsolated {
+        guard Testschalter.wert("DATEN") != nil else { print("nur mit VT_TEST_DATEN"); exit(1) }
+        let m = AppModell(vtenc: URL(fileURLWithPath: args[0]).resolvingSymlinksInPath().deletingLastPathComponent().appendingPathComponent("vtenc").path)
+        func warte(_ max: Double, _ bis: () -> Bool) { let t0 = Date(); while !bis() && Date().timeIntervalSince(t0) < max { RunLoop.main.run(until: Date().addingTimeInterval(0.01)) } }
+        m.pruefen(); m.zielOrdner = URL(fileURLWithPath: args[3], isDirectory: true); m.werte.quelleInPapierkorb = false
+        for a in Aufloesung.allCases { m.stufeSetzen(.stark, a) }
+        m.hinzufuegen(args[4...].map { URL(fileURLWithPath: $0, isDirectory: false) })
+        warte(20) { m.liste.count == args.count - 4 }; warte(120) { !m.liste.contains { $0.stand == .analyse } }; warte(3) { false }
+        m.alleStarten(); warte(20) { m.zustand == .kodiere }
+        let wann = args[2]; var weg: [Eintrag] = [], seit = Date(), dauer = 0.0
+        warte(300) {
+            if let e = weg.last, dauer == 0, !m.liste.contains(where: { $0.id == e.id }) { dauer = Date().timeIntervalSince(seit) }
+            if weg.isEmpty || wann == "alle", let e = m.liste.first(where: { e in
+                guard !e.wirdEntfernt else { return false }
+                switch wann {
+                case "verschieben": return e.stand == .abschluss && e.lauf.schritt == .verschieben
+                case "alle", "abbrechen": return e.stand == .kodieren && e.lauf.bilder > 0
+                default: return "\(e.stand)" == wann && (wann != "kodieren" || e.lauf.bilder > 0)
+                }
+            }) {
+                m.entfernenMitFrage(e)
+                print("nehme heraus: \(e.name) bei \(e.stand), Frage \(m.entfernenFrageID == e.id ? "ja" : "nein")")
+                m.entfernenFrageID = nil; seit = Date(); weg.append(e); m.entfernen(e)
+                if wann == "abbrechen" { m.abbrechen() }
+            }
+            return m.zustand != .kodiere
+        }
+        warte(1) { false }
+        print("entfernt nach \(String(format: "%.1f", dauer)) s")
+        print("ERGEBNIS weg \(weg.count) | Liste \(m.liste.map { "\($0.name)=\($0.stand.istProblem ? "problem" : "\($0.stand)")" }.joined(separator: " ")) | \(m.zustand) | Zwischen \(((try? FileManager.default.contentsOfDirectory(atPath: AppModell.tempBasis)) ?? []).count)")
+        exit(0)
+    }
+}
+
 // --presettest: Presets, Abweichungen, Sprachen, Zusatz und Papierkorb am Modell pruefen (1.5.0), ohne Fenster und ohne Kodieren. Nur mit VT_TEST_DATEN.
 if args.count > 1 && args[1] == "--presettest" {
     MainActor.assumeIsolated {
@@ -699,6 +737,32 @@ if args.count > 1 && args[1] == "--tastentest" {
         druecken(w2, "A.mkv")
         ab(w2); ab(w2); p("Status: Pfeiltaste allein oeffnet nichts", m2.problemBlattID == nil)
         taste(w2, 49, " "); p("Status: Leertaste oeffnet das Problem", m2.problemBlattID == m2.liste[2].id)
+        // Aus der Liste nehmen (1.8.3): in jedem Stand im Rechtsklick-Menue und mit Cmd-Backspace fuer die markierte Zeile
+        m2.problemBlattID = nil; warteKurz(0.5)
+        w2.close()
+        let m3 = modell([.kodieren, .bereit, .problem(Problem(art: .programm, titel: "Test", fortsetzbar: true))]); m3.zustand = .kodiere; m3.stapel = .laeuft
+        let w3 = fenster(m3)
+        @MainActor func menue(_ name: String) -> [NSMenuItem] {
+            guard let z = zeile(w3, name), let r = (z.value(forKey: "accessibilityFrame") as? NSValue)?.rectValue else { return [] }
+            let ort = w3.convertPoint(fromScreen: NSPoint(x: r.midX, y: r.midY))
+            guard let ev = NSEvent.mouseEvent(with: .rightMouseDown, location: ort, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: w3.windowNumber,
+                                              context: nil, eventNumber: 0, clickCount: 1, pressure: 1) else { return [] }
+            var v = w3.contentView!.hitTest(w3.contentView!.convert(ort, from: nil))
+            while let x = v { if let me = x.menu(for: ev) { me.update(); return me.items.filter { !$0.isSeparatorItem } }; v = x.superview }
+            return []
+        }
+        let weg = String(localized: "Aus der Liste nehmen"), weiter = String(localized: "Fortsetzen"), neu = String(localized: "Von vorn beginnen")
+        p("Rechtsklick: laufender Film laesst sich herausnehmen", menue("A.mkv").first?.title == weg)
+        p("Rechtsklick: wartender Film laesst sich herausnehmen", menue("B.mkv").first?.title == weg)
+        p("Rechtsklick: Film mit Problem auch fortsetzen", menue("C.mkv").prefix(2).map(\.title) == [weg, weiter])
+        p("Rechtsklick: Fortsetzen und Von vorn nur bei Problem", !menue("A.mkv").contains { [weiter, neu].contains($0.title) })
+        p("Cmd-Backspace: ohne Markierung nichts", m3.zuEntfernen == nil)
+        druecken(w3, "A.mkv"); p("Cmd-Backspace: angeklickter Film", m3.zuEntfernen?.name == "A.mkv")
+        druecken(w3, "A.mkv"); p("Cmd-Backspace: wieder abgewaehlt nichts", m3.zuEntfernen == nil)
+        ab(w3); p("Cmd-Backspace: Film der Pfeiltasten", m3.zuEntfernen?.name == "B.mkv")
+        m3.filter = .laeuft; warteKurz(0.4); p("Cmd-Backspace: ausgeblendeter Film nie", m3.zuEntfernen == nil); m3.filter = nil; warteKurz(0.4)
+        m3.entfernenMitFrage(m3.liste[1]); p("wartender Film: ohne Frage weg", m3.liste.map(\.name) == ["A.mkv", "C.mkv"] && m3.entfernenFrageID == nil)
+        m3.entfernenMitFrage(m3.liste[0]); p("laufender Film: erst fragen", m3.entfernenFrageEintrag?.name == "A.mkv" && m3.liste.count == 2)
         print(schlecht == 0 ? "alles in Ordnung" : "\(schlecht) fehlen"); exit(schlecht == 0 ? 0 : 1)
     }
 }

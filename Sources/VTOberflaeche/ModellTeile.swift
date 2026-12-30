@@ -29,6 +29,7 @@ extension AppModell {
                     return try ab.fuer { try k.vorbereiten(start: start, wartezeitBisher: wartezeit, fortsetzen: alt) }
                 }
                 e.arbeit = w; e.videoBytes = w.videoBytes
+                if e.wirdEntfernt { self?.teilEntfernt(e); return }
                 if e.verwerfen || self?.stapelAbbruch == true { self?.zuruecksetzen(e); self?.pruefeAbbruchFertig(); self?.planeWeiter(); return }
                 self?.teilEnde(e)
                 self?.erfahrungMerken(e, teil: 1)
@@ -97,6 +98,7 @@ extension AppModell {
             do {
                 let kodat = try await imEigenenFaden { try ab.fuer { try k.kodierePhase(w) }; return w.kodatBytes }
                 guard let self = self else { return }
+                if e.wirdEntfernt { self.teilEntfernt(e); return }
                 if e.videoBytes > 0 { self.kodatVerhaeltnis = max(self.kodatVerhaeltnis ?? 0, Double(kodat) / Double(e.videoBytes)) }
                 if e.lauf.fps > 1 { self.messFps[e.klasse] = e.lauf.fps }
                 e.kodatEnde = kodat
@@ -125,6 +127,7 @@ extension AppModell {
             do {
                 let erg = try await imEigenenFaden { let r = try ab.fuer { try k.abschliessen(w) }; k.aufraeumen(w); return r }
                 e.arbeit = nil
+                if e.wirdEntfernt { self?.teilEntfernt(e); return }
                 e.fertigMelden(erg)
                 self?.erfahrungMerken(e, teil: 3)
                 self?.nachFertig(e)
@@ -148,6 +151,7 @@ extension AppModell {
     func teilFehler(_ e: Eintrag, _ error: Error, teil: Int) {
         let f = VTFehler.aus(error)
         let w = e.arbeit ?? e.kodierer?.letzteArbeit
+        if e.wirdEntfernt { teilEntfernt(e, w); return }   // eine fertige Datei im Ordner "nicht verschoben" bleibt liegen
         // abgebrochen/verworfen -> wartet wieder; liegt der fertige Film schon in "nicht verschoben" (Abbrechen beim Verschieben),
         // bleibt er als Problem mit Fortsetzen stehen
         if (stapelAbbruch || e.verwerfen || f.art == .abgebrochen) && w?.lokal == nil {

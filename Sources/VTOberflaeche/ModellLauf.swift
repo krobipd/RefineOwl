@@ -165,7 +165,7 @@ extension AppModell {
         stapel = .ruht
         nurDiese = nil
         ende()
-        zustand = liste.contains { !$0.stand.erledigt } || liste.count == 1 ? .auswahl : .fertig
+        zustand = liste.isEmpty ? .bereit : liste.contains { !$0.stand.erledigt } || liste.count == 1 ? .auswahl : .fertig
         if liste.count == 1, let p = liste[0].stand.problem, p.lokal == nil, liste[0].analyse != nil { liste[0].stand = .bereit; zustand = .auswahl }
         pruefeZiele(); speichern()
     }
@@ -193,8 +193,8 @@ extension AppModell {
         wachPruefen()
         takt += 1
         if takt % 5 == 0 { planeWeiter() }
-        if AppModell.istApp && liste.count > 1 {
-            NSApp?.dockTile.badgeLabel = "\(liste.filter { $0.stand == .fertig }.count)/\(liste.filter { !$0.stand.istProblem }.count)"
+        if AppModell.istApp {
+            NSApp?.dockTile.badgeLabel = liste.count < 2 ? nil : "\(liste.filter { $0.stand == .fertig }.count)/\(liste.filter { !$0.stand.istProblem }.count)"
         }
     }
 }

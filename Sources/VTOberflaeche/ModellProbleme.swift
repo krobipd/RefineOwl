@@ -8,10 +8,10 @@ public enum ProblemAktion: Hashable { case fortsetzen, vonVorn, erneutAnalysiere
 
 extension AppModell {
 
-    /// "Aus der Liste nehmen": bei einem behaltenen Zwischenstand erst fragen (er waere verloren, eventuell Stunden
-    /// Arbeit); sonst sofort. Die Frage zeigt die Hauptansicht (entfernenFrage).
+    /// "Aus der Liste nehmen": ist der Film in Arbeit oder hat er einen Zwischenstand, erst fragen (er waere verloren, eventuell
+    /// Stunden Arbeit); sonst sofort. Die Frage zeigt die Hauptansicht (entfernenFrage).
     public func entfernenMitFrage(_ e: Eintrag) {
-        if e.stand.istProblem, let w = e.arbeit, !w.aufgeraeumt { entfernenFrageID = e.id; return }
+        if e.stand.laeuft || e.arbeit.map({ !$0.aufgeraeumt }) ?? false { entfernenFrageID = e.id; return }
         entfernen(e)
     }
     public var entfernenFrageEintrag: Eintrag? { entfernenFrageID.flatMap { id in liste.first { $0.id == id } } }
@@ -170,6 +170,7 @@ extension AppModell {
     public func vonVorn(_ e: Eintrag) { mitZwischenordner { [weak self] in self?.vonVornGeprueft(e) } }
 
     private func vonVornGeprueft(_ e: Eintrag) {
+        guard liste.contains(where: { $0.id == e.id }) else { return }   // inzwischen entfernt
         zwischendateienLoeschen(e)
         e.kodierer = nil; e.lauf = Laufstatus(); e.abbruch = Abbruch()
         e.stand = e.analyse?.plan != nil ? .bereit : .analyse
@@ -211,11 +212,13 @@ extension AppModell {
                     return warteAuf(ab) { Platz.groesse(ziel) } ?? 0
                 }
                 e.kodierer?.protokoll.log("FERTIG: \(ziel) (verschoben aus \(lokal))")
+                if e.wirdEntfernt { self?.teilEntfernt(e); return }
                 e.fertigMelden(.init(ziel: ziel, bytes: bytes, sekunden: p.arbeitSekunden ?? 0))
                 self?.nachFertig(e)
             } catch {
                 var f = VTFehler.aus(error); f.schritt = .verschieben
                 guard let self = self else { return }
+                if e.wirdEntfernt { self.teilEntfernt(e); return }   // die fertige Datei bleibt im Ordner "nicht verschoben"
                 if f.art == .abgebrochen { e.stand = .problem(p); self.pruefeAbbruchFertig(); self.planeWeiter(); return }
                 let speicher = e.zielSpeicher?.name ?? (ordner as NSString).lastPathComponent
                 var neu = Problem.aus(f, erhalten: .fertigeDatei(lokal), speicher: speicher, arbeitSekunden: p.arbeitSekunden, ziel: ziel, zielSeite: true)
